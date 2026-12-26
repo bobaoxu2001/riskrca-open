@@ -1,0 +1,35 @@
+name: Verify the public agent network
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run evidence and network tests
+        run: node --test "tests/*.test.mjs"
+      - name: Fetch the unmodified reference checker
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: 3655714f0182f834c561b78ba012a9c604b569c1
+          path: upstream
+          persist-credentials: false
+      - name: Rebuild and compare the network
+        run: node upstream/skills/agentify-website/scripts/build_network.mjs riskrca.hocon --manifest agent-manifest.json --check
+      - name: Check public discovery and bridge
+        run: node upstream/skills/agentify-website/scripts/check_partner.mjs https://riskrca-open.vercel.app/riskrca
+      - name: Stage 1 on the public site (no paid inference)
+        run: |
+          google-chrome --version
+          node upstream/conformance/check_site.mjs https://riskrca-open.vercel.app/ --chrome "$(command -v google-chrome)"

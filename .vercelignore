@@ -1,0 +1,9 @@
+.vercel
+.git
+node_modules
+.env*
+.DS_Store
+tests
+
+.github
+docs

@@ -1,0 +1,230 @@
+import { investigate, cases } from './evidence.mjs';
+import { icon, escape as esc, fmt, signed, number, draw } from './charts.mjs';
+
+const $=id=>document.getElementById(id);
+const set=(id,text)=>$(id).textContent=text;
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
+const shared=cases.map(c=>c.id);
+let data, view='mix', revision=0, steps=[], report=null, running=false, decision=null, customRows;
+const roles=[
+  ['risk_lead','Risk lead','search','Compare the two windows and measure the change.'],
+  ['verifier','Evidence verifier','verify','Check coverage, sample size and uncertainty.'],
+  ['attribution','Attribution analyst','split','Separate traffic mix from changes in segment rates.'],
+  ['strategist','Strategy reviewer','compass','Recommend a next step for human review.']
+];
+const show=(title,html,wide=false)=>{
+  set('dialogTitle',title);
+  $('body').innerHTML=html;
+  $('modal').classList.toggle('wide',wide);
+  $('modal').showModal();
+  $('modal').scrollTop=0;
+};
+const close=()=>$('modal').close();
+$('close').onclick=close;
+$('modal').addEventListener('click',e=>{
+  if(e.target!==$('modal'))return;
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)close();
+});
+const pct=v=>fmt(v)+'%';
+const counts=w=>number(w.rejected)+' / '+number(w.n);
+const passCount=d=>d.checks.filter(c=>c.pass).length;
+const interval=d=>d.ci.map(signed).join(' to ')+' pp';
+function explain(agent,result) {
+  const d=result;
+  if(agent==='risk_lead')return `${pct(d.baseline.rate)} to ${pct(d.current.rate)}. Net change of ${signed(d.delta)} pp.`;
+  if(agent==='verifier')return !d.complete?'Collection incomplete. Attribution blocked.':`${passCount(d)}/5 checks passed. 95% interval of ${interval(d)}.`;
+  if(agent==='attribution')return d.complete?`Mix ${signed(d.mix)} pp. Within segments ${signed(d.within)} pp.`:'No segment data available.';
+  return d.action;
+}
+function traceModal(selected){
+  const entries=steps.filter(s=>!selected||s.agent===selected);
+  show('Agent trace',`<p>These results came from the browser runtime using a local rule-based policy. No model request was sent.</p>${entries.map(s=>`<h3>${esc(s.agent)}</h3><p class="toolname">${esc(s.tool)}</p><pre>${esc(JSON.stringify(s.result,null,2))}</pre>`).join('')}`);
+}
+function timeline(){
+  const local=data.id==='custom';
+  $('timeline').innerHTML=roles.map(([agent,title,glyph,prompt],i)=>{
+    const step=steps.find(s=>s.agent===agent);
+    const skipped=i===2&&!data.complete&&steps.some(s=>s.agent==='verifier');
+    const detail=local?explain(agent,data):step?explain(agent,step.result):skipped?'Skipped because coverage is incomplete.':prompt;
+    return `<article class="step ${step?'done':skipped?'skipped':''}">
+      <div class="glyph">${icon(step?'check':skipped?'info':glyph)}</div>
+      <div><header><h3>${local?['Comparison','Verification','Breakdown','Recommendation'][i]:title}</h3>
+      ${step?`<button data-trace="${agent}">Tool result ${icon('up')}</button>`:''}</header><p>${esc(detail)}</p></div></article>`;
+  }).join('');
+  $('timeline').querySelectorAll('[data-trace]').forEach(el=>el.onclick=()=>traceModal(el.dataset.trace));
+  $('mode').className='tag'+(report?(data.complete?' good':' warn'):'');
+  set('mode',local?'Private calculation':running?'Running…':report?data.complete?'Completed':'Attribution held':'Local preview');
+  document.querySelector('.investigation h2').textContent=local?'Local analysis':'Agent investigation';
+  $('run').disabled=running;
+  $('run').innerHTML=local?icon('layers')+'Edit counts':running?icon('nodes')+'Investigating…':report?icon('replay')+'Run again':icon('play')+'Run agents';
+  if(report){
+    $('runNote').innerHTML=`<button class="plain">View trace (${steps.length}) ${icon('up')}</button>`;
+    $('runNote').firstElementChild.onclick=()=>traceModal();
+  }else set('runNote',local?'Excluded from agent tools':running?'In this browser':'Rule-based · No key needed');
+}
+async function run(){
+  if(running)return;
+  if(data.id==='custom')return edit();
+  const rev=++revision;
+  running=true; report=null; steps=[]; timeline();
+  try{
+    const {runGuided}=await import('./protocol-guided.mjs');
+    const result=await runGuided(data.id,data.threshold,async step=>{
+      if(rev!==revision)throw new Error('Selection changed');
+      steps.push(step);timeline();
+      await new Promise(resolve=>setTimeout(resolve,620));
+    });
+    if(rev!==revision)return;
+    if(result.steps.at(-1)?.result.verdict!==data.verdict)throw new Error('Investigation incomplete');
+    report=result;running=false;timeline();
+  }catch(err){
+    if(rev!==revision)return;
+    console.error('Guided run failed',err);
+    running=false;steps=[];timeline();
+    set('runNote','Run unavailable. Retry or check the figures below.');
+  }
+}
+$('run').onclick=run;
+function figures(){
+  const d=data;
+  const group=(label,w)=>`<div><small>${label}</small><strong>${fmt(w.rate)}<em>%</em></strong><span>${counts(w)}</span></div>`;
+  $('rates').innerHTML=group('Baseline',d.baseline)+icon('arrow')+group('Current',d.current)+
+    `<div class="change ${d.delta<0?'fall':''}"><small>Net change</small><strong>${signed(d.delta)} <em>pp</em></strong><span>Percentage points</span></div>`;
+  draw(d,view);
+  const rows=d.segments.map(s=>`<tr><td>${esc(s.name)}</td>${[s.baseline,s.current].map(w=>`<td>${pct(w.rate)}<small>${counts(w)}</small></td>`).join('')}<td>${signed(s.mix)}</td><td>${signed(s.within)}</td></tr>`);
+  set('tableTitle',d.complete?'Segment breakdown':'Sample coverage');
+  $('breakdown').innerHTML=d.complete?`<table><thead><tr><th>Segment</th><th>Baseline</th><th>Current</th><th>Mix (pp)</th><th>Rate (pp)</th></tr></thead>
+    <tbody>${rows.join('')}<tr><td>Total</td><td>${pct(d.baseline.rate)}</td><td>${pct(d.current.rate)}</td><td>${signed(d.mix)}</td><td>${signed(d.within)}</td></tr></tbody></table>`:
+    `<table><thead><tr><th>Window</th><th>Selected</th><th>Unknown</th><th>Rejected / known</th></tr></thead><tbody>
+    ${[d.baseline,d.current].map(w=>`<tr><td>${w.date}</td><td>${w.n+w.unknown}</td><td>${w.unknown}</td><td>${counts(w)}</td></tr>`).join('')}</tbody></table>`;
+  $('threshold').value=d.threshold;
+  set('thresholdValue',d.threshold+' pp');
+  set('sensitivity',!d.complete?'Coverage failed. Lowering the threshold cannot unlock attribution.':
+    d.material?'The change meets the threshold and passes all checks. Raise the threshold to test the alert.':d.summary);
+  $('pass').className='tag '+(d.material?'good':'warn');
+  set('pass',passCount(d)+' of 5 passed');
+  const expanded=[...$('checks').querySelectorAll('details[open]')].map(el=>el.dataset.key);
+  $('checks').innerHTML=d.checks.map((c,i)=>`<details data-key="${i}" ${expanded.includes(String(i))?'open':''}><summary><span class="${c.pass?'':'failed'}" aria-label="${c.pass?'Pass':'Check failed'}">${icon(c.pass?'pass':'info')}</span>${esc(c.label)}${icon('down')}</summary><p>${esc(c.detail)}</p></details>`).join('');
+  let headline=d.headline,summary=d.summary;
+  if(d.material&&d.id==='mix'){
+    headline='Both groups improved. The overall rate rose.';
+    summary='New advertisers grew from 20% to 60% of traffic. That added 8 pp, outweighing a 1 pp drop within both groups.';
+  }else if(d.material&&d.id==='drift'){
+    summary='Traffic shares held steady. Rates rose by 3 pp for established advertisers and 8 pp for new ones.';
+  }
+  $('callout').innerHTML=`<aside class="finding ${d.material?'':'warn'}"><span class="glyph">${icon(d.material?'light':'info')}</span><div><h3>${esc(headline)}</h3><p>${esc(summary)}</p></div><a class="plain" href="#evidence">See evidence ${icon('down')}</a></aside>`;
+  renderDecision();
+}
+function select(id,threshold=2){
+  const result=investigate(id,{threshold,rows:id==='custom'?customRows:undefined});
+  if(!Number.isInteger(threshold*2))throw new RangeError('Invalid slider value');
+  if(data?.id!==id)view='mix';
+  data=result;revision++;running=false;steps=[];report=null;decision=null;
+  const custom=id==='custom';
+  set('source',data.source);
+  set('caseNo',custom?'Local':'Case 0'+(1+shared.indexOf(id)));
+  set('caseName',custom?'Examples':data.title);
+  set('title',custom?'What changed in your data?':!data.complete?'Can we trust this change?':id==='drift'?'Which rates changed?':'Why did rejections rise?');
+  $('cases').innerHTML=cases.map(c=>`<button data-case="${c.id}" aria-current="${id===c.id}"><span>${c.title}<small>${c.source}</small></span>${id===c.id?icon('check'):''}</button>`).join('');
+  $('cases').querySelectorAll('button').forEach(b=>b.onclick=()=>{select(b.dataset.case);$('choose').focus();});
+  picker(false);figures();timeline();
+}
+window.riskRCA=Object.freeze({
+  getState:()=>data.id==='custom'?null:{id:data.id,threshold:data.threshold},
+  selectCase(id,threshold){
+    if(!shared.includes(id))throw new Error('Only public cases can be opened');
+    select(id,threshold);
+    $('investigation').scrollIntoView();
+  }
+});
+function picker(open){$('cases').hidden=!open;$('choose').setAttribute('aria-expanded',open);}
+$('choose').onclick=()=>picker($('cases').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.picker'))picker(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cases').hidden){picker(false);$('choose').focus();}});
+$('threshold').oninput=e=>select(data.id,Number(e.target.value));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;draw(data,view);});
+const links=[...document.querySelectorAll('nav a')];
+function active(){
+  const idx=$('assistant').getBoundingClientRect().top<=100?2:$('evidence').getBoundingClientRect().top<=100?1:0;
+  links.forEach((a,i)=>a.classList.toggle('active',i===idx));
+}
+document.addEventListener('scroll',active,{passive:true});
+
+function method(){
+  show('How the numbers work',`<p>The rejection rate is the number of observed rejections divided by classified ads in each window. An outcome alone cannot establish misconduct. Changes are measured in percentage points (pp).</p>
+  <h3>Separate two effects</h3><p>For each segment, multiply its change in traffic share by its average rejection rate. That is the mix effect. Multiply its change in rejection rate by its average traffic share for the rate effect.</p>
+  <p>These contributions add up to the overall change before rounding. This accounting does not prove causality.</p>
+  <h3>Check uncertainty</h3><p>The descriptive 95% interval for this change is ${interval(data)}. It assumes independent observations and cannot correct incomplete coverage. Any failed check holds back the alert.</p>
+  <a href="./EVIDENCE.md" target="_blank" rel="noopener">Read the method and data sources ↗</a>`);
+}
+$('method').onclick=$('more').onclick=method;
+$('network').onclick=()=>{
+  const url=new URL('./riskrca',location.href).href;
+  show('Open agent network',`<p>Use this network address from another compatible agent site.</p><pre>${esc(url)}</pre>
+    <div class="toolbox"><button id="copy" class="secondary">Copy address</button><a href="./riskrca.network.json" target="_blank" rel="noopener">Network JSON ↗</a><a href="./agent-manifest.json" target="_blank" rel="noopener">Manifest ↗</a></div>
+    <h3>Four agents, four public reads</h3><p>The lead reads a public case, asks the verifier to check it, then requests a breakdown when coverage allows. The strategist proposes a human review.</p>
+    <p>Other sites can read public examples through an isolated bridge. They cannot switch your example, see your custom counts or retrieve your decisions.</p>
+    <h3>Choose how to run it</h3><p>Run agents uses a local rule-based policy. Agent chat runs the same network with a model you configure. A proposed case switch needs your confirmation. Neither mode can change an ad policy.</p>`);
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);set('copy','Copied');}catch{set('copy','Select the address above');}};
+};
+$('tips').onclick=()=>show('Questions for your model',`<p>Configure your provider in AI model settings. Try one of these prompts.</p><p>Why did the overall rejection share rise in the mix example?</p><p>Which checks failed in the France sample?</p><p>Open the drift example at a 5 pp threshold.</p><p>What would you review before adjusting policy?</p>`);
+
+function renderDecision(){
+  set('action',decision?decision.choice+' · '+decision.reason+' · Saved in this view only.':data.action);
+  $('decide').innerHTML=(decision?'Edit decision':'Record decision')+icon('arrow');
+}
+$('decide').onclick=()=>{
+  show('Record a review decision',`<p>${esc(data.action)}</p><form id="reviewForm">
+    <label for="choice">Decision</label><select id="choice"><option>Request more evidence</option><option>Monitor the next window</option><option>Review matched examples</option><option>Decline recommendation</option></select>
+    <label for="reason">Your rationale</label><textarea id="reason" rows="3" required maxlength="500" placeholder="Which finding shaped your decision?"></textarea>
+    <p>This note stays in the current view. Export it before changing inputs or leaving. No policy will change.</p>
+    <button class="primary">Save locally</button></form>`);
+  if(decision){$('choice').value=decision.choice;$('reason').value=decision.reason;}
+  $('reviewForm').onsubmit=e=>{
+    e.preventDefault();
+    if(!$('reason').value.trim())return $('reason').focus();
+    decision={choice:$('choice').value,reason:$('reason').value.trim(),at:new Date().toISOString(),production_action_authorized:false};
+    renderDecision();close();
+  };
+};
+$('export').onclick=()=>{
+  const payload={schema:'riskrca.report.v1',created:new Date().toISOString(),evidence:data,agent_run:report,decision,production_action_authorized:false};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='RiskRCA-'+data.id+'.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+function edit(){
+  const seed=data.complete?data:investigate('mix');
+  show('Compare your own counts',`<p>Use 2–8 distinct segments covering all classified observations in both windows. Enter aggregate counts only. This calculation stays in your tab and is unavailable to agents.</p>
+    <form id="editForm"><div class="scroll"><div id="rows"><div class="editrow head"><span>Segment</span><span>Baseline ads</span><span>Rejected</span><span>Current ads</span><span>Rejected</span><span></span></div></div></div>
+    <div class="toolbox"><button type="button" class="secondary" id="addrow">+ Segment</button><button class="primary">Calculate locally</button></div><p class="problem" role="alert" id="problem"></p></form>`,true);
+  function add(s){
+    const row=document.createElement('div');row.className='editrow values';
+    row.innerHTML=`<input maxlength="48" aria-label="Segment" required>${['Baseline ads','Baseline rejected','Current ads','Current rejected'].map((label,i)=>`<input type="number" step="1" min="${i%2?0:1}" max="1000000000" aria-label="${label}" required>`).join('')}<button type="button" aria-label="Remove segment">${icon('x')}</button>`;
+    if(s)[s.name,s.baseline.n,s.baseline.rejected,s.current.n,s.current.rejected].forEach((v,i)=>row.children[i].value=v);
+    row.lastElementChild.onclick=()=>{row.remove();limit();};
+    $('rows').append(row);limit();
+  }
+  function limit(){
+    const count=$('rows').children.length-1;
+    $('addrow').disabled=count>=8;
+    $('rows').querySelectorAll('button').forEach(b=>b.disabled=count<=2);
+  }
+  seed.segments.forEach(add);
+  $('addrow').onclick=()=>add();
+  $('editForm').onsubmit=e=>{
+    e.preventDefault();
+    const rows=[...$('rows').querySelectorAll('.values')].map(row=>{
+      const [name,b,k,c,l]=row.querySelectorAll('input');
+      return {name:name.value,baseline:{n:+b.value,rejected:+k.value},current:{n:+c.value,rejected:+l.value}};
+    });
+    try{
+      investigate('custom',{rows,threshold:data.threshold});
+      customRows=rows;select('custom',data.threshold);close();
+    }catch(err){set('problem',err.message);}
+  };
+}
+$('custom').onclick=edit;
+select('mix');
+

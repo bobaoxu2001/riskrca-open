@@ -1,0 +1,15 @@
+RiskRCA
+Copyright 2026 Ao Xu
+Released under Apache License 2.0.
+
+The browser runtime, network build output and templates incorporate work from
+Cognizant AI Lab's agentic-web project under Apache License 2.0, revision
+3655714f0182f834c561b78ba012a9c604b569c1. The runtime is included unchanged.
+The assistant styles and mount were adapted for RiskRCA. See runtime/README.md,
+runtime/LICENSE.txt, PROTOCOL.md, and the notices embedded in the bundled code.
+
+DM Sans, Source Serif 4 and IBM Plex Mono are distributed as Latin WOFF2 files
+under the SIL Open Font License, via Fontsource. See fonts/*-LICENSE.txt.
+
+EVIDENCE.md documents the public aggregate and original synthetic inputs.
+No rights to third-party marks or original data sources are asserted.

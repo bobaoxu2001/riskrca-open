@@ -1,0 +1,82 @@
+# Connecting to RiskRCA
+
+RiskRCA publishes one portable agent network. A visiting site can load the graph, run it in its own browser and read the same example calculations a human sees here. It gets no access to custom rows, recorded decisions, private chat or credentials.
+
+## Try it without a key
+
+Open the site and choose **Run agents**. The lead reads the named example, asks the verifier to check it and uses the result to decide whether to request attribution. The strategist returns a bounded next step for a reviewer. Select the France sample to see the attribution call disappear when coverage is incomplete. Try rate drift at 2 pp and 5 pp to change the recommendation without changing the counts.
+
+The guided mode uses a deterministic policy, with no language model. [protocol-guided.mjs](./protocol-guided.mjs) creates a separate instance of the browser engine, loads the published graph and supplies a local tool-calling policy. The runtime executes agent handoffs and checks each action's schema. The display receives actual tool receipts. A mismatched case, threshold, verdict or missing result stops the run. The policy cannot read an API key from the interactive chat or invoke a change.
+
+## Ask an AI model
+
+Under **Agent chat**, open **AI model settings** and choose a browser-compatible provider and model with function calling. Use that provider's sign-in button when offered or enter a limited-use key in the settings panel. The supplied default provider is hosted Otari. Only the optional chat requires a model. Try one of these prompts.
+
+- “Investigate the traffic mix example and tell me whether rates got worse.”
+- “Why is the France comparison blocked?”
+- “Open the drift example at 4.5 pp.”
+
+Public examples and your messages are sent directly to your chosen provider when you use chat, subject to that provider's terms and charges. Keep private information out of messages. The upstream runtime saves provider profiles in browser storage. On loopback hosts, a cookie can make a saved setup visible to other local ports on the same host. On a shared computer, delete the saved setup and close the tab after testing. No publisher API key is bundled. A successful scripted test cannot establish the quality, availability or cost of any live model.
+
+## Capabilities and permissions
+
+| Agent | Registered actions | What returns |
+| --- | --- | --- |
+| `risk_lead` | `website_inspect_case` | Public case list, source, counts, shares and overall change |
+| `verifier` | `website_verify_evidence` | Coverage, exclusions, interval, threshold and gate results |
+| `attribution` | `website_attribute_change` | Segment weights, rates and additive contributions when available |
+| `strategist` | `website_review_strategy` | Gated review recommendation and rationale |
+| `risk_lead`, local page only | `website_open_case` | Confirmed view change with readback, or refusal |
+
+The first four actions accept optional `id` (one of `mix`, `drift`, `partial`) and `threshold` (0–10 percentage points). A read with no arguments on the page uses the selected public case. In a private view it instead requests an explicit public case. The bridge has no page accessor. It defaults to `mix` and 2 pp regardless of the site owner's selection. Every public calculation uses [the shared evidence engine](./evidence.mjs). [Method and data](./EVIDENCE.md) covers the underlying counts and limits.
+
+The fifth action requires both fields and restricts the threshold to the slider's half-point increments. The reference runtime only prompts before its strongest action class. The site therefore marks this reversible local change `irreversible` to require confirmation. The dialog shows the origin, operation and parameters, and warns that switching clears the trace and any unexported note. A refusal changes nothing. A failed readback returns an unknown outcome. The tool cannot record a human decision or act on an ad.
+
+## Call it from another website
+
+Use the site's base URL followed by `/riskrca` as the network identifier. For instance, if the app is hosted at `https://example.org/`, the identifier is `https://example.org/riskrca`. A compatible caller resolves the identifier through [agent-manifest.json](./agent-manifest.json), finds the exact network name, then fetches [riskrca.network.json](./riskrca.network.json) and [links.json](./links.json).
+
+1. Add the actual RiskRCA origin to the caller's allowed peers. Add the full network identifier to the calling agent's tools and give the link a readable label.
+2. Ask the visitor before contacting RiskRCA. Send a short public question such as “Compare the mix example at 2 pp.” The caller supplies the model and budgets.
+3. The caller runs the graph and uses [the action bridge](./bridge/bridge-actions.js) to request the four public reads. The bridge supports any origin because every response comes from the fixed public examples. It exposes no writes, and does not import the workspace. A peer using an older runtime without toolbox support may need to update.
+4. Check the answer against a known result. For `mix`, the overall increase is 7 pp, from +8 pp of mix and −1 pp within segments. For `partial`, both contributions are unavailable.
+
+This site initiates no outbound peer or MCP calls. Its MCP discovery document marks a server façade as unavailable. The integration uses the browser protocol. Private context has no cross-site grants.
+
+## Experimental WebMCP
+
+[The optional native adapter](./protocol-webmcp.mjs) detects [document.modelContext](https://developer.chrome.com/docs/ai/webmcp/imperative-api). On compatible browsers it registers four read-only tools once per context. They use the isolated public examples, independently of the current selection. No key, setup, free-text input, write or remote server is involved. Browsers without this API can use the guided path, the portable graph and the iframe bridge.
+
+| Tool | Example input |
+| --- | --- |
+| `riskrca_inspect_case` | `{"id":"mix"}` |
+| `riskrca_verify_evidence` | `{"id":"partial"}` |
+| `riskrca_attribute_change` | `{"id":"drift"}` |
+| `riskrca_review_strategy` | `{"id":"drift","threshold":5}` |
+
+## Build and validate
+
+Use Node 22 or newer. Run the following from the directory containing this file. Set `SPEC` to your checkout of [Cognizant's agentic-web repository](https://github.com/cognizant-ai-labs/agentic-web/tree/3655714f0182f834c561b78ba012a9c604b569c1) at the linked revision.
+
+```sh
+S="$SPEC/skills/agentify-website"
+node "$S/scripts/build_network.mjs" riskrca.hocon --manifest agent-manifest.json --check
+node --test tests/protocol.test.mjs
+node "$S/scripts/serve_site.mjs" . --port 8080
+```
+
+Edit the [HOCON source](./riskrca.hocon) or manifest, then run the build without `--check` to regenerate the public files. Keep the server running and use a second terminal for these checks.
+
+```sh
+node "$SPEC/skills/agentify-website/scripts/check_partner.mjs" http://127.0.0.1:8080/riskrca
+node "$SPEC/conformance/check_site.mjs" http://127.0.0.1:8080/ --local-site --scripted-only
+node tests/protocol-browser.mjs http://127.0.0.1:8080/
+```
+
+The last test needs Playwright with Chromium installed in the project or the sibling RiskRCA frontend. It uses a clean browser context and two loopback origins, rejects external requests and runs the peer graph through the real iframe bridge. It checks each guided example and both cancellation paths for the local view change. These tests use no hosted model. Add `--webmcp` after the URL to check native discovery and execution in a separate test instance of Chromium with experimental web platform features enabled.
+
+## Publish
+
+Serve over HTTPS with JavaScript MIME types for both `.js` and `.mjs`. Allow cross-origin GET with `Access-Control-Allow-Origin: *` on the manifest, resolved network, links, `agent-mcp.json`, `.well-known/nsdeploy.json` and `.well-known/nsdeploy-agent.json`. Permit the bridge HTML to load in a frame. Set `Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'` on `runtime/sandbox-worker.js`. Serve scripts locally and allow browser connections to the selected model provider.
+
+The reference graph format is [MVP 0.2 at the start of submissions](https://github.com/cognizant-ai-labs/agentic-web/blob/e4a8727d5c6807233b8976f28494bbdac7bc1c6e/docs/worldwide_agentic_web_mvp_spec.md). The later [0.3 document](https://github.com/cognizant-ai-labs/agentic-web/blob/3655714f0182f834c561b78ba012a9c604b569c1/docs/worldwide_agentic_web_mvp_spec.md) updates links and wording. The unmodified runtime and generated bridge come from the pinned Cognizant skill under Apache 2.0. See [runtime provenance](./runtime/README.md), [runtime license](./runtime/LICENSE.txt) and [project license](./LICENSE). The network, public read adapters, supervised case switch and guided policy are RiskRCA additions.
