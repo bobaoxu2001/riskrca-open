@@ -46,6 +46,7 @@ $('consent').onsubmit=async e=>{
   const controller=new AbortController();
   abort=controller;
   status('Reading the RiskRCA network and checking its public tools…');
+  $('status').scrollIntoView({block:'nearest'});
   let count=0;
   try{
     const peer=await runPeer({id,threshold:t,signal:controller.signal,

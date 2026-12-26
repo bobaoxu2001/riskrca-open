@@ -8,6 +8,14 @@
 <meta name="description" content="Check a RiskRCA explanation on a second origin. Inspect the public tool receipts and rebuild the answer from counts.">
 <link rel="stylesheet" href="./review.css">
 <link rel="icon" href="./lens.svg">
+<!-- Only caller assets. RiskRCA is contacted after a consented submit. -->
+<link rel="preload" as="font" type="font/woff2" crossorigin href="./fonts/dm-sans.woff2">
+<link rel="modulepreload" href="./peer.mjs">
+<link rel="modulepreload" href="./verify.mjs">
+<link rel="modulepreload" href="./runtime/runner.js">
+<link rel="modulepreload" href="./runtime/action-transport.js">
+<link rel="modulepreload" href="./runtime/kernel.js">
+<link rel="modulepreload" href="./runtime/web-crypto.js">
 <script type="module" src="./review.mjs"></script>
 </head>
 <body>
@@ -56,9 +64,9 @@
     </div>
     <button id="connect" class="primary" disabled>Connect &amp; verify <span aria-hidden="true">→</span></button>
     <button type="button" id="cancel" hidden>Cancel</button>
+    <p id="status" role="status" hidden></p>
   </form>
 </div>
-<p id="status" role="status" hidden></p>
 <section id="outcome" aria-labelledby="verdict" hidden>
   <div class="headline">
     <div><p class="kicker" id="signal"></p><h1 id="verdict" tabindex="-1"></h1></div>

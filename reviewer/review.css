@@ -46,7 +46,7 @@ label:first-child{flex:1.4}
 .permission .kicker{font-size:12px;margin:0 0 6px}
 .permission strong{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
 #connect,#cancel,.paper button{margin-top:auto;min-height:48px}
-#status{color:var(--blue);font-weight:600;text-align:center;margin:20px 0}
+#status{color:var(--blue);font-size:14px;font-weight:560;text-align:center;line-height:1.4}
 .result #intro,.result #art,.result #consent h2,.result .permission .kicker{display:none}
 .result #layout{display:block;margin:23px 0 32px}
 .result #consent{display:grid;grid-template-columns:1.3fr 1fr auto;align-items:end;padding:17px 21px;gap:25px;border-radius:14px}
