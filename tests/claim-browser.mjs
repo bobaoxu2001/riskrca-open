@@ -107,10 +107,14 @@ try{
   await dimensions(390,'file guide');
   await click('#try-wrong');
   await capture('file-mobile');
+  assert.deepEqual(requests.slice(before),[], 'File verification must remain offline');
   await click('#public-link');
   await loc('#connect').waitFor();
   assert.equal(await loc('#local-rows tr').count(),0);
-  assert.deepEqual(requests.slice(before),[]);
+  // Some Chrome versions refresh the same-origin favicon on hash navigation.
+  // Continue rejecting queries, uploads and every other request on mode exit.
+  assert.deepEqual(requests.slice(before).filter(url=>url!==caller+'/lens.svg'),[]);
+  assert.equal(requests.some(url=>url.startsWith(publisher)),false);
   console.log('PASS · Offline import, balanced error, correction, download, malformed resets and mobile layout');
   await context.setOffline(false);
   for (const id of ['mix','drift','partial','offset','public']){
