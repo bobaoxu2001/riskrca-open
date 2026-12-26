@@ -1,0 +1,171 @@
+import { runPeer, PEER_ORIGIN } from './peer.mjs';
+import { verify } from './verify.mjs';
+
+const $ = id => document.getElementById(id);
+const label = {risk_lead:'Risk lead', verifier:'Evidence verifier', attribution:'Attribution analyst', strategist:'Strategy reviewer'};
+const fmt = n => String(Number(n.toFixed(2)));
+const pct = n => fmt(n) + '%';
+const pp = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n)) + ' pp';
+const options = new URLSearchParams(location.hash.slice(1));
+const cases = $('case'), threshold = $('threshold');
+for (let i=0; i<=20; i++) threshold.add(new Option(i/2 + ' pp', i/2));
+function init(){
+  const id = options.get('case'), t = options.get('threshold');
+  if (['mix','drift','partial'].includes(id)) cases.value=id;
+  threshold.value = [...threshold.options].some(x=>x.value===t) ? t : '2';
+}
+let abort, record;
+function status(message=''){
+  $('status').hidden = !message;
+  $('status').textContent = message;
+}
+function busy(running){
+  for(const el of [cases,threshold,$('connect')]) el.disabled = running;
+  $('cancel').hidden = !running;
+  $('connect').hidden = running;
+}
+function reset(){
+  record = null;
+  document.body.classList.remove('result');
+  $('outcome').hidden = true;
+  $('outcome').removeAttribute('data-state');
+  for(const id of ['receipts','checks','analysis']) $(id).replaceChildren();
+  status();
+}
+for(const field of [cases,threshold]) field.onchange=()=>{
+  reset();
+  history.replaceState(null,'','#case='+cases.value+'&threshold='+threshold.value);
+};
+$('cancel').onclick=()=>abort?.abort();
+$('consent').onsubmit=async e=>{
+  e.preventDefault();
+  if(abort)return;
+  reset();
+  busy(true);
+  const id=cases.value, t=Number(threshold.value);
+  const controller=new AbortController();
+  abort=controller;
+  status('Reading the RiskRCA network and checking its public tools…');
+  let count=0;
+  try{
+    const peer=await runPeer({id,threshold:t,signal:controller.signal,
+      consent:scope=>scope.origin===PEER_ORIGIN && scope.network==='riskrca' && scope.id===id && scope.threshold===t,
+      onStep:step=>status(`${++count} · ${label[step.agent]} returned a public receipt.${step.agent==='strategist'?' Recomputing…':''}`)});
+    controller.signal.throwIfAborted();
+    const review=verify(peer.steps,{id,threshold:t});
+    record={schema:'riskrca.second-look.v1',checkedAt:new Date().toISOString(),peer,review,experiment:null,production_action_authorized:false};
+    status();
+    render(peer,review);
+  }catch(error){
+    reset();
+    status(controller.signal.aborted?'Review cancelled. No result saved.':
+      error.name==='TimeoutError'?'The public tools took too long. Try connecting again.':
+      'Could not verify this run. Check connectivity and whether your browser allows the read-only RiskRCA frame. Retry to start a fresh review.');
+  }finally{
+    busy(false);
+    abort=null;
+  }
+};
+function detail(parent,title,copy,pass,tool){
+  const box=document.createElement('details');
+  const head=document.createElement('summary');
+  const note=document.createElement(tool?'pre':'p');
+  if(tool) box.dataset.tool=tool;
+  else box.className=pass?'pass':'fail';
+  head.textContent=title;
+  note.textContent=copy;
+  box.append(head,note);
+  $(parent).append(box);
+}
+function render(peer,review){
+  const {peerOK:ok,checks,computed:c}=review;
+  document.body.classList.add('result');
+  const out=$('outcome');
+  out.hidden=false;
+  $('signal').textContent=ok?'Cross-site check passed · '+peer.steps.length+' receipts':'Cross-site check failed';
+  $('verdict').textContent=!ok?'The evidence disagrees.':!c.complete?'The data stop short of an answer.':
+    !c.material?'The change falls below the alert threshold.':c.verdict==='MIX_SHIFT'?'Traffic mix explains the rise.':'Rates rose within both groups.';
+  $('quality').textContent=`Consistency checks · ${checks.filter(x=>x.pass).length}/${checks.length}`;
+  for(const x of checks)detail('checks',x.label+' · '+(x.pass?'Pass':'Fail'),x.detail,x.pass);
+  $('receiptTitle').textContent=`Public tool receipts · ${peer.steps.length}`;
+  for(const [i,s] of peer.steps.entries())
+    detail('receipts',`0${i+1} / ${label[s.agent]}`,JSON.stringify(s.receipt,null,2),true,s.tool);
+  if(ok){
+    if(c.complete) full(c);
+    else held(c,peer.steps[0].result);
+  }
+  out.dataset.state=ok?'verified':'failed';
+  $('verdict').focus({preventScroll:true});
+  if(matchMedia('(max-width:780px)').matches) out.scrollIntoView({block:'start'});
+  else window.scrollTo(0,0);
+}
+function full(c){
+  const path=(title,mid,first,second)=>`<div class="path"><h3>${title}</h3>
+    <div class="trip"><b>${pct(c.baseline)}</b><small>${pp(first)}<i></i></small><b>${pct(mid)}</b><small>${pp(second)}<i></i></small><b>${pct(c.current)}</b></div></div>`;
+  $('analysis').innerHTML=`<section class="math">
+    <p class="kicker">Rebuilt from counts</p>
+    <h2>Two paths to ${pp(c.delta)}</h2>
+    ${path('Change traffic mix, then rates',c.atOldRates,c.atOldRates-c.baseline,c.current-c.atOldRates)}
+    ${path('Change rates, then traffic mix',c.atOldWeights,c.atOldWeights-c.baseline,c.current-c.atOldWeights)}
+    <p>Average each factor’s contribution across both orders. This gives <strong>${pp(c.mix)}</strong> from traffic mix and <strong>${pp(c.within)}</strong> from segment rates.</p>
+  </section>
+  <section id="experiment" class="paper">
+    <p class="kicker">Test an explanation</p>
+    <h2 id="trial"></h2>
+    <div id="comparison" aria-live="polite"></div>
+    <div id="adjust" hidden><label for="allocation">Try another split · hold the total fixed</label>
+      <input id="allocation" type="range" min="-2" max="10" step=".5"></div>
+    <button type="button" class="primary" id="challenge"></button>
+  </section>`;
+  const button=$('challenge');
+  const slide=$('allocation');
+  let demo=false;
+  function show(){
+    const observed=record.peer.steps[2].result;
+    const proposed=demo ? {mix:Number(slide.value),within:c.delta-Number(slide.value)} : {mix:observed.mix,within:observed.within};
+    $('adjust').hidden=!demo;
+    slide.setAttribute('aria-valuetext',pp(proposed.mix)+' from mix and '+pp(proposed.within)+' from rates');
+    const {claim}=verify(record.peer.steps,{id:record.peer.id,threshold:record.peer.threshold,claim:proposed});
+    record.experiment=demo?{kind:'local alternative attribution',claim}:null;
+    const row=(name,x,y)=>`<tr><th scope="row">${name}</th><td>${pp(x)}</td><td class="${Math.abs(x-y)>1e-8?'mismatch':''}">${pp(y)}</td></tr>`;
+    $('experiment').dataset.state=claim.pass?'matched':'rejected';
+    $('trial').textContent=!demo?'Can the right total hide a mistake?':claim.pass?'Both contributions match.':'Right total. Wrong explanation.';
+    const reason=claim.pass?'This split also matches both paths. The segment counts support each contribution.':
+      c.mix===0?'Claim rejected. The traffic shares held steady, so mix contributes zero.':
+      claim.within>=0?'Claim rejected. Both groups improved. Their rates must contribute a decrease.':
+      'Claim rejected. Both rates fell by exactly 1 pp. This split gives them a different contribution.';
+    $('comparison').innerHTML=`<table><thead><tr><th>Factor</th><th>Rebuilt</th><th>${demo?'Test claim':'RiskRCA'}</th></tr></thead>
+      <tbody>${row('Traffic mix',c.mix,claim.mix)}
+      ${row('Within groups',c.within,claim.within)}
+      ${row('Total',c.delta,claim.mix+claim.within)}</tbody></table>
+      <p>${demo?reason:'Both contributions agree. Try assigning the entire increase to '+(c.mix===0?'traffic mix.':'segment rates.')}</p>`;
+    button.textContent=demo?'Restore original explanation ↺':'Test a wrong explanation →';
+  }
+  button.onclick=()=>{
+    demo=!demo;
+    if(demo)slide.value=c.mix===0?c.delta:0;
+    show();
+  };
+  slide.oninput=show;
+  show();
+}
+function held(c,result){
+  const windowInfo=(label,w)=>`<div class="spread hold"><div><h3>${label}</h3><p>${w.rejected} / ${w.n} known · ${w.unknown} unknown</p></div><b>${pct(w.rate)}</b></div>`;
+  $('analysis').innerHTML=`<section class="math"><p class="kicker">Selected sample · France</p><h2>${pp(c.delta)} among known outcomes</h2>
+    ${windowInfo('Baseline',result.baseline)}${windowInfo('Current',result.current)}
+    <p>The 95% interval spans ${pp(c.ci[0])} to ${pp(c.ci[1])}. This describes the classified sample only.</p></section>
+    <section class="paper"><p class="kicker">Attribution withheld</p><h2>Why only three receipts?</h2>
+    <p>Collection stopped before all pages were retrieved. Eleven outcomes in the selected sample remain unknown. Neither traffic mix nor changes within groups can be estimated.</p>
+    <p>The lead skipped attribution and asked the strategy reviewer what to collect next. Finish collecting the pages and resolve missing outcomes before comparing windows.</p></section>`;
+}
+$('save').onclick=()=>{
+  if(!record)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='Second-Look-'+record.peer.id+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+init();
+busy(false);

@@ -1,3 +1,5 @@
+import { interpolate, selectedSample } from './what-if.mjs';
+
 const shapes = {
   nodes:'M12 7v4M5 16v-5h14v5M12 11v5M9 2h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM10 16h4v5h-4z',
   layers:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5',
@@ -59,14 +61,101 @@ function comparisons(data, view) {
     <div class="rail"><i style="width:${s.current[key]*100/max}%"></i></div></div>`).join('')}</div>`;
 }
 
-export function draw(d,view){
-  const byId=id=>document.getElementById(id);
-  const flows=view==='mix' && d.segments.length===2 && d.segments.every(s=>Math.min(s.current.weight,s.baseline.weight)>=15);
-  byId('chartTitle').textContent=!d.complete?'Classified sample':view==='mix'?'Traffic share':'Rejection rate by segment';
-  byId('tabs').hidden=!d.complete;
-  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
-  byId('plot').innerHTML=flows?ribbons(d.segments):comparisons(d,view);
-  byId('legend').innerHTML=flows?d.segments.map((s,i)=>`<span class="legend-item">${swatch(i)}${escape(s.name)} advertisers</span>`).join(''):
-    d.complete?'Top bar · Baseline &nbsp; / &nbsp; Bottom bar · Current':'11 unknown outcomes excluded · Collection incomplete';
+const byId=id=>document.getElementById(id);
+function paintSlider(el,description){
+  el.style.setProperty('--fill',(100*el.valueAsNumber/Number(el.max))+'%');
+  el.setAttribute('aria-valuetext',description);
 }
 
+function simulate(d){
+  const {mix} = interpolate(d,0);
+  const subject = mix?'mix':'rates';
+  const label = mix?'Shift from baseline traffic shares to current shares':'Shift from baseline rejection rates to current rates';
+  byId('chartTitle').textContent=mix?'Vary traffic mix':'Vary group rates';
+  byId('plot').innerHTML=`<div class="scenario">
+    <div class="scenario-stat">
+      <output id="whatif-rate" for="whatif-slider" aria-label="Simulated rejection rate"></output>
+      <div><strong>Simulated rejection rate</strong><span id="whatif-delta"></span></div>
+    </div>
+    <div class="scenario-values">${d.segments.map((s,i)=>`<span class="legend-item">${swatch(i)}<span>${escape(s.name)}</span> <b></b></span>`).join('')}</div>
+    <div>
+      <input id="whatif-slider" type="range" min="0" max="100" step="1" value="0" aria-label="${label}" aria-describedby="legend">
+      <div class="scenario-axis" aria-hidden="true"><span>Baseline ${subject}</span><b id="whatif-progress"></b><span>Current ${subject}</span></div>
+    </div>
+  </div>`;
+  byId('legend').innerHTML=`<div class="scenario-note">${mix?
+    'Hold each group’s current rejection rate fixed. Slide to change the traffic mix.':
+    'Traffic shares stayed the same. Slide to change each group’s rejection rate.'}</div>`;
+  const slider=byId('whatif-slider');
+  const labels=document.querySelectorAll('#plot .scenario-values b');
+  const update=()=>{
+    const position=slider.valueAsNumber;
+    const {rate,difference,values}=interpolate(d,position);
+    byId('whatif-rate').textContent=fmt(rate)+'%';
+    const gap = Math.abs(difference)<.005?'Under 0.01':fmt(difference);
+    byId('whatif-delta').textContent=Math.abs(difference)<1e-10?
+      `Matches the observed ${fmt(d.current.rate)}%.`:
+      `${gap} pp ${difference<0?'below':'above'} the observed ${fmt(d.current.rate)}%`;
+    labels.forEach((el,i)=>el.textContent=fmt(values[i])+'%');
+    byId('whatif-progress').textContent=position+'%';
+    paintSlider(slider,`${position}% of the way to the current ${subject}. Simulated rejection rate ${fmt(rate)}%.`);
+  };
+  slider.oninput=update;
+  update();
+}
+
+function showBounds(d,interactive){
+  const low=selectedSample(d,d.baseline.unknown,0).difference;
+  const high=selectedSample(d,0,d.current.unknown).difference;
+  const total=d.baseline.unknown+d.current.unknown;
+  byId('legend').innerHTML=`<div class="scenario-note">With ${total} unknown outcomes, the selected sample’s rate change could span
+    <b>${signed(low)} to ${signed(high)} pp</b>.${low<0&&high>0?' The sign could flip.':''}
+    Missing pages leave the full change unknown.</div>`;
+  byId('chartTitle').textContent=interactive?'Unknown outcomes':'Classified sample';
+  if(!interactive){
+    byId('plot').innerHTML=comparisons(d,'mix');
+    return;
+  }
+  const windows=['baseline','current'];
+  byId('plot').innerHTML=`<div class="scenario">
+    <div class="scenario-stat">
+      <output id="whatif-delta" for="whatif-baseline whatif-current" aria-label="Selected sample change"></output>
+      <div><strong>Selected sample change</strong><span id="whatif-rate"></span></div>
+    </div>
+    <div>How many unknown outcomes count as rejections?
+    ${windows.map((key,i)=>`<div class="scenario-range">
+      <label for="whatif-${key}">${i?'Current':'Baseline'}</label>
+      <input type="range" id="whatif-${key}" min="0" max="${d[key].unknown}" value="${i?0:d[key].unknown}" aria-label="${key} unknown ads assumed rejected" aria-describedby="legend">
+      <span></span>
+    </div>`).join('')}</div>
+  </div>`;
+  const ranges=windows.map(k=>byId('whatif-'+k));
+  const update=()=>{
+    const values=ranges.map(el=>el.valueAsNumber);
+    const result=selectedSample(d,...values);
+    byId('whatif-delta').textContent=signed(result.difference)+' pp';
+    byId('whatif-rate').textContent=fmt(result.baseline)+'% → '+fmt(result.current)+'%';
+    ranges.forEach(el=>{
+      const value=`${el.value} of ${el.max}`;
+      paintSlider(el,value+' unknown ads assumed rejected');
+      el.nextElementSibling.textContent=value;
+    });
+  };
+  ranges.forEach(el=>el.oninput=update);
+  update();
+}
+
+export function draw(d,view){
+  const tabs=byId('tabs');
+  if(!d.complete&&view==='rates')view='mix';
+  tabs.querySelector('[data-view="mix"]').textContent=d.complete?'Mix':'Sample';
+  tabs.querySelector('[data-view="rates"]').hidden=!d.complete;
+  tabs.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
+  if(!d.complete)return showBounds(d,view==='whatif');
+  if(view==='whatif')return simulate(d);
+  const flows=view==='mix' && d.segments.length===2 && d.segments.every(s=>Math.min(s.current.weight,s.baseline.weight)>=15);
+  byId('chartTitle').textContent=view==='mix'?'Traffic share':'Rejection rate by segment';
+  byId('plot').innerHTML=flows?ribbons(d.segments):comparisons(d,view);
+  byId('legend').innerHTML=flows?d.segments.map((s,i)=>`<span class="legend-item">${swatch(i)}${escape(s.name)}${d.id==='custom'?'':' advertisers'}</span>`).join(''):
+    'Top bar · Baseline &nbsp; / &nbsp; Bottom bar · Current';
+}

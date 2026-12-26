@@ -140,3 +140,36 @@ th,td{font-size:13px}.tablebox{margin:14px -6px}#modal{padding:20px}#dialogTitle
   .rates>div{max-width:33%}
 }
 @media(max-width:420px){.rates strong{font-size:6.8vw}.change strong{font-size:5.4vw}.rates>.ico{display:none}}
+.peerLink{display:inline-flex;align-items:center;gap:6px;margin-left:auto;white-space:nowrap;line-height:1.3;color:#123c32;font-size:14px;font-weight:650;border:1px solid #bfd1c2;border-radius:9px;padding:11px 15px;background:#ffffffa8}
+.peerLink:hover{background:white;text-decoration:none;border-color:#7b9683}
+.imports,.imports a{display:flex;align-items:center;gap:8px}
+.imports{flex-wrap:wrap;gap:15px;margin:14px 0 20px;border-bottom:1px solid var(--line);padding-bottom:14px;font-size:14px}
+.imports a{color:var(--green);font-weight:600}
+#body #countsCSV[hidden]{display:none}
+#importStatus{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.finding>div{flex:1 1 78%}.finding .peerLink{margin:0 0 0 53px}}
+@media(max-width:580px){.finding .peerLink{margin:0}.imports{gap:12px}}
+.reviewActions{display:flex;align-items:center;gap:10px;flex:none}
+#memo{display:none}
+@media(max-width:580px){.reviewActions button{font-size:13px;padding:0 12px}}
+@media(max-width:355px){.reviewActions{flex-wrap:wrap}}
+@page{margin:14mm}
+@media print{
+  html,body,body:has(dialog[open]){background:white;overflow:visible}
+  body>:not(#memo),dialog::backdrop{display:none!important}
+  #memo{display:block;font-size:10pt;line-height:1.4;color:#132e27;overflow-wrap:anywhere}
+  #memo h1{font-size:25pt;margin:14pt 0 6pt}
+  #memo h2{font-size:13pt;margin:14pt 0 4pt;break-after:avoid}
+  .memo-line,.memo-numbers{display:flex;align-items:center;justify-content:space-between}
+  .memo-line{padding-bottom:6pt;border-bottom:2pt solid}
+  .memo-line strong{font-size:16pt;letter-spacing:-.04em}
+  .memo-numbers{margin:12pt 0 0;border-block:1pt solid #adb9b4;padding:8pt 0;font-size:9pt}
+  .memo-numbers b{display:block;font-size:17pt}
+  #memo table{table-layout:fixed;width:100%;font-size:9pt}
+  #memo td,#memo th{padding:4pt;border-bottom:1px solid #d6e2dc;font-size:9pt;white-space:normal;overflow-wrap:anywhere;text-align:right}
+  #memo td:first-child,#memo th:first-child{text-align:left;width:24%}
+  #memo small{display:block;font-size:8pt;margin:0;color:#476558}
+  .memo-checks div{display:grid;grid-template-columns:28% 1fr;border-bottom:1px solid #d6e2dc;padding:3pt 0;font-size:9pt;break-inside:avoid}
+  .memo-end{margin-top:16pt;padding-top:8pt;border-top:1px solid;font-size:8pt;color:#38564b;break-inside:avoid}
+  .memo-end strong{display:block;margin-top:5pt}
+}

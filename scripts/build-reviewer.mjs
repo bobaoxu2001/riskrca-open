@@ -1,0 +1,18 @@
+// Build only the caller, its local assets and the unmodified browser runtime.
+import { cp, mkdir, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+if (!process.argv[2]) throw new Error('Provide a separate output directory.');
+const out=resolve(process.argv[2]);
+if(out.startsWith(root) || root.startsWith(out+'/')) throw new Error('Stage the reviewer outside the source tree.');
+await mkdir(out,{recursive:true});
+const files=['index.html','review.css','review.mjs','lens.svg','peer.mjs','verify.mjs','METHOD.md','PROTOCOL.md','vercel.json'];
+const shared=['runtime','fonts','NOTICE','LICENSE'];
+const allowed=new Set([...files,...shared,'.gitignore','.vercel']);
+if((await readdir(out)).some(name=>!allowed.has(name))) throw new Error('Choose an empty output directory or a prior reviewer build.');
+for (const name of [...files,...shared]){
+  const from=resolve(root,files.includes(name)?'reviewer':'.',name);
+  await cp(from,resolve(out,name),{recursive:true,filter:file=>!file.endsWith('/.DS_Store')});
+}
+console.log('Built Second Look in '+out);

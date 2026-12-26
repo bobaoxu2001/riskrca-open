@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Second Look · Cross-site review for RiskRCA</title>
+<meta name="description" content="Check a RiskRCA explanation on a second origin. Inspect the public tool receipts and rebuild the answer from counts.">
+<link rel="stylesheet" href="./review.css">
+<link rel="icon" href="./lens.svg">
+<script type="module" src="./review.mjs"></script>
+</head>
+<body>
+<header><div class="frame spread">
+  <a class="brand" href="./"><img width="35" height="35" src="./lens.svg" alt="">Second Look</a>
+  <a class="back" href="https://riskrca-open.vercel.app/" rel="noreferrer">Open RiskRCA ↗</a>
+</div></header>
+<main class="frame">
+<noscript>Enable JavaScript to run this review.</noscript>
+<div id="intro">
+  <p class="kicker">Cross-site verification</p>
+  <h1>The total checks out.<br>Does the explanation?</h1>
+  <p class="lede">A spike in ad rejections can look like a policy problem. Check the explanation by rebuilding the numbers on a second site.</p>
+</div>
+<div id="layout">
+  <section id="art" aria-label="How it works">
+    <svg aria-hidden="true" viewBox="0 0 540 190" fill="none">
+      <defs>
+        <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#c0d1ff" opacity=".18"/></pattern>
+        <pattern id="ruling" width="8" height="8" patternTransform="rotate(32)" patternUnits="userSpaceOnUse"><path d="M0 0V10" stroke="#213772" stroke-width="2" opacity=".45"/></pattern>
+        <clipPath id="left"><circle cx="215" cy="95" r="85"/></clipPath>
+      </defs>
+      <rect width="540" height="190" fill="url(#dots)"/>
+      <circle cx="215" cy="95" r="85" fill="#acbdff"/>
+      <circle cx="325" cy="95" r="85" fill="#9ae2cf"/>
+      <circle cx="325" cy="95" r="85" clip-path="url(#left)" fill="url(#ruling)"/>
+      <path d="M45 95H495" stroke="#f0f3ff" stroke-dasharray="4 7"/>
+      <path d="M162 97V110M175 76V110M188 84V110M201 69V110" stroke="#17264a" stroke-width="7" stroke-linecap="round"/>
+      <path d="M339 80H379M339 95H366M339 110H379" stroke="#17264a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="270" cy="95" r="23" fill="#17264a"/><path d="M261 95L267 101L279 88" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="spread"><div><p class="kicker">01 / RiskRCA</p><h2>Read the case</h2><p>Request public counts and the four agents’ tool receipts.</p></div>
+    <div><p class="kicker">02 / Second Look</p><h2>Redo the math</h2><p>Try a wrong explanation that still adds up to the right total.</p></div></div>
+  </section>
+  <form id="consent">
+    <h2>Choose a public case</h2>
+    <div class="controls">
+      <label>Investigation<select id="case">
+        <option value="mix">Traffic mix</option><option value="drift">Rate drift</option><option value="partial">France sample</option>
+      </select></label>
+      <label>Alert threshold<select id="threshold"></select></label>
+    </div>
+    <div class="permission">
+      <p class="kicker">Read only · One run</p>
+      <p>Connect to <strong>riskrca-open.vercel.app</strong> and run its published agent network here. The tools receive the selected case and threshold. No private counts, notes or model key.</p>
+    </div>
+    <button id="connect" class="primary" disabled>Connect &amp; verify <span aria-hidden="true">→</span></button>
+    <button type="button" id="cancel" hidden>Cancel</button>
+  </form>
+</div>
+<p id="status" role="status" hidden></p>
+<section id="outcome" aria-labelledby="verdict" hidden>
+  <div class="headline">
+    <div><p class="kicker" id="signal"></p><h1 id="verdict" tabindex="-1"></h1></div>
+    <button id="save" type="button">Export review ↓</button>
+  </div>
+  <div id="analysis"></div>
+  <div class="proof">
+    <section><h2 id="quality">Consistency checks</h2><div id="checks"></div></section>
+    <section><h2 id="receiptTitle">Public tool receipts</h2><div id="receipts"></div></section>
+  </div>
+  <p class="scope">Second Look checks the figures against pinned example counts and recomputes the decision rules. It cannot establish who collected the data or prove causation. Both sites are part of the RiskRCA project.</p>
+</section>
+</main>
+<footer class="frame spread"><span>Read-only analysis · No enforcement access</span>
+<div><a href="./METHOD.md">Method ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/tree/main/reviewer" rel="noreferrer">Source ↗</a></div></footer>
+</body>
+</html>

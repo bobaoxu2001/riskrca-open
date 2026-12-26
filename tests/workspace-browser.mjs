@@ -21,7 +21,10 @@ try {
     }
     return route.continue();
   });
-  await page.goto(site.href,{waitUntil:'networkidle'});
+  // Allow for cold cross-region asset fetches. Keep the interaction deadline separate.
+  const start=performance.now();
+  await page.goto(site.href,{waitUntil:'networkidle',timeout:45000});
+  console.log('Navigation to network idle (ms)',Math.round(performance.now()-start));
   const el=q=>page.locator(q);
   const text=q=>el(q).innerText();
   await el('.ns-chat').waitFor();

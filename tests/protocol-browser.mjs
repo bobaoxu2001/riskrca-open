@@ -126,6 +126,30 @@ try {
       assert.deepEqual(state,local.before);
     }
   }
+  const markers=await page.evaluate(async()=>{
+    const {engine}=window.__nsweb;
+    const {GuidedPolicy}=await import('./protocol-guided.mjs');
+    const note=document.querySelector('#turnEvidence');
+    const original=engine.top.llm;
+    try {
+      engine.top.llm=new GuidedPolicy(engine.trace,'mix',2);
+      await engine.runTurn('Check the mix example.');
+      const withReads=note.textContent;
+      engine.top.llm={chat:async()=>({content:'An answer without a tool call.',toolCalls:[]})};
+      await engine.runTurn('Answer without using tools.');
+      const withoutReads=note.textContent;
+      document.querySelector('#ns-newchat').click();
+      return {withReads,withoutReads,cleared:note.hidden&&!note.textContent};
+    } finally {engine.top.llm=original;}
+  });
+  assert.match(markers.withReads,/mix at 2 pp · counts, checks, breakdown, strategy/);
+  assert.match(markers.withoutReads,/No confirmed case read/);
+  assert.ok(markers.cleared);
+  await page.locator('#tips').click();
+  await page.locator('[data-prompt="2"]').click();
+  assert.match(await page.locator('#ns-input').inputValue(),/drift/);
+  assert.equal(await page.locator('#turnEvidence').isHidden(),true);
+  console.log('PASS · Chat marks evidence per turn, flags a tool-free response and stages a question without sending');
   assert.deepEqual(errors,[]);
   console.log("PASS · Switch requires confirmation, both cancel paths preserve the old view and the selected case updates visibly");
 } finally {

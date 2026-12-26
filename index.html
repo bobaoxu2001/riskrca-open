@@ -9,6 +9,7 @@
 <link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="preload" as="font" crossorigin href="./fonts/dm-sans.woff2" type="font/woff2">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./what-if.css">
 <link rel="stylesheet" href="./assistant.css">
 <script type="module" src="./app.mjs"></script>
 <script type="module" src="./site.js"></script>
@@ -33,7 +34,7 @@
 <section class="hero" aria-label="Rate comparison">
 <div class="hero-top"><span class="kicker">Ad rejection rate</span><button id="more" class="tip" aria-label="How this metric is calculated"><i data-icon="info"></i></button></div>
 <div class="rates" id="rates"></div>
-<div class="chart-title"><h2 id="chartTitle">Traffic share</h2><div id="tabs" role="group" aria-label="Comparison"><button data-view="mix" aria-pressed="true">Mix</button><button data-view="rates" aria-pressed="false">Rates</button></div></div>
+<div class="chart-title"><h2 id="chartTitle">Traffic share</h2><div id="tabs" role="group" aria-label="Comparison"><button data-view="mix" aria-pressed="true">Mix</button><button data-view="rates" aria-pressed="false">Rates</button><button data-view="whatif" aria-pressed="false">What if</button></div></div>
 <div class="plot" id="plot"></div>
 <div id="legend"></div>
 </section>
@@ -52,7 +53,7 @@
 </div>
 <div class="panel gate"><div class="row"><h3>Evidence checks</h3><span id="pass" class="tag"></span></div><div id="checks"></div></div>
 </div>
-<div class="panel review"><div><h3>Human review</h3><p id="action"></p></div><button id="decide" class="primary">Record decision<i data-icon="arrow"></i></button></div>
+<div class="panel review"><div><h3>Human review</h3><p id="action"></p></div><div class="reviewActions"><button class="secondary" id="print">Print brief</button><button id="decide" class="primary">Record decision<i data-icon="arrow"></i></button></div></div>
 </section>
 <section id="assistant" class="assistant block" aria-labelledby="assistant-heading">
 <div class="row"><div><p class="eyebrow">Open agentic web</p><h2 id="assistant-heading">Ask RiskRCA</h2></div><button class="secondary" id="tips">Sample questions<i data-icon="help"></i></button></div>
@@ -63,4 +64,5 @@
 <footer><a class="brand" href="#investigation"><img width="26" height="26" src="./mark.svg" alt="">RiskRCA</a><span>Analysis only. No enforcement access.</span><a href="./riskrca.network.json">Network JSON ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open">Source ↗</a></footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="plain" aria-label="Close" id="close"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
+<article id="memo"></article>
 </body></html>

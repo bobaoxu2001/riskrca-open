@@ -31,6 +31,12 @@ within = 100 × (r₁ − r₀) × (w₀ + w₁) / 2
 
 Their sum is exactly 100 × (w₁r₁ − w₀r₀). Summing over segments therefore recovers the observed overall change. This symmetric decomposition shares the interaction equally. Swapping windows reverses each contribution. The engine checks the identity to 1e−10 pp before displaying rounded values. It describes how the numbers add up. Explaining *why* the traffic or rates changed requires additional evidence.
 
+## What the sliders mean
+
+**Traffic mix.** The What if control interpolates each segment's weight between windows at the current segment rates. At zero, the estimated share is 80% × 4% + 20% × 24% = 8%. Halfway it is 12%, and the actual mix gives 16%. This is one path through the data. If the weights are unchanged, the control varies the segment rates at the common weights. The tab leaves all observed counts and the reported symmetric contributions intact. The [second site](https://riskrca-review.vercel.app/) calculates both paths independently.
+
+**Unknown outcomes.** In France, keeping just the selected sample, the smallest possible change is 100 × (93/200 − 312/642) = −2.10 pp. The largest is 100 × (96/200 − 304/642) = +0.65 pp. Every one of the 9 × 4 possible count assignments lies in that range. It describes sensitivity to unclassified outcomes. The interval in the checks describes sampling variation among known outcomes. Neither analysis recovers the uncollected pages.
+
 ## When a reviewer gets an alert
 
 1. Both windows need complete coverage for a segment breakdown. An unavailable contribution stays null.

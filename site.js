@@ -1,6 +1,7 @@
 // Adapted from Cognizant AI Lab's Apache-2.0 agentify-website mount template.
 // Keep the investigation usable if a module or discovery file is unavailable.
 import { isPublicQuery } from "./protocol-actions.mjs";
+import { observeChat } from "./chat-evidence.mjs";
 import { cases } from "./evidence.mjs";
 
 export async function confirmView(items) {
@@ -55,9 +56,10 @@ async function mount() {
       sandboxWorkerUrl: new URL("./runtime/sandbox-worker.js", import.meta.url).href,
     });
     engine.onActionConfirm = confirmView;
+    observeChat(engine);
     engine.onConsent = async () => "decline"; // No outbound agent sites or MCP servers.
     if (!engine.byokKey || engine.byokKey === "demo") {
-      status.textContent = "Add a provider key in AI model settings to chat. Saved keys stay in browser storage.";
+      status.textContent = "Choose a tool-capable model in AI model settings. Saved keys stay in browser storage.";
     } else {
       status.textContent = "Provider configured. You review any case switch before it runs.";
       const first = document.querySelector("#ns-msgs .ns-msg.bot");

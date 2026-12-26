@@ -2,20 +2,32 @@
 
 **When ad rejections climb from 9% to 16%, did anyone actually get worse?**
 
-[Investigate in your browser](https://riskrca-open.vercel.app/) · [Agent manifest](https://riskrca-open.vercel.app/agent-manifest.json) · [Portable network](https://riskrca-open.vercel.app/riskrca.network.json) · [Verification runs](https://github.com/bobaoxu2001/riskrca-open/actions/workflows/verify.yml)
+[Investigate in your browser](https://riskrca-open.vercel.app/) · [Challenge the explanation on a second site](https://riskrca-review.vercel.app/) · [Agent manifest](https://riskrca-open.vercel.app/agent-manifest.json) · [Portable network](https://riskrca-open.vercel.app/riskrca.network.json) · [Verification runs](https://github.com/bobaoxu2001/riskrca-open/actions/workflows/verify.yml)
 
 In the first case, the rejection rate **falls one percentage point in each group**. More traffic comes from the group with a higher rate. At the old traffic weights, the new rate would be 8%. RiskRCA helps an integrity analyst work out whether to investigate traffic allocation, inspect matched examples, or collect better data before changing a policy.
 
 ![Traffic mix investigation with four tool results and a seven point aggregate increase](docs/investigation.png)
 
-## Reproduce a decision in a minute
+## Reproduce a decision
 
-1. Open **Traffic mix**, select **Rates**, then **Run agents**. The four browser agents perform real tool calls under a local, deterministic policy. This path needs no account, key or paid inference. The mix contribution is +8 pp. Within-group changes contribute −1 pp. Open a tool result to inspect its inputs and output.
+1. Open **Traffic mix**, select **Rates**, then **What if**. Slide between the original weights and the current ones to see the rate move from 8% to 16%. Select **Run agents**. The four browser agents perform real tool calls under a local, deterministic policy. This path needs no account, key or paid inference. The mix contribution is +8 pp. Within-group changes contribute −1 pp. Open a tool result to inspect the counts, threshold and outcome.
 2. Choose **Rate drift**. The same baseline now moves by 4 pp entirely within groups. Under **Evidence**, move the threshold to 5 pp. The recommendation changes to monitoring and the previous run and review are cleared.
-3. Choose **France sample** and run again. The verifier finds incomplete collection and 11 unknown outcomes. The lead skips attribution. The public comparison cannot support a market-wide conclusion.
-4. Try **Use my data** with two sets of aggregate counts. Custom inputs are calculated locally and excluded from agent tools. Record a human decision and export a JSON report before switching inputs. The app has no enforcement operation.
+3. Choose **France sample** and run again. The verifier finds incomplete collection and 11 unknown outcomes. The lead skips attribution. Try both extremes in **What if**. The 11 unresolved outcomes alone can change the sign of the selected-sample difference, even before considering missing pages.
+4. Try **Use my data** with the [CSV template](inputs-example.csv) or fill in two sets of aggregate counts. Custom inputs are calculated locally and excluded from agent tools. Record a human decision, then print a brief or export a JSON report before switching inputs. The app has no enforcement operation.
 
-**Agent chat** uses the same graph with a visitor-selected model provider. Only this optional path requires a key. The provider receives the chat and any public case evidence read during the conversation. Never paste private data into chat. The reference runtime can save keys in browser storage. Use a limited key and delete the saved setup on shared devices.
+## Test a wrong explanation on another site
+
+1. Open [Second Look](https://riskrca-review.vercel.app/#case=mix&threshold=2) and choose **Connect & verify**. The caller asks permission before contacting RiskRCA. It loads the public graph, executes it in its own browser runtime and gets the counts through an isolated action bridge. Both deployments belong to this project.
+2. Check the two paths. Changing traffic weights first gives **9 → 17 → 16%**. Changing rates first gives **9 → 8 → 16%**. The separate [verifier](reviewer/verify.mjs) checks the source counts against the published examples and reconstructs the contributions, confidence interval and review decision. It imports no publisher calculation code.
+3. Choose **Test a wrong explanation**. A false claim of 0 pp from mix and +7 pp from rates still explains the total. Drag the slider to find the only allocation that fits the counts. Open a tool receipt or download the review. Repeat with the France sample to see why three receipts are sufficient to withhold attribution.
+
+![Two paths and a balanced explanation that fails the independent check](docs/second-look.png)
+
+[What is checked](reviewer/METHOD.md) · [Reuse the cross-site client](reviewer/PROTOCOL.md)
+
+## Optional model chat
+
+**Agent chat** uses the same graph with a visitor-selected model provider. Only this optional path requires a key. The provider receives the chat and any public case evidence read during the conversation. Never paste private data into chat. The indicator above the input reports which reads the chat actually made on the latest turn. A model might answer without tools or misinterpret a valid result. Confirm claims against the case. The reference runtime can save keys in browser storage. Use a limited key and delete the saved setup on shared devices.
 
 ## What changed during the challenge
 
@@ -26,6 +38,7 @@ During the Open Agentic Web Challenge I built a four-agent graph with executable
 ## Integrate or reuse
 
 - Ask a compatible caller to load the network identifier `https://riskrca-open.vercel.app/riskrca` after the visitor approves. The caller can read example counts, evidence checks, the numerical breakdown and review guidance. It cannot access workspace state or change a case.
+- Process a CSV offline in Node with `node scripts/compare.mjs --threshold 5 < inputs-example.csv`. The [CSV and CLI guide](IMPORT.md) explains valid inputs, errors and JSON output. No package installation or network access is needed.
 - Import [evidence.mjs](evidence.mjs) into another site for a dependency-free rate decomposition. The [method and examples](EVIDENCE.md) describe all units, limits and validation rules.
 - See [PROTOCOL.md](PROTOCOL.md) for the graph, website actions, experimental WebMCP support, model setup, permissions and cross-site checks. The browser bridge works without a hosted MCP server.
 
@@ -47,6 +60,12 @@ From another terminal in this folder, open http://127.0.0.1:8080/ or run the opt
 ```sh
 node tests/workspace-browser.mjs http://127.0.0.1:8080/
 node tests/protocol-browser.mjs http://127.0.0.1:8080/
+node tests/what-if-browser.mjs http://127.0.0.1:8080/
+node tests/brief-browser.mjs http://127.0.0.1:8080/
+node tests/peer-browser.mjs
+node scripts/build-reviewer.mjs ../second-look
+# With Google Chrome installed, check both public deployments.
+node tests/live-pair.mjs
 node ../agentic-web/conformance/check_site.mjs https://riskrca-open.vercel.app/
 ```
 

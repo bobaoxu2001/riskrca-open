@@ -1,6 +1,9 @@
 import { investigate, cases } from './evidence.mjs';
 import { icon, escape as esc, fmt, signed, number, draw } from './charts.mjs';
 
+import { brief } from './brief.mjs';
+import { readCounts } from './import-counts.mjs';
+
 const $=id=>document.getElementById(id);
 const set=(id,text)=>$(id).textContent=text;
 document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon));
@@ -86,6 +89,10 @@ async function run(){
   }
 }
 $('run').onclick=run;
+function crossCheck(d){
+  if(!shared.includes(d.id))return '<a class="plain" href="#evidence">See evidence '+icon('down')+'</a>';
+  return `<a class="peerLink" href="https://riskrca-review.vercel.app/#case=${d.id}&amp;threshold=${d.threshold}" target="_blank" rel="noopener noreferrer">Verify on a second site ${icon('up')}</a>`;
+}
 function figures(){
   const d=data;
   const group=(label,w)=>`<div><small>${label}</small><strong>${fmt(w.rate)}<em>%</em></strong><span>${counts(w)}</span></div>`;
@@ -113,7 +120,7 @@ function figures(){
   }else if(d.material&&d.id==='drift'){
     summary='Traffic shares held steady. Rates rose by 3 pp for established advertisers and 8 pp for new ones.';
   }
-  $('callout').innerHTML=`<aside class="finding ${d.material?'':'warn'}"><span class="glyph">${icon(d.material?'light':'info')}</span><div><h3>${esc(headline)}</h3><p>${esc(summary)}</p></div><a class="plain" href="#evidence">See evidence ${icon('down')}</a></aside>`;
+  $('callout').innerHTML=`<aside class="finding ${d.material?'':'warn'}"><span class="glyph">${icon(d.material?'light':'info')}</span><div><h3>${esc(headline)}</h3><p>${esc(summary)}</p></div>${crossCheck(d)}</aside>`;
   renderDecision();
 }
 function select(id,threshold=2){
@@ -153,8 +160,8 @@ document.addEventListener('scroll',active,{passive:true});
 
 function method(){
   show('How the numbers work',`<p>The rejection rate is the number of observed rejections divided by classified ads in each window. An outcome alone cannot establish misconduct. Changes are measured in percentage points (pp).</p>
-  <h3>Separate two effects</h3><p>For each segment, multiply its change in traffic share by its average rejection rate. That is the mix effect. Multiply its change in rejection rate by its average traffic share for the rate effect.</p>
-  <p>These contributions add up to the overall change before rounding. This accounting does not prove causality.</p>
+  ${data.id==='partial'?'<h3>Where the sample stops</h3><p>The frozen France sample covers two Mondays, July 27 and August 3, 2026. The collection quota interrupted pagination. Eleven selected ads have unknown outcomes, so the classified sample cannot establish a market trend.</p>':'<h3>Separate two effects</h3>'+`<p>For each segment, multiply its change in traffic share by its average rejection rate. That is the mix effect. Multiply its change in rejection rate by its average traffic share for the rate effect.</p>
+  <p>These contributions add up to the overall change before rounding. This accounting does not prove causality.</p>`}
   <h3>Check uncertainty</h3><p>The descriptive 95% interval for this change is ${interval(data)}. It assumes independent observations and cannot correct incomplete coverage. Any failed check holds back the alert.</p>
   <a href="./EVIDENCE.md" target="_blank" rel="noopener">Read the method and data sources ↗</a>`);
 }
@@ -165,10 +172,26 @@ $('network').onclick=()=>{
     <div class="toolbox"><button id="copy" class="secondary">Copy address</button><a href="./riskrca.network.json" target="_blank" rel="noopener">Network JSON ↗</a><a href="./agent-manifest.json" target="_blank" rel="noopener">Manifest ↗</a></div>
     <h3>Four agents, four public reads</h3><p>The lead reads a public case, asks the verifier to check it, then requests a breakdown when coverage allows. The strategist proposes a human review.</p>
     <p>Other sites can read public examples through an isolated bridge. They cannot switch your example, see your custom counts or retrieve your decisions.</p>
+    ${shared.includes(data.id)?'<p>'+crossCheck(data)+'</p>':''}
     <h3>Choose how to run it</h3><p>Run agents uses a local rule-based policy. Agent chat runs the same network with a model you configure. A proposed case switch needs your confirmation. Neither mode can change an ad policy.</p>`);
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);set('copy','Copied');}catch{set('copy','Select the address above');}};
 };
-$('tips').onclick=()=>show('Questions for your model',`<p>Configure your provider in AI model settings. Try one of these prompts.</p><p>Why did the overall rejection share rise in the mix example?</p><p>Which checks failed in the France sample?</p><p>Open the drift example at a 5 pp threshold.</p><p>What would you review before adjusting policy?</p>`);
+$('tips').onclick=()=>{
+  const samples=[
+    'Why did the overall rejection share rise in the mix example?',
+    'Which checks failed in the France sample?',
+    'What should a reviewer do about drift at a 5 pp threshold?',
+    'Open the drift example at a 5 pp threshold.'
+  ];
+  show('Questions for your model',`<p>Choose a question to fill the chat box. Review it before sending. A provider key is required for chat.</p>
+    ${samples.map((q,i)=>`<button class="prompt" data-prompt="${i}">${esc(q)} ${icon('arrow')}</button>`).join('')}<p id="promptMessage" role="status"></p>`);
+  $('body').querySelectorAll('.prompt').forEach(button=>button.onclick=()=>{
+    const field=$('ns-input');
+    if(!field||field.disabled)return set('promptMessage','Chat is unavailable. Try Run agents instead.');
+    if(field.value.trim())return set('promptMessage','There is an unsent message. Clear it first to load a question.');
+    close();field.value=samples[Number(button.dataset.prompt)];field.focus();field.scrollIntoView({block:'center'});
+  });
+};
 
 function renderDecision(){
   set('action',decision?decision.choice+' · '+decision.reason+' · Saved in this view only.':data.action);
@@ -178,7 +201,7 @@ $('decide').onclick=()=>{
   show('Record a review decision',`<p>${esc(data.action)}</p><form id="reviewForm">
     <label for="choice">Decision</label><select id="choice"><option>Request more evidence</option><option>Monitor the next window</option><option>Review matched examples</option><option>Decline recommendation</option></select>
     <label for="reason">Your rationale</label><textarea id="reason" rows="3" required maxlength="500" placeholder="Which finding shaped your decision?"></textarea>
-    <p>This note stays in the current view. Export it before changing inputs or leaving. No policy will change.</p>
+    <p>This note stays in the current view. Printing and exporting include your note. Save a copy before changing inputs or leaving. No policy will change.</p>
     <button class="primary">Save locally</button></form>`);
   if(decision){$('choice').value=decision.choice;$('reason').value=decision.reason;}
   $('reviewForm').onsubmit=e=>{
@@ -197,6 +220,7 @@ $('export').onclick=()=>{
 function edit(){
   const seed=data.complete?data:investigate('mix');
   show('Compare your own counts',`<p>Use 2–8 distinct segments covering all classified observations in both windows. Enter aggregate counts only. This calculation stays in your tab and is unavailable to agents.</p>
+    <div class="imports"><button type="button" class="secondary" id="browse">Import CSV</button><input type="file" hidden id="countsCSV" accept=".csv,text/csv"><a href="./inputs-example.csv" download>Download template ${icon('save')}</a><span id="importStatus" role="status">A valid file replaces the rows below.</span></div>
     <form id="editForm"><div class="scroll"><div id="rows"><div class="editrow head"><span>Segment</span><span>Baseline ads</span><span>Rejected</span><span>Current ads</span><span>Rejected</span><span></span></div></div></div>
     <div class="toolbox"><button type="button" class="secondary" id="addrow">+ Segment</button><button class="primary">Calculate locally</button></div><p class="problem" role="alert" id="problem"></p></form>`,true);
   function add(s){
@@ -212,6 +236,31 @@ function edit(){
     $('rows').querySelectorAll('button').forEach(b=>b.disabled=count<=2);
   }
   seed.segments.forEach(add);
+  const input=$('countsCSV'), form=$('editForm');
+  $('browse').onclick=()=>input.click();
+  input.onchange=async()=>{
+    const file=input.files?.[0];
+    if(!file)return;
+    input.value='';
+    set('problem','');
+    set('importStatus','Checking file locally…');
+    $('browse').disabled=true;
+    form.inert=true;
+    const current=()=>$('modal').open&&$('editForm')===form;
+    try{
+      const rows=await readCounts(file);
+      if(!current())return;
+      $('rows').querySelectorAll('.values').forEach(row=>row.remove());
+      rows.forEach(add);
+      set('importStatus',rows.length+' segments loaded. Review before calculating.');
+    }catch(err){
+      if(!current())return;
+      set('importStatus','Rows unchanged.');
+      set('problem',err.message);
+    }finally{
+      if(current()){$('browse').disabled=false;form.inert=false;}
+    }
+  };
   $('addrow').onclick=()=>add();
   $('editForm').onsubmit=e=>{
     e.preventDefault();
@@ -225,6 +274,12 @@ function edit(){
     }catch(err){set('problem',err.message);}
   };
 }
+// Regenerate on print so a previous case or a discarded note cannot leak.
+window.addEventListener('beforeprint',()=>{
+  $('memo').innerHTML=brief(data,report,decision);
+});
+window.addEventListener('afterprint',()=>$('memo').replaceChildren());
+$('print').onclick=()=>window.print();
 $('custom').onclick=edit;
 select('mix');
 

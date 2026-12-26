@@ -104,3 +104,7 @@ body > dialog button { margin-right: 8px; }
 #agent-app .ns-agents{max-height:235px}
 #agent-app .ns-header{padding-bottom:12px}
 @media(max-width:720px){#agent-app .assistant-tools{display:flex;flex-direction:column}#agent-app{padding:10px}#agent-app .ns-header{font-size:13px}}
+#turnEvidence{margin:6px 10px 10px;padding:10px 12px;border-radius:8px;background:#e4f2ea;color:#135540;font:500 14px/1.5 DM,Arial,sans-serif;overflow-wrap:anywhere}
+#turnEvidence.caution{background:#fff2db;color:#783910}
+#body .prompt{display:flex;text-align:left;justify-content:space-between;line-height:1.35;gap:10px;width:100%;border-top:1px solid var(--line);padding:14px 2px;color:var(--green)}
+#body .prompt:hover{background:#eff5ef}

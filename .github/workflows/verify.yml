@@ -33,3 +33,11 @@ jobs:
         run: |
           google-chrome --version
           node upstream/conformance/check_site.mjs https://riskrca-open.vercel.app/ --chrome "$(command -v google-chrome)"
+      - name: Verify consent, remote receipts and challenged results on both sites
+        timeout-minutes: 5
+        run: |
+          runner_dir="$(mktemp -d "$RUNNER_TEMP/second-look.XXXXXX")"
+          cd "$runner_dir"
+          npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
+          node "$GITHUB_WORKSPACE/tests/peer-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/live-pair.mjs"
