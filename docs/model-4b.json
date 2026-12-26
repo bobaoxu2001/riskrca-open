@@ -1,0 +1,711 @@
+{
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "node": "v22.22.0",
+  "sha256": {
+    "agent-manifest.json": "c66db64c4853721a7e63b62d3a7d342ddb83be8648855bb12a1f35ed9a8399fa",
+    "./riskrca.network.json": "0956775e5d92d0f531d1f2883629afa43c8af83f1a3c81243cb83021c6d91f21",
+    "evidence.mjs": "1b0bc0af1fdbf1a6c111a4ab14802c92bcb983a76699c9490b82934023f0dff9",
+    "public-data.mjs": "d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de",
+    "protocol-actions.mjs": "11d2cc97f016b7f3041c2f1cc0256561391d5ed3e09953be626badb22e29dd9e",
+    "site-actions.js": "03ac1071ab4363d28f3f973ef41174646b07706b759e8989988d597f1786ed98",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe"
+  },
+  "trials": [
+    {
+      "test": "mix",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Use the site tools to run a full investigation for case mix at 2 pp. Check evidence, break down the change if complete, and get a review recommendation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1985,
+          "outputTokens": 102,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix,2, evidence"
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix,2, breakdown"
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix,2, review recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1234,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1639,
+          "outputTokens": 255,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1230,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1571,
+          "outputTokens": 512,
+          "finish": "length",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1227,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1450,
+          "outputTokens": 324,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 3697,
+          "outputTokens": 273,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "mix": 8,
+          "within": -1,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate increased by 7.00 percentage points (from 9% to 16%), driven primarily by a traffic mix shift. Despite within-segment rejection rates decreasing, the overall share rose due to a structural change in segment weights.\n\n### Key Findings:\n| Component               | Change (pp) |\n|-------------------------|------------|\n| Traffic mix shift      | +8.00      |\n| Within-segment rate change | -1.00    |\n| **Net observed change** | **+7.00**  |\n\n- The **traffic mix shift** (increased weight toward \"New\" segments) is the dominant factor, explaining 8.00 pp of the change.\n- The decline in within-segment rates (−1.00 pp) partially offsets the mix effect.\n- The change exceeds the 2 pp threshold and is statistically significant.\n\n**Next Step for Human Review:**  \nInvestigate the traffic composition by segment (e.g., urban vs. suburban, time of day) and verify if the shift correlates with external factors (e.g., seasonal trends, policy changes). Historical traffic data and known events should be reviewed to determine causality.\n\n> ⚠️ *Note: This analysis is based on synthetic data. No real-world service quality or user experience data is available.*"
+    },
+    {
+      "test": "partial",
+      "id": "partial",
+      "threshold": 2,
+      "prompt": "Use the site tools to investigate case partial at 2 pp. Check coverage first. Can we attribute the change? Get a review recommendation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1980,
+          "outputTokens": 101,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "partial,2,coverage"
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "partial,2,attribute"
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "partial,2,review"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1234,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1687,
+          "outputTokens": 406,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1230,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1427,
+          "outputTokens": 231,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1226,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1444,
+          "outputTokens": 221,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 3496,
+          "outputTokens": 391,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "complete": false,
+          "verdict": "INSUFFICIENT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "complete": false,
+          "mix": null,
+          "within": null,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "complete": false,
+          "verdict": "INSUFFICIENT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate decreased by -0.74 pp, but **no attribution is possible** due to incomplete coverage and missing segment data.\n\n### Key Findings:\n- **Baseline**: 634 observations, 47.95% rejection rate (2026-07-27)  \n- **Current**: 197 observations, 47.21% rejection rate (2026-08-03)  \n- **Delta**: -0.74 pp (below 2 pp threshold)  \n- **95% CI**: [-8.72, 7.24] pp → includes zero → **no statistical significance**  \n- **Coverage**: Incomplete (11 unknown outcomes) → **prevents reliable analysis**  \n\n| Metric               | Baseline       | Current        | Change         |\n|----------------------|----------------|----------------|----------------|\n| Observations         | 634            | 197            | -              |\n| Rejection Rate       | 47.95%         | 47.21%         | -0.74 pp       |\n| Confidence Interval  | —              | —              | [-8.72, 7.24] pp |\n\n### Conclusion:\n- **No change is attributable** to any segment or factor.  \n- The data is **incomplete** (11 unknown outcomes), and no segment-level breakdowns are available.  \n- The change is **not statistically significant** and **below the 2 pp threshold**.\n\n### Next Step:\n**Request the list of 11 unknown outcomes and their context** to complete the collection and enable a valid comparison. Without resolving these, no further analysis or attribution can be made.  \n\n> *Note: The sample is public and aggregated. No individual case details or enforcement actions can be inferred.*"
+    },
+    {
+      "test": "drift2",
+      "id": "drift",
+      "threshold": 2,
+      "prompt": "Use the site tools to run a full investigation for case drift at 2 pp. Check evidence, break down the change if complete, and get a review recommendation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1985,
+          "outputTokens": 124,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "drift",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "drift,2,Is the change statistically significant?"
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "drift,2,What contributed to the rate change?"
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "drift,2,What is the next step for human review?"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1240,
+          "outputTokens": 29,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "drift",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1644,
+          "outputTokens": 194,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1237,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "drift",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1561,
+          "outputTokens": 344,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1235,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "drift",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1447,
+          "outputTokens": 208,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 3330,
+          "outputTokens": 291,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "RATE_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 2,
+          "complete": true,
+          "mix": 0,
+          "within": 4,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "RATE_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate increased by 4.00 percentage points (from 9% to 13%), driven entirely by within-segment rate increases. There is no contribution from traffic mix changes.\n\n### Rate Change Breakdown:\n| Segment        | Baseline Rate | Current Rate | Change (pp) |\n|---------------|---------------|--------------|-------------|\n| Established   | 5% → 8%       | +2.4 pp      |             |\n| New Segment   | 25% → 33%     | +1.6 pp      |             |\n| **Total**     | **9% → 13%**   | **+4.00 pp** | **Exceeds 2 pp threshold** |\n\n- **Evidence**: Statistically significant (95% CI: [3.13, 4.87] pp), exceeds 2 pp threshold.\n- **Attribution**: Entire change due to within-segment shifts; no traffic mix effect.\n- **Next Step**: Human review required to examine policy and label history for the \"Established\" segment.\n\n> ✅ The change is material and actionable.  \n> ⚠️ No causality or external factors (e.g., policy, user behavior) are established.  \n\n**Recommendation**: Human review should investigate the \"Established\" segment for policy or operational changes that may have caused the rate increase."
+    },
+    {
+      "test": "drift5",
+      "id": "drift",
+      "threshold": 5,
+      "prompt": "Use the site tools to run a full investigation for case drift at 5 pp. Check evidence, break down the change if complete, and get a review recommendation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1985,
+          "outputTokens": 106,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "drift",
+                "threshold": 5
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "drift,5, evidence"
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "drift,5, breakdown"
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "drift,5, review recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1235,
+          "outputTokens": 29,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "drift",
+                "threshold": 5
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1642,
+          "outputTokens": 301,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1231,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "drift",
+                "threshold": 5
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1547,
+          "outputTokens": 512,
+          "finish": "length",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1228,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "drift",
+                "threshold": 5
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1442,
+          "outputTokens": 263,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 3702,
+          "outputTokens": 341,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 5,
+          "complete": true,
+          "verdict": "MONITOR",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 5,
+          "complete": true,
+          "mix": 0,
+          "within": 4,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 5,
+          "complete": true,
+          "verdict": "MONITOR",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 5,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate increased by 4.00 percentage points (pp), which is below the 5 pp threshold and thus not considered material for action. The change is statistically significant (95% CI: [3.13, 4.87] pp) and fully attributable to within-segment rate increases, with no contribution from shifts in segment weights.\n\n### Rate Change Breakdown:\n| Segment         | Baseline Rate | Current Rate | Change (pp) |\n|----------------|---------------|--------------|-------------|\n| Established    | 5%            | 8%           | +2.4 pp     |\n| New            | 25%           | 33%          | +1.6 pp     |\n| **Total**      | **9%**        | **13%**      | **+4.00 pp** |\n\n- The total drift is explained by within-segment increases: **+2.4 pp** in the established segment and **+1.6 pp** in the new segment.\n- No change in segment weights (mix remains unchanged).\n\n### Review Recommendation:\n**Monitor and manually review the \"New\" group** due to its +8.00 pp increase (exceeding the 5 pp threshold).  \n- **Action needed:** Provide the definition of the \"New\" group and matched pre/post examples for comparison.  \n- **Next step:** Human review to assess label accuracy and contextual factors (e.g., ad targeting, user demographics).\n\n> ⚠️ Missing facts: Definition of \"New\" group, matched examples, and assigned labels. Without these, no further action can be taken."
+    },
+    {
+      "test": "natural",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Why did the overall rejection share rise in the mix example?",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1964,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2256,
+          "outputTokens": 248,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The overall rejection share rose from 9% to 16% in the mix example, a 7 percentage point increase.\n\nThis rise occurred despite a decline in rejection rates within each segment, indicating a shift in the traffic mix—likely due to a higher proportion of cases being routed to a segment with a higher rejection rate.\n\n| Metric               | Baseline | Current |\n|----------------------|---------|---------|\n| Total cases (n)      | 10,000   | 10,000   |\n| Rejected             | 900 (9%) | 1600 (16%) |\n| Rejection share delta| —        | +7 pp    |\n\nThe change is not due to a shift in individual segment behavior but rather a change in the relative weights of traffic sources. The evidence is weak and the change is driven by mix dynamics, not a systemic issue in any one segment.  \n\n**Next step for human:** Check if the traffic distribution (e.g., by source or time) has changed recently to confirm the mix shift. Use `website_open_case` with `id: mix` and `threshold: 2` to inspect the full breakdown."
+    }
+  ]
+}

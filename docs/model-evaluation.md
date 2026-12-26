@@ -36,6 +36,12 @@ These are exploratory, intentionally varied questions. Repeated versions of a pr
 
 None of the four matching call sets in the first tool-first run establishes sequential reasoning. The model requested the reads and delegations together, before receiving the verifier's answer. In the three-agent example the question itself named the three agents to invoke. The tool's refusal to provide a breakdown on incomplete data is independent of the model's decision to ask.
 
+## A larger model on the same graph
+
+[Qwen3-4B-Instruct-2507, MLX 4-bit](model-4b.json) ran with ordinary generation. None of the five prompts specifies a tool name. In the first investigation it chose the counts read and all three specialist delegations. It correctly reported **9% → 16%**, a **+7 pp** change consisting of **+8 pp** from traffic mix and **−1 pp** from rates within segments.
+
+There are three limits to that result. It requested the delegations together before seeing the coverage check. The attribution specialist hit the 512-token limit, so the audit records four matching reads but fails the stricter completion test. Finally, the lead suggested comparing urban and suburban traffic, time of day and seasonal patterns. Those are possible follow-up questions. The returned groups are Established and New, with no such breakdown.
+
 ## Check the logs without a model
 
 Run from the repository root with Node.js 22 or newer.
@@ -74,6 +80,15 @@ node scripts/model-audit.mjs /tmp/control.json /tmp/unconstrained.json /tmp/tool
 export THREE="$(hf download mlx-community/Qwen2.5-3B-Instruct-4bit --revision 4f83f8f146fdf28b512a06562b671d7af4fab457)"
 node scripts/model-run.mjs "$THREE" mix partial drift2 drift5 natural > /tmp/three.json
 node scripts/model-audit.mjs /tmp/three.json
+```
+
+For the [Qwen3-4B-Instruct-2507 MLX snapshot](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit/tree/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b), two invocations used the same model and source digests. The [combined log](model-4b.json) concatenates their trial arrays in run order.
+
+```sh
+export FOUR="$(hf download mlx-community/Qwen3-4B-Instruct-2507-4bit --revision 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b)"
+node scripts/model-run.mjs "$FOUR" mix > /tmp/four-mix.json
+node scripts/model-run.mjs "$FOUR" partial drift2 drift5 natural > /tmp/four-more.json
+node scripts/model-audit.mjs /tmp/four-mix.json /tmp/four-more.json
 ```
 
 Generation can differ across machines, runtime versions and hardware load. The runner uses the reference 90-second deadline per question, a 512-token cap per generation and a 20-generation guard. Earlier exploratory files predate the additional public-data digest and explicit `toolFirst` field. Missing `toolFirst` means ordinary generation. Compare actual calls, case IDs and claims even if the program exits normally. A completed negative test is useful evidence.
