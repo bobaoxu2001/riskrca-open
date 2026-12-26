@@ -2,6 +2,8 @@
 
 The [RiskRCA network](https://riskrca-open.vercel.app/riskrca) publishes its graph as data. Second Look runs that graph on a different origin. A browser tool reads the published examples in a sandboxed frame on RiskRCA's origin. The separate verifier can then recompute the reported quantities from the receipts and challenge a proposed explanation.
 
+The separate [Check a file](./#local) mode accepts a [portable JSON claim](CLAIMS.md). A local file stays in memory and never enters the agent network. Importing a packet does not require a model, a second site or an authenticated account. Use [claim.mjs](claim.mjs) alone for offline integrations.
+
 ## What crosses the boundary
 
 1. Before every run, Second Look asks for permission to contact one origin for one public example. The consent callback receives the destination, network, case, threshold and the four possible tool names. Only an explicit `true` allows any request.
@@ -19,7 +21,7 @@ The [RiskRCA network](https://riskrca-open.vercel.app/riskrca) publishes its gra
 | `attribution` | `website_attribute_change` | Read segment counts and contributions only when the verifier reports complete coverage |
 | `strategist` | `website_review_strategy` | Read the recommended next check for a human |
 
-The router supports `mix`, `drift` and `partial`. Thresholds are numeric percentage points from 0 to 10, inclusive. A complete review normally returns four reads. The incomplete France case skips attribution and returns three. The transport contains no example counts and imports no primary-site evidence engine.
+The router supports `mix`, `drift`, `partial`, `offset` and `public`. Thresholds are numeric percentage points from 0 to 10, inclusive. A complete review normally returns four reads. The incomplete France case skips attribution and returns three. The transport contains no example counts and imports no primary-site evidence engine.
 
 ## Caller API
 
@@ -48,12 +50,14 @@ node tests/peer-browser.mjs
 node tests/peer-browser.mjs --live
 ```
 
-Both commands serve an isolated caller containing only `peer.mjs` and the unmodified runtime. The first also serves the main site's real graph and bridge on a different loopback origin. It checks that a modified graph, a write-capable catalog and a disconnected frame fail closed. The second calls the public deployment. Both exercise all three cases in Chromium, deny browser storage access to the calling page, check the actual receipts and verify zero contact on refusal. The public site must be reachable for the second command.
+Both commands serve an isolated caller containing only `peer.mjs` and the unmodified runtime. The first also serves the main site's real graph and bridge on a different loopback origin. It checks that a modified graph, a write-capable catalog and a disconnected frame fail closed. The second calls the public deployment. Both exercise all five cases in Chromium, deny browser storage access to the calling page, check the actual receipts and verify zero contact on refusal. The public site must be reachable for the second command.
+
+Run `node tests/claim-browser.mjs` for an offline full-page test. It builds a fresh reviewer, serves both sets of local assets through Playwright, checks file import and correction with networking disabled, and verifies the five public cases in the UI. The verifier tests run separately with `node --test tests/verify.test.mjs tests/claim.test.mjs`.
 
 ## Hosting
 
 To build a separate static site, run `node scripts/build-reviewer.mjs ../second-look` in the repository root and serve that output on another origin. The main deployment excludes `reviewer/` and `scripts/`. The reviewer's production peer is pinned to the public RiskRCA origin.
 
-To check both hosted pages in Chrome, run `node tests/live-pair.mjs` with Playwright installed. That test exercises the consent button, reads each receipt from the UI and tries 25 allocations per complete case with the headline total held fixed.
+To check both hosted pages in Chrome, run `node tests/live-pair.mjs` with Playwright installed. That test exercises the consent button, reads each receipt from the UI and tries 25 or 97 allocations per complete case with the headline total held fixed. It covers ten case and threshold combinations including zero and half-point values.
 
 At deployment, stage an unchanged copy of the repository's `runtime/` at the caller's own `./runtime/`. The caller does not import scripts from the publisher. Keep the [Apache 2.0 license](../runtime/LICENSE.txt) and [upstream attribution](../NOTICE). Set `Referrer-Policy: no-referrer`. Limit scripts to the caller itself, connections to the caller and `https://riskrca-open.vercel.app`, and frames to that one publisher. Local origin overrides are accepted only when both hosts are loopback addresses.

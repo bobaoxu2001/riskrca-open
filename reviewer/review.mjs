@@ -1,4 +1,5 @@
 import { runPeer, PEER_ORIGIN } from './peer.mjs';
+import { mountLocal } from './local.mjs';
 import { verify } from './verify.mjs';
 
 const $ = id => document.getElementById(id);
@@ -11,7 +12,7 @@ const cases = $('case'), threshold = $('threshold');
 for (let i=0; i<=20; i++) threshold.add(new Option(i/2 + ' pp', i/2));
 function init(){
   const id = options.get('case'), t = options.get('threshold');
-  if (['mix','drift','partial'].includes(id)) cases.value=id;
+  if (['mix','drift','partial','offset','public'].includes(id)) cases.value=id;
   threshold.value = [...threshold.options].some(x=>x.value===t) ? t : '2';
 }
 let abort, record;
@@ -85,6 +86,9 @@ function render(peer,review){
   out.hidden=false;
   $('signal').textContent=ok?'Cross-site check passed · '+peer.steps.length+' receipts':'Cross-site check failed';
   $('verdict').textContent=!ok?'The evidence disagrees.':!c.complete?'The data stop short of an answer.':
+    peer.id==='offset'?'A flat total hides two opposing shifts.':
+    c.masked?'The total stays quiet. Check individual groups.':
+    peer.id==='public' && c.material?'The share without a recorded same-day closure rose in both boroughs.':
     !c.material?'The change falls below the alert threshold.':c.verdict==='MIX_SHIFT'?'Traffic mix explains the rise.':'Rates rose within both groups.';
   $('quality').textContent=`Consistency checks · ${checks.filter(x=>x.pass).length}/${checks.length}`;
   for(const x of checks)detail('checks',x.label+' · '+(x.pass?'Pass':'Fail'),x.detail,x.pass);
@@ -101,14 +105,26 @@ function render(peer,review){
   else window.scrollTo(0,0);
 }
 function full(c){
+  const id=record.peer.id;
+  const nyc=id==='public', offset=id==='offset';
+  const mixName=nyc?'Request mix':offset?'Group mix':'Traffic mix';
+  const highlight=nyc?'NYC 311 · Heat and hot water complaints':offset?'Opposing shifts · Two equal groups':'Rebuilt from counts';
+  const description=nyc?
+    'Share of HPD complaints with no recorded same-day closure, Jan 13–19 vs Jan 20–26, 2025. One missing closure timestamp counts toward this metric.':
+    offset?'Group A rose from 5% to 25%. Group B fell from 25% to 5%. Both pass the adjusted group check, even though the overall verdict is Monitor.':'';
+  const explanation=offset?'Equal group sizes make the +20 and −20 pp changes cancel out.':
+    'Averaging both paths gives <strong>'+pp(c.mix)+'</strong> from '+mixName.toLowerCase()+' and <strong>'+
+      pp(c.within)+'</strong> from '+(nyc?'rates within boroughs. Figures are rounded separately.':'segment rates.');
+
   const path=(title,mid,first,second)=>`<div class="path"><h3>${title}</h3>
     <div class="trip"><b>${pct(c.baseline)}</b><small>${pp(first)}<i></i></small><b>${pct(mid)}</b><small>${pp(second)}<i></i></small><b>${pct(c.current)}</b></div></div>`;
-  $('analysis').innerHTML=`<section class="math">
-    <p class="kicker">Rebuilt from counts</p>
+  $('analysis').innerHTML=`<section class="math ${nyc?'compact':''}">
+    <p class="kicker">${highlight}</p>
     <h2>Two paths to ${pp(c.delta)}</h2>
-    ${path('Change traffic mix, then rates',c.atOldRates,c.atOldRates-c.baseline,c.current-c.atOldRates)}
-    ${path('Change rates, then traffic mix',c.atOldWeights,c.atOldWeights-c.baseline,c.current-c.atOldWeights)}
-    <p>Average each factor’s contribution across both orders. This gives <strong>${pp(c.mix)}</strong> from traffic mix and <strong>${pp(c.within)}</strong> from segment rates.</p>
+    ${description?'<p>'+description+'</p>':''}
+    ${path('Change '+mixName.toLowerCase()+', then rates',c.atOldRates,c.atOldRates-c.baseline,c.current-c.atOldRates)}
+    ${path('Change rates, then '+mixName.toLowerCase(),c.atOldWeights,c.atOldWeights-c.baseline,c.current-c.atOldWeights)}
+    <p>${explanation}</p>
   </section>
   <section id="experiment" class="paper">
     <p class="kicker">Test an explanation</p>
@@ -120,10 +136,14 @@ function full(c){
   </section>`;
   const button=$('challenge');
   const slide=$('allocation');
+  // NYC's exact composition effect lies between grid points. Provide one
+  // explicit stop at the computed split while keeping the ordinary half-pp grid.
+  if(nyc) slide.step='0.125';
+  const candidate=()=>nyc && +slide.value===0.125 ? c.mix : +slide.value;
   let demo=false;
   function show(){
     const observed=record.peer.steps[2].result;
-    const proposed=demo ? {mix:Number(slide.value),within:c.delta-Number(slide.value)} : {mix:observed.mix,within:observed.within};
+    const proposed=demo ? {mix:candidate(),within:c.delta-candidate()} : {mix:observed.mix,within:observed.within};
     $('adjust').hidden=!demo;
     slide.setAttribute('aria-valuetext',pp(proposed.mix)+' from mix and '+pp(proposed.within)+' from rates');
     const {claim}=verify(record.peer.steps,{id:record.peer.id,threshold:record.peer.threshold,claim:proposed});
@@ -132,19 +152,22 @@ function full(c){
     $('experiment').dataset.state=claim.pass?'matched':'rejected';
     $('trial').textContent=!demo?'Can the right total hide a mistake?':claim.pass?'Both contributions match.':'Right total. Wrong explanation.';
     const reason=claim.pass?'This split also matches both paths. The segment counts support each contribution.':
-      c.mix===0?'Claim rejected. The traffic shares held steady, so mix contributes zero.':
+      nyc?'Claim rejected. Reweighting the two boroughs contributes '+pp(c.mix)+'. The remaining change comes from rates within boroughs.':
+      c.mix===0?'Claim rejected. The group shares held steady, so mix contributes zero.':
       claim.within>=0?'Claim rejected. Both groups improved. Their rates must contribute a decrease.':
       'Claim rejected. Both rates fell by exactly 1 pp. This split gives them a different contribution.';
+    const prompt=offset?'Try two nonzero contributions that cancel each other out.':
+      'Try assigning the entire increase to '+(c.mix===0?'traffic mix.':'rates within groups.');
     $('comparison').innerHTML=`<table><thead><tr><th>Factor</th><th>Rebuilt</th><th>${demo?'Test claim':'RiskRCA'}</th></tr></thead>
-      <tbody>${row('Traffic mix',c.mix,claim.mix)}
+      <tbody>${row(mixName,c.mix,claim.mix)}
       ${row('Within groups',c.within,claim.within)}
       ${row('Total',c.delta,claim.mix+claim.within)}</tbody></table>
-      <p>${demo?reason:'Both contributions agree. Try assigning the entire increase to '+(c.mix===0?'traffic mix.':'segment rates.')}</p>`;
+      <p>${demo?reason:'Both contributions agree. '+prompt}</p>`;
     button.textContent=demo?'Restore original explanation ↺':'Test a wrong explanation →';
   }
   button.onclick=()=>{
     demo=!demo;
-    if(demo)slide.value=c.mix===0?c.delta:0;
+    if(demo)slide.value=offset?2:c.mix===0?c.delta:0;
     show();
   };
   slide.oninput=show;
@@ -170,3 +193,4 @@ $('save').onclick=()=>{
 };
 init();
 busy(false);
+mountLocal(()=>{ abort?.abort(); reset(); });

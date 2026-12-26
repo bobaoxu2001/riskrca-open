@@ -1,0 +1,10 @@
+{
+  "schema": "riskrca.claim.v1",
+  "threshold": 2,
+  "rows": [
+    {"name":"Established","baseline":{"n":8000,"rejected":400},"current":{"n":4000,"rejected":160}},
+    {"name":"New","baseline":{"n":2000,"rejected":500},"current":{"n":6000,"rejected":1440}}
+  ],
+  "claim": {"delta":7,"mix":8,"within":-1,"verdict":"MIX_SHIFT","action":"CHECK_MIX"},
+  "production_action_authorized": false
+}

@@ -160,7 +160,7 @@ test("a stale UI after a requested switch yields unknown, never a false success"
 });
 
 for (const [id, threshold, verdict] of [
-  ["mix",2,"MIX_SHIFT"], ["drift",2,"RATE_SHIFT"], ["drift",5,"MONITOR"], ["partial",2,"INSUFFICIENT"],
+  ["mix",2,"MIX_SHIFT"], ["drift",2,"RATE_SHIFT"], ["drift",5,"MONITOR"], ["partial",2,"INSUFFICIENT"], ["offset",2,"MONITOR"], ["public",2,"RATE_SHIFT"],
 ]) {
   test("guided runtime delegates from actual evidence: " + id + " / " + verdict, async t => {
     const state = selection(t,"custom",7);

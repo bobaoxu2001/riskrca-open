@@ -15,8 +15,8 @@ const testBad = (record, hint = /^Error: Line 3 · /) =>
 test('example gives only aggregate inputs and reproduces the mix reversal', async () => {
   const rows = parseCounts(template);
   assert.deepEqual(rows, [
-    { name: 'Established', baseline: { n: 8000, rejected: 400 }, current: { n: 4000, rejected: 160 } },
-    { name: 'New', baseline: { n: 2000, rejected: 500 }, current: { n: 6000, rejected: 1440 } },
+    { name: 'Established', baseline: { n: 8000, rejected: 400, unknown: 0 }, current: { n: 4000, rejected: 160, unknown: 0 }, coverage: 'complete' },
+    { name: 'New', baseline: { n: 2000, rejected: 500, unknown: 0 }, current: { n: 6000, rejected: 1440, unknown: 0 }, coverage: 'complete' },
   ]);
   assert.deepEqual(await readCounts(new File([template], 'inputs-example.csv')), rows);
   const d = investigate('custom', { rows });

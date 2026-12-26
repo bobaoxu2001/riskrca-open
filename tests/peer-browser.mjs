@@ -17,7 +17,7 @@ const servers = [];
 const root = new URL("../", import.meta.url);
 const publicFiles = new Set(["agent-manifest.json","riskrca.network.json","links.json"]);
 const peerFiles = new Set([...publicFiles, "bridge/action-bridge.html","bridge/agent-manifest.json",
-  "bridge/bridge-actions.js","protocol-actions.mjs","evidence.mjs"]);
+  "bridge/bridge-actions.js","protocol-actions.mjs","evidence.mjs","public-data.mjs"]);
 const types = {html:"text/html",json:"application/json",js:"text/javascript",mjs:"text/javascript"};
 let fault = "";
 const serve = async peer => {
@@ -111,7 +111,7 @@ try {
   assert.equal(requests.length,0,"Nothing contacts the main site before approval");
   console.log("PASS · Invalid inputs and declined consent made zero peer requests");
 
-  for (const [id,threshold,expected] of [["mix",0,"MIX_SHIFT"],["drift",10,"MONITOR"],["partial",2,"INSUFFICIENT"]]) {
+  for (const [id,threshold,expected] of [["mix",0,"MIX_SHIFT"],["drift",10,"MONITOR"],["partial",2,"INSUFFICIENT"],["offset",2,"MONITOR"],["public",2,"RATE_SHIFT"]]) {
     requests.length=0;
     const {result,steps,decisions,error,message}=await run({id,threshold,approve:true});
     assert.ok(!error,error + " " + message);

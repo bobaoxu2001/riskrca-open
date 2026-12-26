@@ -2,9 +2,9 @@
 // page and the isolated bridge. The bridge supplies no page-state accessor.
 import { cases, investigate } from "./evidence.mjs";
 
-export const publicIds = Object.freeze(["mix", "drift", "partial"]);
+export const publicIds = Object.freeze(["mix", "drift", "partial", "offset", "public"]);
 export const parameters = {
-  id: { type: "string", enum: publicIds, description: "Public example. Use mix for traffic mix, drift for rate drift or partial for the France sample." },
+  id: { type: "string", enum: publicIds, description: "Public example. Use mix for traffic mix, drift for rate drift, partial for France, offset for opposing groups or public for NYC 311." },
   threshold: { type: "number", minimum: 0, maximum: 10, description: "Alert threshold in percentage points, from 0 to 10." }
 };
 
@@ -14,7 +14,7 @@ export function isPublicQuery({id, threshold}) {
 
 const readTools = {
   inspect_case: {
-    description: "Read observed rejection counts and the public case list. Call this once per case each turn before answering a question or delegating.",
+    description: "Read observed event counts and the public case list. Call this once per case each turn before answering a question or delegating.",
     fields: ({baseline, current, delta, description}) => ({
       baseline, current, delta, description,
       examples: cases.filter(item => publicIds.includes(item.id)).map(({id, title, source}) => ({id, title, source})),
@@ -54,7 +54,7 @@ export function registerPublicReads(actions, getSelection) {
         const id = args.id === undefined && available ? selection.id : args.id;
         const threshold = args.threshold === undefined ? available ? selection.threshold : 2 : args.threshold;
         if (!isPublicQuery({id, threshold})) {
-          return {ok: false, reason: "Choose a public case (mix, drift or partial) and a threshold from 0 to 10 pp. Custom inputs stay private."};
+          return {ok: false, reason: "Choose a public case (mix, drift, partial, offset or public) and a threshold from 0 to 10 pp. Custom inputs stay private."};
         }
         const result = investigate(id, {threshold});
         // Explicit allowlist, so future additions to the engine remain private.

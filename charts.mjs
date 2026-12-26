@@ -43,14 +43,14 @@ function ribbons(segments) {
     }
     left+=w+7; right+=h+7;
   }
-  return `<div class="stream"><svg viewBox="0 0 570 200" preserveAspectRatio="none" role="img" aria-label="Traffic shares from baseline to current">
+  return `<div class="stream"><svg viewBox="0 0 570 200" preserveAspectRatio="none" role="img" aria-label="Group shares from baseline to current">
     <defs><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".88" fill="#11392e" opacity=".2"/></pattern></defs>
     ${svg.join('')}</svg>${labels.join('')}</div>`;
 }
 
 function comparisons(data, view) {
   if(!data.complete) {
-    return `<div class="compare partial">${[data.baseline,data.current].map((v,i)=>`<div><div class="row"><span>${v.date}</span><span>${v.rejected} of ${v.n}</span></div>
+    return `<div class="compare partial">${[data.baseline,data.current].map((v,i)=>`<div><div class="row"><span>${v.date || (i?'Current':'Baseline')}</span><span>${v.rejected} of ${v.n}</span></div>
       <div class="rail" style="--swatch:${colors[i]}"><i style="width:${v.rate}%"></i></div></div>`).join('')}</div>`;
   }
   const key=view==='mix'?'weight':'rate';
@@ -63,19 +63,21 @@ function comparisons(data, view) {
 
 const byId=id=>document.getElementById(id);
 function paintSlider(el,description){
-  el.style.setProperty('--fill',(100*el.valueAsNumber/Number(el.max))+'%');
+  el.style.setProperty('--fill',(100*el.valueAsNumber/Math.max(1,Number(el.max)))+'%');
   el.setAttribute('aria-valuetext',description);
 }
 
 function simulate(d){
   const {mix} = interpolate(d,0);
   const subject = mix?'mix':'rates';
-  const label = mix?'Shift from baseline traffic shares to current shares':'Shift from baseline rejection rates to current rates';
-  byId('chartTitle').textContent=mix?'Vary traffic mix':'Vary group rates';
+  const civic = d.id==='public';
+  const metric=civic?'Simulated share':'Simulated rejection rate';
+  const label = mix?(civic?'Vary borough shares':'Shift from baseline traffic shares to current shares'):'Shift from baseline rejection rates to current rates';
+  byId('chartTitle').textContent=civic?'Vary request mix':mix?'Vary traffic mix':'Vary group rates';
   byId('plot').innerHTML=`<div class="scenario">
     <div class="scenario-stat">
-      <output id="whatif-rate" for="whatif-slider" aria-label="Simulated rejection rate"></output>
-      <div><strong>Simulated rejection rate</strong><span id="whatif-delta"></span></div>
+      <output id="whatif-rate" for="whatif-slider" aria-label="${metric}"></output>
+      <div><strong>${metric}</strong><span id="whatif-delta"></span></div>
     </div>
     <div class="scenario-values">${d.segments.map((s,i)=>`<span class="legend-item">${swatch(i)}<span>${escape(s.name)}</span> <b></b></span>`).join('')}</div>
     <div>
@@ -83,7 +85,7 @@ function simulate(d){
       <div class="scenario-axis" aria-hidden="true"><span>Baseline ${subject}</span><b id="whatif-progress"></b><span>Current ${subject}</span></div>
     </div>
   </div>`;
-  byId('legend').innerHTML=`<div class="scenario-note">${mix?
+  byId('legend').innerHTML=`<div class="scenario-note">${civic?'Keep the current closure rates fixed. Slide to change the share of requests from each borough.':mix?
     'Hold each group’s current rejection rate fixed. Slide to change the traffic mix.':
     'Traffic shares stayed the same. Slide to change each group’s rejection rate.'}</div>`;
   const slider=byId('whatif-slider');
@@ -98,7 +100,7 @@ function simulate(d){
       `${gap} pp ${difference<0?'below':'above'} the observed ${fmt(d.current.rate)}%`;
     labels.forEach((el,i)=>el.textContent=fmt(values[i])+'%');
     byId('whatif-progress').textContent=position+'%';
-    paintSlider(slider,`${position}% of the way to the current ${subject}. Simulated rejection rate ${fmt(rate)}%.`);
+    paintSlider(slider,`${position}% of the way to the current ${subject}. ${metric} ${fmt(rate)}%.`);
   };
   slider.oninput=update;
   update();
@@ -110,7 +112,7 @@ function showBounds(d,interactive){
   const total=d.baseline.unknown+d.current.unknown;
   byId('legend').innerHTML=`<div class="scenario-note">With ${total} unknown outcomes, the selected sample’s rate change could span
     <b>${signed(low)} to ${signed(high)} pp</b>.${low<0&&high>0?' The sign could flip.':''}
-    Missing pages leave the full change unknown.</div>`;
+    ${d.id==='partial'?'Missing pages leave the full change unknown.':'This range covers the supplied counts only.'}</div>`;
   byId('chartTitle').textContent=interactive?'Unknown outcomes':'Classified sample';
   if(!interactive){
     byId('plot').innerHTML=comparisons(d,'mix');
@@ -147,15 +149,23 @@ function showBounds(d,interactive){
 
 export function draw(d,view){
   const tabs=byId('tabs');
-  if(!d.complete&&view==='rates')view='mix';
+  const hasBounds=!d.complete && !!d.bounds;
+  if(!d.complete&&(view==='rates'||(!hasBounds && view==='whatif')))view='mix';
+  tabs.querySelector('[data-view="whatif"]').hidden=!d.complete&&!hasBounds;
   tabs.querySelector('[data-view="mix"]').textContent=d.complete?'Mix':'Sample';
   tabs.querySelector('[data-view="rates"]').hidden=!d.complete;
   tabs.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
+  if(!d.complete&&!hasBounds){
+    byId('chartTitle').textContent='Classified sample';
+    byId('plot').innerHTML=comparisons(d,'mix');
+    byId('legend').textContent='Coverage is uncertain. Confirm the source before attributing this change.';
+    return;
+  }
   if(!d.complete)return showBounds(d,view==='whatif');
   if(view==='whatif')return simulate(d);
   const flows=view==='mix' && d.segments.length===2 && d.segments.every(s=>Math.min(s.current.weight,s.baseline.weight)>=15);
-  byId('chartTitle').textContent=view==='mix'?'Traffic share':'Rejection rate by segment';
+  byId('chartTitle').textContent=d.id==='public'?(view==='mix'?'Request share':'By borough'):view==='mix'?'Traffic share':'Rejection rate by segment';
   byId('plot').innerHTML=flows?ribbons(d.segments):comparisons(d,view);
-  byId('legend').innerHTML=flows?d.segments.map((s,i)=>`<span class="legend-item">${swatch(i)}${escape(s.name)}${d.id==='custom'?'':' advertisers'}</span>`).join(''):
+  byId('legend').innerHTML=flows?d.segments.map((s,i)=>`<span class="legend-item">${swatch(i)}${escape(s.name)}${['drift','mix'].includes(d.id)?' advertisers':''}</span>`).join(''):
     'Top bar · Baseline &nbsp; / &nbsp; Bottom bar · Current';
 }

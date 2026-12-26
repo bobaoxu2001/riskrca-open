@@ -19,6 +19,20 @@ const actions = [
   ["attribution", "website_attribute_change"],
   ["strategist", "website_review_strategy"],
 ];
+// Exercise the default cases and the edges of both the aggregate alert and
+// the adjusted group screen. A zero threshold still needs interval support.
+const runs = [
+  ["mix",2,"MIX_SHIFT","CHECK_MIX"],
+  ["drift",2,"RATE_SHIFT","REVIEW_RATES"],
+  ["partial",2,"INSUFFICIENT","GATHER_DATA"],
+  ["offset",2,"MONITOR","REVIEW_SEGMENTS"],
+  ["public",2,"RATE_SHIFT","REVIEW_RATES"],
+  ["offset",0,"MONITOR","REVIEW_SEGMENTS"],
+  ["public",3.5,"RATE_SHIFT","REVIEW_RATES"],
+  ["public",4,"MONITOR","REVIEW_SEGMENTS"],
+  ["drift",4.5,"MONITOR","REVIEW_SEGMENTS"],
+  ["mix",7.5,"MONITOR","MONITOR"],
+];
 
 const browser = await chromium.launch({channel:"chrome"});
 try {
@@ -56,12 +70,16 @@ try {
   assert.equal(successful.size,0);
   console.log("PASS · The public reviewer opened without contacting the publisher");
 
-  for (const id of ["mix","drift","partial"]) {
+  for (const [id,threshold,verdict,action] of runs) {
     successful.clear();
     await page.locator("#case").selectOption(id);
+    await page.locator("#threshold").selectOption(String(threshold));
     const connect = page.locator("#connect");
     await connect.click({trial:true});
-    const threshold = Number(await page.locator("#threshold").inputValue());
+    assert.equal(await page.locator("#threshold").inputValue(),String(threshold));
+    const selection = new URLSearchParams(new URL(page.url()).hash.slice(1));
+    assert.equal(selection.get("case"),id);
+    assert.equal(selection.get("threshold"),String(threshold));
     assert.deepEqual(violations, []);
     assert.equal(successful.size,0,"Example selection must stay local");
     approved = true;
@@ -92,6 +110,9 @@ try {
     }
     const checked = verify(steps,{id,threshold});
     assert.ok(checked.peerOK,"The checked-out verifier rejected the deployed receipts");
+    assert.equal(checked.computed.verdict,verdict);
+    assert.equal(checked.computed.action,action);
+    assert.equal(checked.computed.masked,action==="REVIEW_SEGMENTS");
     if (id !== "partial") {
       assert.equal(await page.locator("#experiment").getAttribute("data-state"),"matched");
       await page.locator("#challenge").click();
@@ -100,22 +121,34 @@ try {
       assert.equal(totals.length,2);
       assert.equal(totals[0],totals[1],"The challenged split must preserve the total");
       assert.equal(await page.locator("#outcome").getAttribute("data-state"),"verified");
-      // Test every proposed allocation while holding the headline number fixed.
-      for(let mix=-2;mix<=10;mix+=0.5){
-        const state=await page.locator("#allocation").evaluate((slider,x)=>{
-          slider.value=x;
+      // NYC maps the nearest 1/8-pp tick to its unrounded composition
+      // effect. Every other case has an exact half-point allocation.
+      const step=id==="public"?0.125:0.5;
+      const expectedTick=Math.round(checked.computed.mix/step)*step;
+      const slider=page.locator("#allocation");
+      assert.equal(Number(await slider.getAttribute("step")),step);
+      const matches=[];
+      for(let tick=-2;tick<=10;tick+=step){
+        const result=await slider.evaluate((slider,x)=>{
+          slider.value=String(x);
           slider.dispatchEvent(new Event("input",{bubbles:true}));
-          return document.querySelector("#experiment").dataset.state;
-        },mix);
-        assert.equal(state,mix===checked.computed.mix?"matched":"rejected");
+          const cells=document.querySelectorAll("#comparison tbody tr:last-child td");
+          return {state:document.querySelector("#experiment").dataset.state,
+            tick:slider.valueAsNumber,actual:cells[0].textContent,claimed:cells[1].textContent};
+        },tick);
+        assert.equal(result.tick,tick);
+        assert.equal(result.actual,result.claimed,"Every allocation must preserve the total");
+        assert.equal(result.state,tick===expectedTick?"matched":"rejected");
+        if(result.state==="matched")matches.push(tick);
       }
+      assert.deepEqual(matches,[expectedTick]);
       await page.locator("#challenge").click();
       assert.equal(await page.locator("#experiment").getAttribute("data-state"),"matched");
     } else {
       assert.equal(await page.locator("#challenge").count(),0);
     }
     assert.deepEqual(violations, []);
-    console.log("PASS · " + id + " · " + steps.length + " live receipts verified · " +
+    console.log("PASS · " + id + " · " + threshold + " pp · " + action + " · " + steps.length + " live receipts verified · " +
       (id === "partial" ? "attribution withheld" : "incorrect contribution split rejected locally"));
   }
 } finally {

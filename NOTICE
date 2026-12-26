@@ -13,3 +13,7 @@ under the SIL Open Font License, via Fontsource. See fonts/*-LICENSE.txt.
 
 EVIDENCE.md documents the public aggregate and original synthetic inputs.
 No rights to third-party marks or original data sources are asserted.
+
+NYC 311 aggregate counts are derived from NYC Open Data, dataset erm2-nwe9,
+retrieved 2026-12-26. Queries and scope are in sources/nyc-311.json.
+No City endorsement is implied.

@@ -1,8 +1,11 @@
 // Second Look has no dependencies on the peer. Pin only public input facts,
 // then rebuild the reported quantities from counts in the returned messages.
+import { rebuild } from './claim.mjs';
 const examples = {
   mix: { title: 'Traffic mix', rows: { Established: [8000,400,4000,160], New: [2000,500,6000,1440] } },
   drift: { title: 'Rate drift', rows: { Established: [8000,400,8000,640], New: [2000,500,2000,660] } },
+  offset: { title: 'Offsetting shifts', rows: { A: [1000,50,1000,250], B: [1000,250,1000,50] } },
+  public: { title: 'NYC 311', rows: { Bronx: [4734,4004,7865,6869], Brooklyn: [2870,2544,5370,4993] } },
   partial: { title: 'France sample', windows: [[634,304,8,'2026-07-27'], [197,93,3,'2026-08-03']] },
 };
 const roles = [
@@ -21,7 +24,8 @@ const round = n => Math.round(n * 1e12) / 1e12;
 const signed = n => (n > 0 ? '+' : '') + n.toFixed(2) + ' pp';
 const total = (items, f) => items.reduce((sum, item) => sum + f(item), 0);
 const share = w => 100 * w.rejected / w.n;
-const source = id => id === 'partial' ? 'Public aggregate' : 'Synthetic';
+const legacyIds = ['mix','drift','partial'];
+const source = id => ['partial','public'].includes(id) ? 'Public aggregate' : 'Synthetic';
 function fields(obj, names) {
   const keys = names.split(' ');
   return record(obj) && Object.keys(obj).length === keys.length && keys.every(k => Object.hasOwn(obj, k));
@@ -53,25 +57,46 @@ function checkInputs(ref, inspect, evidence, rows) {
   });
 }
 
-// Compute intermediate rates along both paths through the 2 x 2 table of
-// traffic weights and rejection rates. Average each factor's two increments.
-function standardize(rows, b, c) {
-  let atOldWeights = 0, atOldRates = 0, valid = true;
-  for (const row of rows) {
-    const p = row.baseline, q = row.current;
-    const left = p.n / b.n, right = q.n / c.n;
-    const start = left * share(p), end = right * share(q);
-    const ratesFirst = left * share(q), mixFirst = right * share(p);
-    atOldWeights += ratesFirst;
-    atOldRates += mixFirst;
-    const within = ((ratesFirst - start) + (end - mixFirst)) / 2;
-    valid &&= near(p.weight, left * 100) && near(q.weight, right * 100) &&
-      near(p.rate, share(p)) && near(q.rate, share(q)) && near(row.delta, share(q) - share(p)) &&
-      near(row.within, within) && near(row.mix, end - start - within);
+// Rebuild from counts alone, ignoring all reported shares and contributions.
+function recompute(rows, threshold) {
+  const counts = ({n,rejected}) => ({n,rejected});
+  return rebuild(rows.map(({name,baseline,current}) => ({
+    name,baseline:counts(baseline),current:counts(current),
+  })), threshold);
+}
+
+function sameSegment(row, rebuilt) {
+  return windows.every(key => near(row[key].rate,rebuilt[key].rate) &&
+    near(row[key].weight,rebuilt[key].weight)) &&
+    ['delta','mix','within'].every(k => near(row[k],rebuilt[k]));
+}
+
+// The public tools currently return a sentence rather than an action code.
+// Bind the exact recommendation to the independently calculated policy.
+function recommendation(code,id,recomputed) {
+  switch (code) {
+    case 'GATHER_DATA': return 'Complete collection and resolve unknown outcomes before comparing the two windows.';
+    case 'MONITOR': return 'Keep monitoring and repeat the comparison on the next matched window.';
+    case 'REVIEW_SEGMENTS': return 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.';
+    case 'CHECK_MIX': return 'Check the change in traffic composition and track rates at fixed segment weights before adjusting policy.';
+    case 'REVIEW_RATES': {
+      if (id==='public') return 'Compare closure timestamps and request volumes in both boroughs before changing staffing.';
+      const {segments,delta} = recomputed;
+      const [leader] = [...segments].sort((a,b) => (b.within-a.within)*delta);
+      return `Review matched examples from ${leader.name} first. Check labels and policy history before proposing a change.`;
+    }
+    default: throw new TypeError('Unexpected public review policy.');
   }
-  const mix = ((atOldRates - share(b)) + (share(c) - atOldWeights)) / 2;
-  return { valid, mix:round(mix), within:round(share(c) - share(b) - mix),
-    atOldWeights:round(atOldWeights), atOldRates:round(atOldRates) };
+}
+
+// A caller can also supply the raw tool receipt. A conflicting second copy
+// cannot stand in for the checked result. Ignore key order in JSON objects.
+function sameResult(a,b) {
+  if (a===b) return true;
+  if (Array.isArray(a)) return Array.isArray(b) && a.length===b.length &&
+    a.every((v,i)=>sameResult(v,b[i]));
+  return record(a) && record(b) && Object.keys(a).length===Object.keys(b).length &&
+    Object.keys(a).every(key=>Object.hasOwn(b,key)&&sameResult(a[key],b[key]));
 }
 
 function audit(steps, { id, threshold = 2, claim: submitted }) {
@@ -80,7 +105,9 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
   const ref = examples[id], route = ref.rows ? roles : [roles[0], roles[1], roles[3]];
   if (!Array.isArray(steps) || steps.length !== route.length ||
       !route.every(([agent, tool, keys],i) => steps[i]?.agent === agent && steps[i]?.tool === tool &&
-        fields(steps[i].result, common + keys))) {
+        fields(steps[i].result, common + keys) &&
+        (!steps[i].receipt || !Object.hasOwn(steps[i].receipt,'result') ||
+          sameResult(steps[i].result,steps[i].receipt.result)))) {
     return invalid('The returned tools, order or result fields differ from the expected review.');
   }
   const checks = [];
@@ -93,9 +120,11 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
   const [inspect, evidence] = results, strategy = results.at(-1), attribution = ref.rows ? results[2] : null;
   const rows = attribution ? attribution.segments : [];
   const catalog = inspect.examples;
-  const identity = results.every(r => r.ok === true && r.id === id && r.threshold === threshold &&
+  const legacy = Array.isArray(catalog) && catalog.length===legacyIds.length;
+  const ids = legacy ? legacyIds : Object.keys(examples);
+  const identity = ids.includes(id) && results.every(r => r.ok === true && r.id === id && r.threshold === threshold &&
     r.title === ref.title && r.source === source(id) && r.units === 'Rates and weights in %, changes and threshold in pp') &&
-    Array.isArray(catalog) && catalog.length === 3 && Object.keys(examples).every(key =>
+    Array.isArray(catalog) && catalog.length === ids.length && ids.every(key =>
       catalog.some(item => fields(item, 'id title source') && item.id === key &&
         item.title === examples[key].title && item.source === source(key))) && text(inspect.description);
   check('identity', 'Case and units', identity, `${ref.title} at ${threshold} pp in every response.`,
@@ -114,7 +143,7 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
   if (!inputsOK || !identity || !readOnly)
     return {ok:false, peerOK:false, checks, computed:null, claim:null, production_action_authorized:false};
 
-  // For all three pinned inputs both outcomes occur at least ten times per
+  // For all pinned inputs both outcomes occur at least ten times per
   // window. Use count-space binomial variance, expressed in squared pp.
   const variance = w => 10000 * w.rejected * (w.n - w.rejected) / w.n ** 3;
   const radius = 1.959963984540054 * Math.sqrt(variance(b) + variance(c));
@@ -125,35 +154,39 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
     'The reported 95% interval differs from the count-based calculation.');
 
   const complete = rows.length > 0 && b.unknown + c.unknown === 0;
-  const { valid, mix, within, atOldWeights, atOldRates } = complete ? standardize(rows,b,c) :
-    { valid:true, mix:null, within:null, atOldWeights:null, atOldRates:null };
-  const splitOK = !complete || (valid && attribution.complete === true &&
+  const rebuilt = complete ? recompute(rows,threshold) : null;
+  const { mix, within, atOldWeights, atOldRates, screen, masked } = rebuilt ??
+    { mix:null, within:null, atOldWeights:null, atOldRates:null, screen:[], masked:false };
+  const splitOK = !complete || (rows.every((r,i) => sameSegment(r,rebuilt.segments[i])) && attribution.complete === true &&
     near(attribution.mix, mix) && near(attribution.within, within) && near(mix + within, delta));
   check('attribution','Mix and rates',splitOK,complete ?
     `Mix ${signed(mix)} and rates ${signed(within)} after averaging both paths.` :
     'Missing pages and unknown outcomes leave both contributions unavailable.',
     'The reported split or segment values disagree with the two paths.');
 
-  const enough = [b,c].every(w => w.n >= 100 && Math.min(w.rejected,w.n-w.rejected) >= 10) &&
-    rows.every(row => windows.every(key => row[key].n >= 30));
+  const enough = rebuilt?.sufficient ??
+    [b,c].every(w => w.n >= 100 && Math.min(w.rejected,w.n-w.rejected) >= 10);
   const gates = [complete, enough, ci[0] * ci[1] > 0, Math.abs(delta) >= threshold,
     complete && near(mix + within, delta)];
   const material = gates.every(Boolean);
-  const verdict = !complete || !enough ? 'INSUFFICIENT' : !material ? 'MONITOR' :
-    Math.abs(mix) > Math.abs(within) ? 'MIX_SHIFT' : 'RATE_SHIFT';
+  const verdict = rebuilt?.verdict ?? 'INSUFFICIENT';
+  // Older three-case receipts predate the adjusted per-group screen.
+  const action = legacy && masked ? 'MONITOR' : rebuilt?.action ?? 'GATHER_DATA';
+  const expected = recommendation(action,id,rebuilt);
   const decisionOK = [evidence, strategy].every(r =>
     r.complete === complete && r.material === material && r.verdict === verdict) &&
     Array.isArray(evidence.checks) && evidence.checks.length === labels.length &&
     labels.every((label,i) => {
       const gate = evidence.checks[i];
       return fields(gate,'label pass detail') && gate.label === label && gate.pass === gates[i] && text(gate.detail);
-    }) && [strategy.action, strategy.headline, strategy.summary].every(text) &&
+    }) && strategy.action === expected && [strategy.headline, strategy.summary].every(text) &&
     (!attribution || strategy.summary === attribution.summary);
-  check('decision','Decision', decisionOK, 'Coverage, sample size, uncertainty and threshold agree with the verdict.',
+  check('decision','Decision and action', decisionOK, `${verdict} · ${action}. ${expected}`,
+    strategy.action !== expected ? `The recommended action conflicts with the rebuilt policy. Expected ${action}. ${expected}` :
     'The evidence checks, handoff or decision contradict the review.');
   const peerOK = checks.every(c => c.pass);
   const computed = {baseline:share(b), current:share(c), delta, ci, mix, within, atOldWeights, atOldRates,
-    complete, material, verdict};
+    complete, material, verdict, action, screen, masked};
   let claim = null;
   if (submitted != null) {
     const numeric = fields(submitted, 'mix within') && Number.isFinite(submitted.mix) && Number.isFinite(submitted.within);

@@ -1,0 +1,3 @@
+segment,baseline_ads,baseline_rejected,current_ads,current_rejected,baseline_unknown,current_unknown,coverage
+A,1000,50,1000,100,100,0,incomplete
+B,1000,50,1000,100,100,0,incomplete

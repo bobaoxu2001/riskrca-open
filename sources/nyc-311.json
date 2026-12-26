@@ -1,0 +1,98 @@
+{
+  "source": "NYC Open Data • NYC 311 • HPD",
+  "dataset": "https://data.nyc.gov/Social-Services/311-Service-Requests-from-2020-to-Present/erm2-nwe9",
+  "endpoint": "https://data.cityofnewyork.us/resource/erm2-nwe9.json",
+  "retrievedUTC": "2026-12-26",
+  "timeZone": "America/New_York",
+  "event": "No closure timestamp on the NYC filing date. Includes records with no closure timestamp. Does not measure time to repair.",
+  "weeks": [
+    {
+      "start": "2025-01-13",
+      "endExclusive": "2025-01-20",
+      "query": {
+        "$select": "borough,count(*) as requests,count(closed_date) as closed,sum(case(date_trunc_ymd(closed_date) > date_trunc_ymd(created_date),1,true,0)) as later,sum(case(closed_date < created_date,1,true,0)) as invalid",
+        "$where": "created_date >= '2025-01-13T00:00:00' AND created_date < '2025-01-20T00:00:00' AND complaint_type='HEAT/HOT WATER' AND borough IN ('BRONX','BROOKLYN') AND agency='HPD'",
+        "$group": "borough",
+        "$order": "borough"
+      },
+      "results": [
+        {
+          "borough": "BRONX",
+          "requests": "4734",
+          "closed": "4734",
+          "later": "4004",
+          "invalid": "0"
+        },
+        {
+          "borough": "BROOKLYN",
+          "requests": "2870",
+          "closed": "2870",
+          "later": "2544",
+          "invalid": "0"
+        }
+      ],
+      "checkQuery": {
+        "$select": "borough,count(distinct unique_key) as unique_requests,sum(case(date_trunc_ymd(closed_date) = date_trunc_ymd(created_date),1,true,0)) as same_day",
+        "$where": "created_date >= '2025-01-13T00:00:00' AND created_date < '2025-01-20T00:00:00' AND complaint_type='HEAT/HOT WATER' AND borough IN ('BRONX','BROOKLYN') AND agency='HPD'",
+        "$group": "borough",
+        "$order": "borough"
+      },
+      "checkResults": [
+        {
+          "borough": "BRONX",
+          "unique_requests": "4734",
+          "same_day": "730"
+        },
+        {
+          "borough": "BROOKLYN",
+          "unique_requests": "2870",
+          "same_day": "326"
+        }
+      ]
+    },
+    {
+      "start": "2025-01-20",
+      "endExclusive": "2025-01-27",
+      "query": {
+        "$select": "borough,count(*) as requests,count(closed_date) as closed,sum(case(date_trunc_ymd(closed_date) > date_trunc_ymd(created_date),1,true,0)) as later,sum(case(closed_date < created_date,1,true,0)) as invalid",
+        "$where": "created_date >= '2025-01-20T00:00:00' AND created_date < '2025-01-27T00:00:00' AND complaint_type='HEAT/HOT WATER' AND borough IN ('BRONX','BROOKLYN') AND agency='HPD'",
+        "$group": "borough",
+        "$order": "borough"
+      },
+      "results": [
+        {
+          "borough": "BRONX",
+          "requests": "7865",
+          "closed": "7865",
+          "later": "6869",
+          "invalid": "0"
+        },
+        {
+          "borough": "BROOKLYN",
+          "requests": "5370",
+          "closed": "5369",
+          "later": "4992",
+          "invalid": "0"
+        }
+      ],
+      "checkQuery": {
+        "$select": "borough,count(distinct unique_key) as unique_requests,sum(case(date_trunc_ymd(closed_date) = date_trunc_ymd(created_date),1,true,0)) as same_day",
+        "$where": "created_date >= '2025-01-20T00:00:00' AND created_date < '2025-01-27T00:00:00' AND complaint_type='HEAT/HOT WATER' AND borough IN ('BRONX','BROOKLYN') AND agency='HPD'",
+        "$group": "borough",
+        "$order": "borough"
+      },
+      "checkResults": [
+        {
+          "borough": "BRONX",
+          "unique_requests": "7865",
+          "same_day": "996"
+        },
+        {
+          "borough": "BROOKLYN",
+          "unique_requests": "5370",
+          "same_day": "377"
+        }
+      ]
+    }
+  ]
+}

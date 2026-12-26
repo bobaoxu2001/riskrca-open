@@ -1,0 +1,15 @@
+main.frame{max-width:780px;margin:0 auto 60px}
+header,.status{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:77px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.eyebrow{margin:0}h1{font-size:clamp(31px,4.1vw,48px);margin:18px 0;line-height:1.08}
+.status{color:var(--muted)}
+p,li{line-height:1.54;font-size:16px;margin:10px 0;color:#40564e}
+section>.panel{padding:24px;margin:17px 0}.panel p{margin:5px 0 10px}.panel h2{font-size:20px}
+aside{padding:18px 22px;background:#113a30;color:white;border-radius:15px;margin-bottom:18px}
+aside b{display:block;font-size:18px}aside small{font-size:13px;color:#ceecde}
+fieldset{display:grid;gap:8px;border:0;padding:0;margin:0}label{padding:12px;border:1px solid #ccdbd1;border-radius:12px;display:flex;align-items:center;gap:9px;cursor:pointer;background:#fff}
+label:has(input:checked){background:#e4f3e9;border-color:var(--green)}
+input{accent-color:var(--green);flex:none}
+button.primary{margin-top:16px}.fine{font-size:13px;color:#50695f}
+table th{font-size:12px}td,th{padding:7px 5px} .tag{background:#e2ebdf} .status{font:13px var(--mono)}
+@media(max-width:580px){section>.panel{padding:14px}td,th{font-size:12px}header{margin-bottom:20px}.status{font-size:11px}p,li{font-size:14px}label{font-size:14px}.eyebrow{font-size:10px}}

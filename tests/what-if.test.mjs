@@ -27,7 +27,7 @@ test('custom groups preserve observed totals, with zero and saturated rates',()=
     baseline:{n:100,rejected:10},
     current:{n:100*(i+1),rejected:i===0?0:i===7?800:40}
   }));
-  const d=investigate('custom',{rows});
+  const d=investigate('custom',{rows,coverage:'complete'});
   const start=d.segments.reduce((sum,s)=>sum+s.current.rate/8,0);
   for(let position=0;position<=100;position++){
     const sim=interpolate(d,position);

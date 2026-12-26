@@ -1,0 +1,42 @@
+#context,.groupItem,.reviewBox,.handoffLinks,#handoff a{display:flex;align-items:center}
+#context{margin:-8px 0 19px;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+#context b{color:var(--ink);font-weight:600}
+.groupPanel,.reviewBox{margin-top:18px}
+.groupPanel summary{font-size:13px;color:var(--muted);width:fit-content;cursor:pointer}
+.groupPanel details p{font-size:14px;max-width:860px;margin-top:8px;color:var(--muted)}
+.groupRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+.groupItem{gap:12px;border-radius:9px;background:var(--paper);padding:14px 16px;font-size:14px;flex-wrap:wrap}
+.groupItem b{font-weight:600;overflow-wrap:anywhere;padding-right:10px}
+.groupItem strong{margin-left:auto;font-weight:650}
+.groupItem span{font-size:12px;color:#485f54;font-family:var(--mono)}
+.groupItem em{font-style:normal;font-size:12px;font-weight:600;color:#435d52}
+.groupItem .flag{color:#8a4516;background:#ffebd2;border-radius:5px;padding:3px 7px}
+.reviewBox{background:#e4eee6;border-radius:17px;padding:25px 28px;gap:26px;justify-content:space-between}
+.reviewBox p:not(.eyebrow){color:#455f54;font-size:14px;max-width:710px;margin-top:7px}
+.handoffLinks{gap:18px;flex-shrink:0}
+#handoff a{gap:5px;font-size:14px;font-weight:620;color:var(--green)}
+#handoff a:hover{text-decoration:underline}
+#body .toolbox{flex-wrap:wrap}
+#body .toolbox a{display:inline-flex;gap:5px;align-items:center}
+#body table{font-size:13px}
+#body .sourceTable{overflow-x:auto}
+#body .sourceTable th{white-space:normal}
+@media(max-width:365px){#body .sourceTable :is(th,td){padding-inline:2px}}
+#body #sourceLinks{margin-top:16px}
+#modal.wide{width:min(96%,940px)}
+#body .editrow{grid-template-columns:1.6fr repeat(4,1fr) .95fr .95fr 24px}
+#body #rows{min-width:765px}
+#body .scroll{overflow:auto}
+#body .coverageLine{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:12px 0}
+#body .coverageLine select{max-width:330px}
+#body .coverageLine label{margin:0}
+#body .editrow.head{min-height:29px}
+#body #editForm .hint{font-size:13px}
+#body .editrow input{padding:8px 6px}
+#checks p{overflow-wrap:anywhere}
+#groupCheck details summary{display:list-item}
+#callout .finding b{font-weight:650}
+#handoff b,.groupPanel b{letter-spacing:normal}
+@media(max-width:1020px){.reviewBox{flex-wrap:wrap;gap:14px}.groupRows{grid-template-columns:1fr}}
+@media(max-width:580px){.reviewBox{padding:19px}.groupItem{gap:8px;padding:10px;font-size:13px}.groupItem span{order:4;width:100%}.source{letter-spacing:.025em;font-size:10px}.actions{width:100%}.actions #choose,.actions .secondary{font-size:13px;padding:0 10px;gap:6px}.actions #choose .ico:last-child{margin-left:0}#cases{max-width:82vw}#context{margin:0 0 16px}#body table{font-size:11px}#body td,#body th{padding:6px 4px}}
+@media(max-width:365px){.actions{flex-wrap:wrap}.hero-top .kicker{font-size:11px}.handoffLinks{flex-wrap:wrap}}

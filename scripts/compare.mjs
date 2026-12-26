@@ -6,14 +6,19 @@ import { investigate } from '../evidence.mjs';
 
 const help = `RiskRCA · Compare two windows of classified ad counts locally
 
-  node scripts/compare.mjs [--threshold PP] < inputs-example.csv
+  node scripts/compare.mjs [--threshold PP] [--coverage STATUS] < inputs-example.csv
   node scripts/compare.mjs --help
 
 Read one UTF-8 CSV from stdin, up to 32 KiB and 2–8 segments.
 Use the template header exactly.
-segment,baseline_ads,baseline_rejected,current_ads,current_rejected
+segment,baseline_ads,baseline_rejected,current_ads,current_rejected,baseline_unknown,current_unknown,coverage
 
 The threshold defaults to 2 percentage points and accepts decimals from 0 to 10.
+The first five columns alone are accepted as legacy input. Coverage defaults
+to unverified for those files. Use --coverage complete only after confirming
+full collection and classification. Other choices are incomplete and unverified.
+An option cannot contradict a declaration in the file. Unknowns are additional
+to classified ads. See segmentReview for separately tested group changes.
 Success writes one JSON object, including input counts and segment labels.
 No network requests or production actions. See IMPORT.md for the output fields.
 `;
@@ -28,11 +33,19 @@ function compare(args) {
     process.stdout.write(help);
     return;
   }
-  if (args.length === 1 && args[0].startsWith('--threshold='))
-    args = ['--threshold', args[0].slice('--threshold='.length)];
-  if (args.length && (args.length !== 2 || args[0] !== '--threshold'))
-    return fail('Use --threshold PP or --help. Read a single CSV from stdin.');
-  const value = args[1] ?? '2';
+  const options = new Map();
+  for (let i = 0; i < args.length; i++) {
+    const option = /^(--threshold|--coverage)(?:=(.*))?$/.exec(args[i]);
+    if (!option || options.has(option[1]))
+      return fail('Use --threshold PP, --coverage STATUS or --help. Read a single CSV from stdin.');
+    const arg = option[2] ?? args[++i];
+    if (!arg) return fail('Each option requires a value.');
+    options.set(option[1], arg);
+  }
+  const value = options.get('--threshold') ?? '2';
+  const coverage = options.get('--coverage');
+  if (coverage !== undefined && !['complete','incomplete','unverified'].includes(coverage))
+    return fail('Coverage must be complete, incomplete or unverified.');
   if (!/^(?:10(?:\.0+)?|[0-9](?:\.\d+)?|\.\d+)$/.test(value))
     return fail('Use a decimal threshold from 0 to 10 percentage points.');
   if (isatty(0)) return fail('Pipe a CSV into stdin or use --help.');
@@ -55,7 +68,9 @@ function compare(args) {
     const line = /^Line (\d+) · /.exec(error.message)?.[1];
     return fail(`Invalid CSV${line ? ' on line ' + line : ''}. Check the template and IMPORT.md.`);
   }
-  const result = investigate('custom', { rows, threshold: Number(value) });
+  if (rows[0].coverage && coverage && rows[0].coverage !== coverage)
+    return fail('The coverage option conflicts with the declaration in the CSV.');
+  const result = investigate('custom', { rows, threshold: Number(value), coverage });
   process.stdout.write(JSON.stringify(result) + '\n');
 }
 

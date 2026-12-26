@@ -21,10 +21,64 @@
 <body>
 <header><div class="frame spread">
   <a class="brand" href="./"><img width="35" height="35" src="./lens.svg" alt="">Second Look</a>
+  <nav aria-label="Review mode"><a id="public-link" href="#cases">Public cases</a><a id="local-link" href="#local">Check a file</a></nav>
   <a class="back" href="https://riskrca-open.vercel.app/" rel="noreferrer">Open RiskRCA ↗</a>
 </div></header>
 <main class="frame">
 <noscript>Enable JavaScript to run this review.</noscript>
+<section id="local" hidden aria-labelledby="local-heading">
+  <p class="kicker">Local verification · No upload</p>
+  <h1 id="local-heading" tabindex="-1">Do the counts agree?</h1>
+  <p class="lede">Check a two-period rate change from any team. Second Look rebuilds the result in this tab. Your file never goes to a server.</p>
+  <div class="local-input">
+    <div class="local-pick">
+      <label for="claim-file">Choose a JSON file<input id="claim-file" type="file" accept=".json,application/json"></label>
+      <button type="button" id="try-wrong">Try a wrong claim</button>
+      <button type="button" id="clear-local" hidden>Clear</button>
+    </div>
+    <span id="local-status" role="status">2–8 groups · Up to 32 KiB</span>
+  </div>
+  <div id="local-guide" class="local-grid">
+    <section class="math">
+      <p class="kicker">Synthetic example</p>
+      <h2>Can both stories be right?</h2>
+      <div class="story"><span>Claimed split</span><b>0 <small>mix</small> + 7 <small>rates</small> = 7 pp</b></div>
+      <div class="story"><span>Rebuilt split</span><b>8 <small>mix</small> − 1 <small>rates</small> = 7 pp</b></div>
+      <p>The totals match. Only the second split fits the group counts. Try the wrong claim to see which checks fail.</p>
+    </section>
+    <section class="paper">
+      <p class="kicker">Bring your own result</p>
+      <h2>One file, two windows</h2>
+      <p>Use the same disjoint groups in both periods. Include totals and event counts for fully classified observations. Leave out identifiers and private notes.</p>
+      <p>Each claim reports the change in percentage points, the two contributions and a verdict. An optional review code lets you check the recommendation.</p>
+      <div class="file-links"><a href="./example.json" download>Example JSON ↓</a><a href="./wrong-example.json" download>Wrong claim ↓</a></div>
+    </section>
+  </div>
+  <section id="local-result" aria-labelledby="local-title" hidden>
+    <div class="headline"><div><p class="kicker" id="local-signal"></p><h2 id="local-title" tabindex="-1"></h2></div>
+      <button type="button" id="download-claim">Save JSON ↓</button>
+    </div>
+    <div class="local-grid">
+      <section class="math">
+        <p class="kicker">Rebuilt from your counts</p><h2 id="local-change"></h2>
+        <div id="local-paths"></div>
+        <p id="local-explanation"></p>
+      </section>
+      <section class="paper">
+        <p class="kicker" id="local-source"></p>
+        <table id="local-table"><thead><tr><th>Check</th><th>Rebuilt</th><th>Claim</th></tr></thead><tbody></tbody></table>
+        <p id="local-summary"></p>
+        <button type="button" id="apply-fix" class="primary">Use rebuilt values</button>
+      </section>
+    </div>
+    <details class="local-rows"><summary>Inspect input counts and group changes</summary>
+      <table><thead><tr><th>Group</th><th>Baseline</th><th>Current</th><th>Change</th></tr></thead><tbody id="local-rows"></tbody></table>
+      <p>Each fraction is events divided by total observations. Flagged groups pass the adjusted interval and threshold checks.</p>
+    </details>
+  </section>
+  <div class="file-links files"><a href="./claim.schema.json" download>JSON schema ↓</a><a href="./claim.mjs" download>Offline verifier ↓</a><a href="./CLAIMS.md">Integration guide ↗</a></div>
+  <p class="scope"><strong>Source unverified.</strong> Results assume complete counts. An arithmetic match cannot confirm the source, coverage or cause. No action is authorized.</p>
+</section>
 <div id="intro">
   <p class="kicker">Cross-site verification</p>
   <h1>The total checks out.<br>Does the explanation?</h1>
@@ -54,7 +108,7 @@
     <h2>Choose a public case</h2>
     <div class="controls">
       <label>Investigation<select id="case">
-        <option value="mix">Traffic mix</option><option value="drift">Rate drift</option><option value="partial">France sample</option>
+        <option value="mix">Traffic mix</option><option value="drift">Rate drift</option><option value="partial">France sample</option><option value="offset">Offsetting shifts</option><option value="public">NYC 311</option>
       </select></label>
       <label>Alert threshold<select id="threshold"></select></label>
     </div>

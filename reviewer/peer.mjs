@@ -164,7 +164,7 @@ function makeRouter({origin, id, threshold, onStep, signal, trace, steps}) {
 export async function runPeer({id, threshold = 2, consent, onStep = () => {},
                                origin = PEER_ORIGIN, signal, timeoutMs = 30000} = {}) {
   checkOrigin(origin);
-  if (!["mix","drift","partial"].includes(id) || !Number.isFinite(threshold) || threshold < 0 || threshold > 10) {
+  if (!["mix","drift","partial","offset","public"].includes(id) || !Number.isFinite(threshold) || threshold < 0 || threshold > 10) {
     throw new RangeError("Choose a public example and a threshold from 0 to 10 pp.");
   }
   if (!Number.isInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 60000) throw new RangeError("Invalid review deadline.");

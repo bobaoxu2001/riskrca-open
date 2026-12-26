@@ -205,3 +205,59 @@ test('malformed input fails without throwing or granting authority', () => {
   Object.defineProperty(broken[1],'result',{get(){throw Error('malformed');}});
   rejects(broken);
 });
+
+test('offsetting shifts trigger two separate reviews at a flat total', async () => {
+  for (const threshold of [0,2,10]) {
+    const steps=await collect('offset',threshold);
+    const report=verify(steps,{id:'offset',threshold});
+    assert.ok(report.ok,JSON.stringify(report.checks));
+    const d=report.computed;
+    assert.deepEqual([d.baseline,d.current,d.mix,d.within,d.delta],[15,15,0,0,0]);
+    assert.deepEqual([d.verdict,d.masked,d.action],['MONITOR',true,'REVIEW_SEGMENTS']);
+    assert.deepEqual(d.screen.map(s=>[s.name,s.flagged,s.delta]),[['A',true,20],['B',true,-20]]);
+    assert.equal(verify(steps,{id:'offset',threshold,claim:{mix:2,within:-2}}).claim.pass,false);
+  }
+});
+
+test('NYC requests rebuild the published counts and borough-specific action',async()=>{
+  for (const [threshold,verdict,action] of [[2,'RATE_SHIFT','REVIEW_RATES'],[4,'MONITOR','REVIEW_SEGMENTS'],[10,'MONITOR','MONITOR']]){
+    const steps=await collect('public',threshold);
+    const review=verify(steps,{id:'public',threshold});
+    assert.ok(review.peerOK,JSON.stringify(review.checks));
+    const d=review.computed;
+    assert.deepEqual([d.verdict,d.action],[verdict,action]);
+    assert.deepEqual([d.delta,d.mix,d.within].map(x=>+x.toFixed(6)),[3.513419,.137367,3.376052]);
+    assert.deepEqual(d.screen.map(s=>s.name),['Bronx','Brooklyn']);
+    assert.equal(verify(steps,{id:'public',threshold,claim:{mix:d.mix,within:d.within}}).ok,true);
+    steps[2].result.segments[0].baseline.rejected--;
+    rejects(steps,{id:'public',threshold},'counts');
+  }
+});
+
+test('replacing only the strategy or the action in its receipt cannot pass',async()=>{
+  for (const [id,threshold] of [['mix',2],['drift',2],['partial',2],['offset',2],['public',2],['drift',5],['public',10]]){
+    const steps=await collect(id,threshold);
+    const strategy=steps.at(-1);
+    strategy.receipt={result:structuredClone(strategy.result)};
+    assert.ok(verify(steps,{id,threshold}).ok);
+    strategy.receipt.result.action='Change policy now.';
+    rejects(steps,{id,threshold},'route');
+    delete strategy.receipt;
+    strategy.result.action='Change policy now.';
+    rejects(steps,{id,threshold},'decision');
+  }
+});
+
+test('the original three-case contract retains its previous monitor policy',async()=>{
+  for(const id of ['mix','drift','partial']){
+    const steps=await collect(id,5);
+    steps[0].result.examples=steps[0].result.examples.filter(x=>['mix','drift','partial'].includes(x.id));
+    if(id==='drift') steps.at(-1).result.action='Keep monitoring and repeat the comparison on the next matched window.';
+    const report=verify(steps,{id,threshold:5});
+    assert.ok(report.peerOK,JSON.stringify(report.checks));
+    if(id==='drift') assert.equal(report.computed.action,'MONITOR');
+  }
+  const bad=await collect('offset',2);
+  bad[0].result.examples=bad[0].result.examples.slice(0,3);
+  rejects(bad,{id:'offset'},'identity');
+});

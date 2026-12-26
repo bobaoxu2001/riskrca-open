@@ -47,7 +47,7 @@ test('default, exact boundary and decimal thresholds reproduce the browser calcu
 });
 
 test('quoted UTF-8 stays intact and insufficient evidence is a successful calculation', () => {
-  const data = '\uFEFF' + sample.split('\n')[0] + '\r\n"新广告",10,0,10,0\r\nWest,1,0,1,1';
+  const data = '\uFEFF' + sample.split('\n')[0] + '\r\n"新广告",10,0,10,0,0,0,complete\r\nWest,1,0,1,1,0,0,complete';
   const result = run([],data);
   assert.equal(result.status,0);
   const d = JSON.parse(result.stdout);
@@ -84,4 +84,38 @@ test('the reader stops at byte 32769 without waiting for EOF', async () => {
   assert.equal(await closed,1);
   assert.match(stderr,/32 KiB/);
   assert.equal(stdout,'');
+});
+
+test('legacy coverage stays unverified unless confirmed, with matching JSON for explicit declarations', () => {
+  const legacy = readFileSync(new URL('../inputs-legacy.csv', import.meta.url),'utf8');
+  const defaulted = run([],legacy);
+  assert.equal(defaulted.status,0);
+  assert.deepEqual(JSON.parse(defaulted.stdout),investigate('custom',{rows:parseCounts(legacy)}));
+  assert.equal(JSON.parse(defaulted.stdout).coverage,'unverified');
+  assert.equal(JSON.parse(defaulted.stdout).material,false);
+  for (const args of [['--coverage','complete','--threshold=2'],['--threshold','2','--coverage=complete']]) {
+    const reported = run(args,legacy);
+    assert.equal(reported.status,0);
+    assert.deepEqual(JSON.parse(reported.stdout),investigate('custom',{rows:parseCounts(legacy),coverage:'complete'}));
+    assert.equal(JSON.parse(reported.stdout).material,true);
+  }
+});
+
+test('CLI returns masked group warnings and bounded unknowns independently of aggregate alerts', () => {
+  for (const example of ['offset','incomplete']) {
+    const input = readFileSync(new URL('../inputs-'+example+'.csv',import.meta.url),'utf8');
+    const report = run([],input);
+    assert.equal(report.status,0);
+    const d = JSON.parse(report.stdout);
+    assert.equal(d.material,false);
+    assert.equal(d.segmentReview.masked,example==='offset');
+    assert.equal(d.bounds!==null,example==='incomplete');
+    assert.deepEqual(d,investigate('custom',{rows:parseCounts(input)}));
+  }
+});
+
+test('CLI rejects conflicting, invalid and repeated coverage options without exposing input', () => {
+  for (const args of [['--coverage'],['--coverage','PrivateLabel'],['--coverage=unverified'],
+    ['--coverage=complete','--coverage=complete']]) failure(args,sample);
+  failure(['--coverage','complete'],readFileSync(new URL('../inputs-incomplete.csv',import.meta.url),'utf8'));
 });

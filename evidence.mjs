@@ -1,3 +1,5 @@
+import { publicCase, publicRows } from './public-data.mjs';
+
 // All rates and weights use percentages. Changes and contributions use percentage points.
 export const cases = Object.freeze([
   { id: 'mix', title: 'Traffic mix', source: 'Synthetic',
@@ -6,12 +8,16 @@ export const cases = Object.freeze([
     description: 'Traffic stayed steady while both segments saw higher rejection rates.' },
   { id: 'partial', title: 'France sample', source: 'Public aggregate',
     description: 'Two matched Mondays in France. Collection stopped before all pages were retrieved.' },
+  { id: 'offset', title: 'Offsetting shifts', source: 'Synthetic',
+    description: 'The total stayed at 15% while two equal groups moved 20 points in opposite directions.' },
+  publicCase,
 ].map(Object.freeze));
 
 const custom = { id: 'custom', title: 'Custom scenario', source: 'User scenario',
   description: 'A simulation using the supplied counts. Each row represents a distinct segment.' };
 
 const examples = {
+  public: structuredClone(publicRows),
   mix: [
     { name: 'Established', baseline: { n: 8000, rejected: 400 }, current: { n: 4000, rejected: 160 } },
     { name: 'New', baseline: { n: 2000, rejected: 500 }, current: { n: 6000, rejected: 1440 } },
@@ -19,6 +25,10 @@ const examples = {
   drift: [
     { name: 'Established', baseline: { n: 8000, rejected: 400 }, current: { n: 8000, rejected: 640 } },
     { name: 'New', baseline: { n: 2000, rejected: 500 }, current: { n: 2000, rejected: 660 } },
+  ],
+  offset: [
+    { name: 'A', baseline: { n: 1000, rejected: 50 }, current: { n: 1000, rejected: 250 } },
+    { name: 'B', baseline: { n: 1000, rejected: 250 }, current: { n: 1000, rejected: 50 } },
   ],
 };
 
@@ -30,6 +40,9 @@ const france = {
 };
 
 const Z = 1.959963984540054;
+// Standard normal quantile at 1 - 0.05 / (2*k) for each supported family size.
+const adjustedZ = [null, Z, 2.2414027276049464, 2.3939797998185104, 2.4977054744123737,
+  2.5758293035489, 2.638257273476751, 2.690109527158866, 2.734368786533176];
 const EPS = 1e-10;
 const rounded = value => Math.round(value * 1e12) / 1e12 || 0;
 const signed = value => (value > 0 ? '+' : '') + value.toFixed(2) + ' pp';
@@ -55,19 +68,44 @@ function validateRows(rows) {
         throw new RangeError(`${name} needs a whole ${window} count from 1 to 1,000,000,000.`);
       if (!Number.isSafeInteger(rejected) || rejected < 0 || rejected > n)
         throw new RangeError(`${name} needs a whole ${window} rejected count from 0 to ${n}.`);
-      if (unknown !== undefined && unknown !== 0)
-        throw new RangeError('Custom scenarios require fully classified counts.');
-      return { n, rejected };
+      if (unknown !== undefined && (!Number.isSafeInteger(unknown) || unknown < 0 || unknown > 1_000_000_000))
+        throw new RangeError('Unknown outcomes must be whole counts from 0 to 1,000,000,000.');
+      return unknown === undefined ? { n, rejected } : { n, rejected, unknown };
     }
     return { name, baseline: counts('baseline'), current: counts('current') };
   });
+}
+
+function declaredCoverage(rows, override) {
+  const declared = rows[0].coverage;
+  if (rows.some(row => row.coverage !== declared))
+    throw new TypeError('All rows must use the same coverage declaration.');
+  if (declared !== undefined && override !== undefined && declared !== override)
+    throw new TypeError('The coverage option conflicts with the supplied rows.');
+  const status = override !== undefined ? override : declared === undefined ? 'unverified' : declared;
+  if (!['complete', 'unverified', 'incomplete'].includes(status))
+    throw new TypeError('Coverage must be complete, incomplete or unverified.');
+  if (rows.some(row => row.baseline.unknown > 0 || row.current.unknown > 0)) {
+    if (status === 'complete') throw new RangeError('Complete coverage conflicts with unknown outcomes.');
+    return 'incomplete';
+  }
+  return status;
+}
+
+// Unknown outcomes are additional selected observations. These sharp limits
+// cover every allocation of known missing labels, never uncollected records.
+function selectedBounds(b, c) {
+  if (b.unknown + c.unknown === 0) return null;
+  const low = w => 100 * w.rejected / (w.n + w.unknown);
+  const high = w => 100 * (w.rejected + w.unknown) / (w.n + w.unknown);
+  return [low(c) - high(b), high(c) - low(b)];
 }
 
 function aggregate(rows, window) {
   const counts = rows.length ? {
     n: sum(rows, row => row[window].n),
     rejected: sum(rows, row => row[window].rejected),
-    unknown: 0,
+    unknown: sum(rows, row => row[window].unknown ?? 0),
   } : france[window];
   return { ...counts, rate: rate(counts) };
 }
@@ -89,16 +127,16 @@ function decompose(rows, baseline, current) {
 
 // Independent-binomial descriptive interval, matching the frozen release. Use
 // Wilson limits for sparse totals to avoid a zero-width interval at the boundary.
-function interval(b, c, sparse) {
+function interval(b, c, sparse, z = Z) {
   const p = b.rejected / b.n, q = c.rejected / c.n;
   if (!sparse) {
-    const half = Z * Math.sqrt(p * (1 - p) / b.n + q * (1 - q) / c.n);
+    const half = z * Math.sqrt(p * (1 - p) / b.n + q * (1 - q) / c.n);
     return [(q - p - half) * 100, (q - p + half) * 100];
   }
   function wilson(r, n) {
-    const z2 = Z ** 2 / n;
+    const z2 = z ** 2 / n;
     const center = (r + z2 / 2) / (1 + z2);
-    const half = Z * Math.sqrt((r * (1 - r) + z2 / 4) / n) / (1 + z2);
+    const half = z * Math.sqrt((r * (1 - r) + z2 / 4) / n) / (1 + z2);
     return [Math.max(0, center - half), Math.min(1, center + half)];
   }
   const [bl, bu] = wilson(p, b.n), [cl, cu] = wilson(q, c.n);
@@ -106,11 +144,45 @@ function interval(b, c, sparse) {
           (q - p + Math.hypot(cu - q, p - bl)) * 100];
 }
 
-function assess({ complete, sufficient, precise, large, delta, threshold, mix, within, segments }) {
-  if (!complete) return {
+const smallCell = w => Math.min(w.rejected, w.n - w.rejected) < 10;
+const excludesZero = ci => ci[0] > 0 || ci[1] < 0;
+
+function screenSegments(segments, threshold, complete, sufficient, material) {
+  // Count the full prespecified family, even if a small group is later held.
+  const comparisons = segments.length;
+  const items = segments.map(({ name, baseline, current, delta }) => {
+    const sparse = smallCell(baseline) || smallCell(current);
+    const eligible = !sparse && Math.min(baseline.n, current.n) >= 100;
+    const ci = interval(baseline, current, sparse, adjustedZ[comparisons]);
+    const flagged = complete && sufficient && eligible && excludesZero(ci) && Math.abs(delta) >= threshold;
+    return { name, delta, ci, sufficient: eligible, flagged };
+  });
+  const flagged = items.some(s => s.flagged);
+  const held = !complete || !sufficient || !comparisons || items.some(s => !s.sufficient);
+  return {
+    status: flagged ? 'REVIEW' : held ? 'HELD' : 'CLEAR',
+    flagged, masked: flagged && !material,
+    method: 'Bonferroni', alpha: 0.05, comparisons, items,
+    action: flagged ? 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.'
+      : held ? 'Resolve coverage and sample gaps before comparing groups.' : 'No separate group review triggered.',
+  };
+}
+
+function assess({ id, coverage, sufficient, precise, large, delta, threshold, mix, within, segments }) {
+  if (id === 'partial') return {
     verdict: 'INSUFFICIENT', headline: 'Attribution is blocked',
     summary: 'Collection stopped early and 11 outcomes were unknown. The observed change cannot establish a market trend.',
     action: 'Complete collection and resolve unknown outcomes before comparing the two windows.',
+  };
+  if (coverage === 'unverified') return {
+    verdict: 'INSUFFICIENT', headline: 'Coverage is unverified',
+    summary: 'The breakdown describes only the classified counts supplied. Missing records could change the result.',
+    action: 'Confirm that both windows include every eligible observation and outcome before recommending a change.',
+  };
+  if (coverage === 'incomplete') return {
+    verdict: 'INSUFFICIENT', headline: 'Coverage is incomplete',
+    summary: 'The breakdown describes classified observations only. Hold the alert until the missing data are resolved.',
+    action: 'Reconcile the missing records and outcomes before recommending a change.',
   };
   if (!sufficient) return {
     verdict: 'INSUFFICIENT', headline: 'More observations needed',
@@ -126,7 +198,9 @@ function assess({ complete, sufficient, precise, large, delta, threshold, mix, w
   const rising = delta > 0;
   const opposite = segments.every(s => s.delta * delta < 0);
   const differentDirections = segments.some(s => s.delta > 0) && segments.some(s => s.delta < 0);
-  const totals = `Traffic mix contributed ${signed(mix)} and within-segment changes contributed ${signed(within)}.`;
+  const totals = id === 'public'
+    ? `Request mix contributed ${signed(mix)} and changes within boroughs contributed ${signed(within)}. Figures are rounded separately.`
+    : `Traffic mix contributed ${signed(mix)} and within-segment changes contributed ${signed(within)}.`;
   if (Math.abs(Math.abs(mix) - Math.abs(within)) <= EPS) return {
     verdict: 'MIXED_SHIFT', headline: 'Both factors contributed equally',
     summary: totals, action: 'Check traffic allocation and review matched examples from each segment.',
@@ -138,6 +212,13 @@ function assess({ complete, sufficient, precise, large, delta, threshold, mix, w
       : totals,
     action: 'Check the change in traffic composition and track rates at fixed segment weights before adjusting policy.',
   };
+  if (id === 'public') return {
+    verdict: 'RATE_SHIFT', headline: segments.every(s => s.delta > 0)
+      ? 'The share with no recorded same-day closure rose in both boroughs'
+      : 'The share with no recorded same-day closure changed within boroughs',
+    summary: totals,
+    action: 'Compare closure timestamps and request volumes in both boroughs before changing staffing.',
+  };
   const leading = segments.reduce((a, b) => b.within * delta > a.within * delta ? b : a);
   return {
     verdict: 'RATE_SHIFT', headline: 'Rates shifted within segments',
@@ -147,33 +228,42 @@ function assess({ complete, sufficient, precise, large, delta, threshold, mix, w
 }
 
 /** Analyze a published case, or simulate two windows with caller-supplied segment counts. */
-export function investigate(id = 'mix', { threshold = 2, rows } = {}) {
+export function investigate(id = 'mix', { threshold = 2, rows, coverage: declared } = {}) {
   const meta = id === 'custom' ? custom : cases.find(entry => entry.id === id);
   if (!meta) throw new RangeError('Unknown case.');
   if (!Number.isFinite(threshold) || threshold < 0 || threshold > 10)
     throw new RangeError('The alert threshold must be a number from 0 to 10 pp.');
-  if (id !== 'custom' && rows !== undefined)
-    throw new TypeError('Use a custom scenario to supply counts.');
+  if (id !== 'custom' && (rows !== undefined || declared !== undefined))
+    throw new TypeError('Use a custom scenario to supply counts or coverage.');
   const input = id === 'custom' ? validateRows(rows) : examples[id] ?? [];
-  const complete = id !== 'partial';
+  const coverage = id === 'custom' ? declaredCoverage(rows, declared) :
+    id === 'partial' ? 'incomplete' : 'complete';
+  const complete = coverage === 'complete';
   const baseline = aggregate(input, 'baseline'), current = aggregate(input, 'current');
+  const bounds = selectedBounds(baseline, current);
   const delta = rounded(current.rate - baseline.rate);
   const segments = decompose(input, baseline, current);
-  const mix = complete ? rounded(sum(segments, s => s.mix)) : null;
-  const within = complete ? rounded(sum(segments, s => s.within)) : null;
-  const reconciled = complete && Math.abs(delta - mix - within) < EPS;
-  if (complete && !reconciled) throw new Error('Contributions do not reconcile to the observed change.');
+  // A supplied table supports descriptive arithmetic even when its coverage
+  // is unknown. The separate coverage gate still blocks attribution and alerts.
+  const mix = segments.length ? rounded(sum(segments, s => s.mix)) : null;
+  const within = segments.length ? rounded(sum(segments, s => s.within)) : null;
+  const reconciled = segments.length > 0 && Math.abs(delta - mix - within) < EPS;
+  if (segments.length && !reconciled) throw new Error('Contributions do not reconcile to the observed change.');
 
-  const sparse = [baseline, current].some(w => Math.min(w.rejected, w.n - w.rejected) < 10);
+  const sparse = smallCell(baseline) || smallCell(current);
   const sufficient = !sparse && baseline.n >= 100 && current.n >= 100 &&
     segments.every(s => Math.min(s.baseline.n, s.current.n) >= 30);
   const ci = interval(baseline, current, sparse);
-  const precise = ci[0] > 0 || ci[1] < 0;
+  const precise = excludesZero(ci);
   const large = Math.abs(delta) >= threshold;
   const checks = [
-    { label: 'Coverage', pass: complete, detail: complete
-      ? 'All supplied outcomes are classified in both windows.'
-      : 'Pagination incomplete. Excluded 8 unknown outcomes at baseline and 3 in the current window.' },
+    { label: 'Coverage', pass: complete, detail: id === 'partial'
+      ? 'Pagination incomplete. Excluded 8 unknown outcomes at baseline and 3 in the current window.'
+      : id !== 'custom' ? 'All supplied outcomes are classified in both windows.'
+      : complete ? 'The caller declared both windows complete. Source coverage cannot be independently checked.'
+      : coverage === 'unverified' ? 'Coverage has not been confirmed. This calculation uses classified observations only.'
+      : bounds ? `Excluded ${number(baseline.unknown)} baseline and ${number(current.unknown)} current unknown outcomes.`
+      : 'Collection is incomplete. The number of missing records is unknown.' },
     { label: 'Sample size', pass: sufficient, detail: sufficient
       ? `${number(baseline.n)} and ${number(current.n)} classified observations meet the minimum counts.`
       : 'Each window needs 100 observations, at least 10 of each outcome and 30 observations per segment.' },
@@ -185,10 +275,19 @@ export function investigate(id = 'mix', { threshold = 2, rows } = {}) {
       ? `Mix (${signed(mix)}) and rates (${signed(within)}) sum to ${signed(delta)} before rounding.`
       : 'No complete segment breakdown is available.' },
   ];
+  const material = checks.every(check => check.pass);
+  const segmentReview = screenSegments(segments, threshold, complete, sufficient, material);
+  const assessment = assess({ id, coverage, sufficient, precise, large, delta, threshold, mix, within, segments });
+  if (segmentReview.masked) {
+    assessment.headline = id === 'offset' ? 'A flat total hides two opposing shifts' :
+      'The total did not trigger an alert. Check individual groups.';
+    assessment.summary = 'After adjusting for multiple comparisons, review ' +
+      segmentReview.items.filter(s => s.flagged).map(s => s.name + ' (' + signed(s.delta) + ')').join(', ') + '.';
+    assessment.action = segmentReview.action;
+  }
   return {
     ...meta, baseline, current, delta, ci, threshold, segments, mix, within,
-    complete, material: checks.every(check => check.pass), checks,
-    ...assess({ complete, sufficient, precise, large, delta, threshold, mix, within, segments }),
+    coverage, complete, bounds, material, checks, segmentReview, ...assessment,
     production_action_authorized: false,
   };
 }

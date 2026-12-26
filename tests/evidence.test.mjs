@@ -6,12 +6,12 @@ import { cases, investigate } from '../evidence.mjs';
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} differs from ${b}`);
 const row = (name, n0, k0, n1, k1) =>
   ({ name, baseline: { n: n0, rejected: k0 }, current: { n: n1, rejected: k1 } });
-const custom = (rows, threshold = 2) => investigate('custom', { rows, threshold });
+const custom = (rows, threshold = 2) => investigate('custom', { rows, threshold, coverage:'complete' });
 const reverse = rows => rows.map(({ name, baseline, current }) => ({ name, current: baseline, baseline: current }));
 
 test('mix shift reproduces an aggregate reversal with opposite movement in both segments', () => {
   const result = investigate();
-  assert.deepEqual(cases.map(s => s.id), ['mix', 'drift', 'partial']);
+  assert.deepEqual(cases.map(s => s.id), ['mix', 'drift', 'partial', 'offset', 'public']);
   assert.deepEqual([result.baseline.rate, result.current.rate, result.delta], [9, 16, 7]);
   assert.deepEqual(result.segments.map(s => s.delta), [-1, -1]);
   assert.deepEqual(result.segments.map(s => s.current.weight), [40, 60]);

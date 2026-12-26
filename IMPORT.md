@@ -1,41 +1,66 @@
 # Importing segment counts
 
-Start with [the sample CSV](inputs-example.csv) in **Use my data**. The browser reads the selected file locally. A calculation requires only two periods of aggregate counts. Keep names of people, advertiser IDs and individual ad records out of the file.
+Start with [the complete sample CSV](inputs-example.csv) in **Use my data**. The browser calculates locally. Keep personal names, advertiser identifiers and individual records out of the file. A saved report includes the group labels and counts.
 
-## Before calculating
+## How to count the rows
 
-- Save a UTF-8 CSV file of at most 32 KiB. The first row must match the template exactly. Both LF and CRLF work, as do an optional UTF-8 BOM and quoted cells.
-- Use 2–8 distinct segments. Each row should represent the same group in both periods. Check that the groups do not overlap and that their totals cover all classified observations. The importer cannot verify these assumptions.
-- Use short labels of 1–48 characters. Use unsigned whole numbers without leading zeros or separators. Each period needs 1 to 1,000,000,000 classified ads per segment. Rejections can range from zero to that segment's total.
-- Leave out formulas, extra columns, blank lines and embedded line breaks. A line number in an error counts the header as line 1.
+Use one row per distinct group and the same categories in both windows. For each window, the ads column counts **classified ads only**. The rejected column is a subset of that count. The unknown column counts **additional selected ads without a known outcome**. An ad must appear only once per window.
 
-## Check the sample
+```csv
+segment,baseline_ads,baseline_rejected,current_ads,current_rejected,baseline_unknown,current_unknown,coverage
+A,1000,50,1000,100,100,0,incomplete
+B,1000,50,1000,100,100,0,incomplete
+```
 
-Calculate the template locally. Both groups improve by one percentage point, yet the overall rejection rate rises from 9% to 16%. The mix contributes +8 pp and the within-group effect contributes −1 pp. A change to the file that makes rejections exceed the ad total on its third line should produce a line 3 error without displaying that row.
+This [incomplete example](inputs-incomplete.csv) has 2,000 classified ads and 200 additional unknown outcomes at baseline. The known-only rate rises from 5% to 10%. If all unknowns were rejected, the change would be −3.64 percentage points. If none were rejected, it would be +5.45 points. The review holds the alert because even the direction is uncertain. These bounds cannot recover records missing from the export.
 
-Run `node --test tests/import-counts.test.mjs` from this directory to check the parser independently.
+## Declare coverage
 
-## Compare counts from a pipeline
+Use the same declaration on every row. It describes the entire comparison.
 
-Run the [Node.js command](scripts/compare.mjs) from this directory with Node.js 22 or later. It uses the same CSV parser and arithmetic as the browser. It requires no packages, credentials or network connection.
+| Value | Meaning | Effect |
+| --- | --- | --- |
+| `complete` | You confirmed full collection and classification of the intended groups in both windows. | Enables alert checks. Positive unknown counts conflict with this declaration and are rejected. |
+| `incomplete` | Some outcomes or records are missing. | Holds alerts. Enter known missing label counts if available. Use zero in both unknown columns if no missing labels were counted, even if pages are missing. |
+| `unverified` | You have not checked coverage. | Holds alerts. Positive unknown counts give effective coverage of `incomplete`. |
+
+The engine checks count consistency. It cannot establish source completeness, ensure categories do not overlap or audit how the data were collected. **A five-column file containing only the first five fields remains valid.** It defaults to `unverified` and shows a descriptive comparison. An explicit declaration can enable normal checks when collection and classification have been confirmed.
+
+## File requirements
+
+- Save a UTF-8 CSV of at most 32 KiB with exactly the eight-column header above or the [legacy five-column header](inputs-legacy.csv). LF, CRLF, an optional UTF-8 BOM and quoted cells are supported.
+- Supply 2–8 distinct groups with labels of 1–48 characters. Use unsigned whole digits without leading zeros or separators. Each segment needs 1 to 1,000,000,000 classified ads per window. Rejections can range from 0 through the classified count. Additional unknown counts can range from 0 to 1,000,000,000 per segment and window.
+- Leave out formulas, blank lines and embedded line breaks. Diagnostics count the header as line 1 and omit private input values.
+
+## Run locally
+
+Use Node.js 22 or later and pipe one CSV into standard input. The [command](scripts/compare.mjs) uses the same parser and evidence module as the browser. It needs no network, account or packages.
 
 ```sh
 node scripts/compare.mjs --help
 node scripts/compare.mjs < inputs-example.csv
 node scripts/compare.mjs --threshold 7.5 < inputs-example.csv
+node scripts/compare.mjs < inputs-offset.csv
+node scripts/compare.mjs < inputs-incomplete.csv
+node scripts/compare.mjs < inputs-legacy.csv
+node scripts/compare.mjs --coverage complete < inputs-legacy.csv
 ```
 
-Pipe a single CSV into standard input, using the format above. The optional `--threshold` is an absolute change in percentage points from 0 to 10, inclusive. The default is 2. The sample yields `MIX_SHIFT` at the default threshold and `MONITOR` at 7.5. The measured change stays at +7 pp.
+The threshold is an absolute change of 0–10 percentage points, default 2. The complete sample yields `MIX_SHIFT` by default and `MONITOR` at 7.5. The [offset example](inputs-offset.csv) holds at 15% overall and flags both groups. The two legacy commands give the same +7 pp breakdown. Only the second enables alerts. The optional `--coverage` must agree with any declaration already in the file.
 
-On success the command exits with code 0 and prints one JSON object on a single line. A valid comparison with insufficient evidence also exits with code 0. Inspect the result before deciding whether to investigate further.
+The browser API returns rows from `parseCounts(csvText)` or `await readCounts(file)`. Pass them directly to `investigate('custom', {rows, threshold: 2})`. For manually constructed rows, use the coverage option in [the engine example](EVIDENCE.md#reproduce-the-checks).
+
+## Interpret the JSON
 
 | Fields | Meaning |
 | --- | --- |
-| `baseline`, `current`, `segments` | Counts, rates and segment weights. Rates and weights are percentages. |
-| `delta`, `mix`, `within`, `ci` | Net change, two contributions and descriptive 95% interval in percentage points. |
-| `threshold`, `checks`, `material`, `verdict` | Decision threshold, individual checks, alert flag and assessment. |
-| `action`, `production_action_authorized` | Suggested review and a flag that is always false. No action is executed. |
+| `baseline`, `current`, `segments` | Classified counts, known events, reported unknowns, rates and segment weights. Rates and weights are percentages. |
+| `delta`, `mix`, `within`, `ci` | Classified-sample change, two contributions and descriptive 95% interval in percentage points. |
+| `coverage`, `complete`, `bounds` | Effective coverage status, whether the coverage gate passed and the selected-sample limits when unknowns were counted. Null bounds mean no quantified unknowns. |
+| `threshold`, `checks`, `material`, `verdict` | Decision threshold, five aggregate checks, aggregate alert flag and assessment. |
+| `segmentReview` | Separate group checks, adjusted intervals, sample eligibility and flagged groups. Inspect this even when the total stays flat. |
+| `action`, `production_action_authorized` | Suggested human review. Production authority is always false. |
 
-Successful output contains the input segment labels and aggregate counts. Store it only where those data belong. Invalid input or options return exit code 1 with empty standard output and a short diagnostic on standard error. The reader stops as soon as it sees the first byte over 32 KiB. Diagnostics omit supplied labels, counts and arguments.
+Any valid calculation exits with code 0 and prints one JSON object on a single line. Insufficient evidence is a valid outcome. Invalid input or options return code 1, empty standard output and a diagnostic on standard error. The reader stops on the first byte above the input limit.
 
-Run `node --test tests/compare.test.mjs` to verify the command, including parity with the browser engine.
+Run `node --test tests/import-counts.test.mjs tests/compare.test.mjs tests/coverage-v3.test.mjs` to verify parsing, command behavior, and agreement with the browser engine.

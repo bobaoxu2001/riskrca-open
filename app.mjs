@@ -1,3 +1,4 @@
+import { surface, metric } from './review.mjs';
 import { investigate, cases } from './evidence.mjs';
 import { icon, escape as esc, fmt, signed, number, draw } from './charts.mjs';
 
@@ -36,8 +37,8 @@ const interval=d=>d.ci.map(signed).join(' to ')+' pp';
 function explain(agent,result) {
   const d=result;
   if(agent==='risk_lead')return `${pct(d.baseline.rate)} to ${pct(d.current.rate)}. Net change of ${signed(d.delta)} pp.`;
-  if(agent==='verifier')return !d.complete?'Collection incomplete. Attribution blocked.':`${passCount(d)}/5 checks passed. 95% interval of ${interval(d)}.`;
-  if(agent==='attribution')return d.complete?`Mix ${signed(d.mix)} pp. Within segments ${signed(d.within)} pp.`:'No segment data available.';
+  if(agent==='verifier')return !d.complete?(d.coverage==='unverified'?'Source coverage not confirmed.':'Collection incomplete. Attribution blocked.'):`${passCount(d)}/5 checks passed. 95% interval of ${interval(d)}.`;
+  if(agent==='attribution')return d.complete?`Mix ${signed(d.mix)} pp. Within segments ${signed(d.within)} pp.`:'Attribution withheld until coverage is confirmed.';
   return d.action;
 }
 function traceModal(selected){
@@ -49,7 +50,7 @@ function timeline(){
   $('timeline').innerHTML=roles.map(([agent,title,glyph,prompt],i)=>{
     const step=steps.find(s=>s.agent===agent);
     const skipped=i===2&&!data.complete&&steps.some(s=>s.agent==='verifier');
-    const detail=local?explain(agent,data):step?explain(agent,step.result):skipped?'Skipped because coverage is incomplete.':prompt;
+    const detail=local?explain(agent,data):step?explain(agent,step.result):skipped?'Skipped because coverage is incomplete.':i===2&&data.id==='public'?'Separate the borough mix from rate changes in each borough.':prompt;
     return `<article class="step ${step?'done':skipped?'skipped':''}">
       <div class="glyph">${icon(step?'check':skipped?'info':glyph)}</div>
       <div><header><h3>${local?['Comparison','Verification','Breakdown','Recommendation'][i]:title}</h3>
@@ -100,8 +101,9 @@ function figures(){
     `<div class="change ${d.delta<0?'fall':''}"><small>Net change</small><strong>${signed(d.delta)} <em>pp</em></strong><span>Percentage points</span></div>`;
   draw(d,view);
   const rows=d.segments.map(s=>`<tr><td>${esc(s.name)}</td>${[s.baseline,s.current].map(w=>`<td>${pct(w.rate)}<small>${counts(w)}</small></td>`).join('')}<td>${signed(s.mix)}</td><td>${signed(s.within)}</td></tr>`);
-  set('tableTitle',d.complete?'Segment breakdown':'Sample coverage');
-  $('breakdown').innerHTML=d.complete?`<table><thead><tr><th>Segment</th><th>Baseline</th><th>Current</th><th>Mix (pp)</th><th>Rate (pp)</th></tr></thead>
+  set('tableTitle',d.complete?(d.id==='public'?'Borough breakdown':'Segment breakdown'):d.segments.length?'Supplied counts':'Sample coverage');
+  $('breakdown').innerHTML=!d.complete&&d.segments.length?
+    `<table><thead><tr><th>Group</th><th>Known rate · prior</th><th>Current</th><th>Unknowns</th></tr></thead><tbody>${d.segments.map(s=>`<tr><td>${esc(s.name)}</td><td>${pct(s.baseline.rate)}</td><td>${pct(s.current.rate)}</td><td>${s.baseline.unknown||0} / ${s.current.unknown||0}</td></tr>`).join('')}</tbody></table>`:d.complete?`<table><thead><tr><th>Segment</th><th>Baseline</th><th>Current</th><th>Mix (pp)</th><th>Rate (pp)</th></tr></thead>
     <tbody>${rows.join('')}<tr><td>Total</td><td>${pct(d.baseline.rate)}</td><td>${pct(d.current.rate)}</td><td>${signed(d.mix)}</td><td>${signed(d.within)}</td></tr></tbody></table>`:
     `<table><thead><tr><th>Window</th><th>Selected</th><th>Unknown</th><th>Rejected / known</th></tr></thead><tbody>
     ${[d.baseline,d.current].map(w=>`<tr><td>${w.date}</td><td>${w.n+w.unknown}</td><td>${w.unknown}</td><td>${counts(w)}</td></tr>`).join('')}</tbody></table>`;
@@ -115,24 +117,25 @@ function figures(){
   $('checks').innerHTML=d.checks.map((c,i)=>`<details data-key="${i}" ${expanded.includes(String(i))?'open':''}><summary><span class="${c.pass?'':'failed'}" aria-label="${c.pass?'Pass':'Check failed'}">${icon(c.pass?'pass':'info')}</span>${esc(c.label)}${icon('down')}</summary><p>${esc(c.detail)}</p></details>`).join('');
   let headline=d.headline,summary=d.summary;
   if(d.material&&d.id==='mix'){
-    headline='Both groups improved. The overall rate rose.';
+    headline='Both group rates fell. The overall rate rose.';
     summary='New advertisers grew from 20% to 60% of traffic. That added 8 pp, outweighing a 1 pp drop within both groups.';
   }else if(d.material&&d.id==='drift'){
     summary='Traffic shares held steady. Rates rose by 3 pp for established advertisers and 8 pp for new ones.';
   }
   $('callout').innerHTML=`<aside class="finding ${d.material?'':'warn'}"><span class="glyph">${icon(d.material?'light':'info')}</span><div><h3>${esc(headline)}</h3><p>${esc(summary)}</p></div>${crossCheck(d)}</aside>`;
+  surface(d,show);
   renderDecision();
 }
 function select(id,threshold=2){
   const result=investigate(id,{threshold,rows:id==='custom'?customRows:undefined});
   if(!Number.isInteger(threshold*2))throw new RangeError('Invalid slider value');
-  if(data?.id!==id)view='mix';
+  if(data?.id!==id||id==='custom')view=id==='offset'||id==='public'?'rates':'mix';
   data=result;revision++;running=false;steps=[];report=null;decision=null;
   const custom=id==='custom';
   set('source',data.source);
   set('caseNo',custom?'Local':'Case 0'+(1+shared.indexOf(id)));
   set('caseName',custom?'Examples':data.title);
-  set('title',custom?'What changed in your data?':!data.complete?'Can we trust this change?':id==='drift'?'Which rates changed?':'Why did rejections rise?');
+  set('title',custom?'What changed in your data?':!data.complete?'Can we trust this change?':id==='public'?'What changed in NYC?':id==='offset'?'What did the total hide?':id==='drift'?'Which rates changed?':'Why did rejections rise?');
   $('cases').innerHTML=cases.map(c=>`<button data-case="${c.id}" aria-current="${id===c.id}"><span>${c.title}<small>${c.source}</small></span>${id===c.id?icon('check'):''}</button>`).join('');
   $('cases').querySelectorAll('button').forEach(b=>b.onclick=()=>{select(b.dataset.case);$('choose').focus();});
   picker(false);figures();timeline();
@@ -159,10 +162,10 @@ function active(){
 document.addEventListener('scroll',active,{passive:true});
 
 function method(){
-  show('How the numbers work',`<p>The rejection rate is the number of observed rejections divided by classified ads in each window. An outcome alone cannot establish misconduct. Changes are measured in percentage points (pp).</p>
-  ${data.id==='partial'?'<h3>Where the sample stops</h3><p>The frozen France sample covers two Mondays, July 27 and August 3, 2026. The collection quota interrupted pagination. Eleven selected ads have unknown outcomes, so the classified sample cannot establish a market trend.</p>':'<h3>Separate two effects</h3>'+`<p>For each segment, multiply its change in traffic share by its average rejection rate. That is the mix effect. Multiply its change in rejection rate by its average traffic share for the rate effect.</p>
+  show('How the numbers work',`<p>${metric(data)} Changes are measured in percentage points (pp).</p>
+  ${data.id==='partial'?'<h3>Where the sample stops</h3><p>The frozen France sample covers two Mondays, July 27 and August 3, 2026. The collection quota interrupted pagination. Eleven selected ads have unknown outcomes, so the classified sample cannot establish a market trend.</p>':'<h3>Separate two effects</h3>'+`<p>For each segment, multiply its change in group share by its average event rate. That is the mix effect. Multiply its change in event rate by its average group share for the rate effect.</p>
   <p>These contributions add up to the overall change before rounding. This accounting does not prove causality.</p>`}
-  <h3>Check uncertainty</h3><p>The descriptive 95% interval for this change is ${interval(data)}. It assumes independent observations and cannot correct incomplete coverage. Any failed check holds back the alert.</p>
+  <h3>Check uncertainty</h3><p>The descriptive 95% interval for this change is ${interval(data)}. It assumes independent observations and cannot correct incomplete coverage. An aggregate alert needs all five checks. Large group movements are screened separately.</p>
   <a href="./EVIDENCE.md" target="_blank" rel="noopener">Read the method and data sources ↗</a>`);
 }
 $('method').onclick=$('more').onclick=method;
@@ -179,6 +182,8 @@ $('network').onclick=()=>{
 $('tips').onclick=()=>{
   const samples=[
     'Why did the overall rejection share rise in the mix example?',
+    'What did the flat total hide in the offset example?',
+    'Check the public NYC 311 example. What changed and can I infer a longer repair time?',
     'Which checks failed in the France sample?',
     'What should a reviewer do about drift at a 5 pp threshold?',
     'Open the drift example at a 5 pp threshold.'
@@ -218,15 +223,18 @@ $('export').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
 function edit(){
-  const seed=data.complete?data:investigate('mix');
-  show('Compare your own counts',`<p>Use 2–8 distinct segments covering all classified observations in both windows. Enter aggregate counts only. This calculation stays in your tab and is unavailable to agents.</p>
+  const seed=data.segments.length&&data.id!=='public'?data:investigate('mix');
+  show('Compare your own counts',`<p>Use 2–8 distinct segments covering all classified observations in both windows. Enter aggregate counts only. Unknown outcomes are extra to the classified counts. Your data stays in this tab unless you export it.</p>
     <div class="imports"><button type="button" class="secondary" id="browse">Import CSV</button><input type="file" hidden id="countsCSV" accept=".csv,text/csv"><a href="./inputs-example.csv" download>Download template ${icon('save')}</a><span id="importStatus" role="status">A valid file replaces the rows below.</span></div>
-    <form id="editForm"><div class="scroll"><div id="rows"><div class="editrow head"><span>Segment</span><span>Baseline ads</span><span>Rejected</span><span>Current ads</span><span>Rejected</span><span></span></div></div></div>
+    <form id="editForm"><div class="scroll"><div id="rows"><div class="editrow head"><span>Segment</span><span>Prior known</span><span>Rejected</span><span>Now known</span><span>Rejected</span><span>Prior unknown</span><span>Now unknown</span><span></span></div></div></div>
+    <div class="coverageLine"><label for="coverage">Source coverage</label><select id="coverage"><option value="unverified">I haven’t checked coverage</option><option value="complete">All records present and classified</option><option value="incomplete">Missing records or outcomes</option></select></div>
+    <p class="hint">Choose complete only if both windows include every eligible record and all outcomes are known. You can still inspect partial counts.</p>
     <div class="toolbox"><button type="button" class="secondary" id="addrow">+ Segment</button><button class="primary">Calculate locally</button></div><p class="problem" role="alert" id="problem"></p></form>`,true);
   function add(s){
     const row=document.createElement('div');row.className='editrow values';
-    row.innerHTML=`<input maxlength="48" aria-label="Segment" required>${['Baseline ads','Baseline rejected','Current ads','Current rejected'].map((label,i)=>`<input type="number" step="1" min="${i%2?0:1}" max="1000000000" aria-label="${label}" required>`).join('')}<button type="button" aria-label="Remove segment">${icon('x')}</button>`;
-    if(s)[s.name,s.baseline.n,s.baseline.rejected,s.current.n,s.current.rejected].forEach((v,i)=>row.children[i].value=v);
+    row.innerHTML=`<input maxlength="48" aria-label="Segment" required>${['Baseline ads','Baseline rejected','Current ads','Current rejected','Baseline unknown','Current unknown'].map((label,i)=>`<input type="number" step="1" min="${i===0||i===2?1:0}" max="1000000000" aria-label="${label}" required>`).join('')}<button type="button" aria-label="Remove segment">${icon('x')}</button>`;
+    row.children[5].value=row.children[6].value=0;
+    if(s)[s.name,s.baseline.n,s.baseline.rejected,s.current.n,s.current.rejected,s.baseline.unknown||0,s.current.unknown||0].forEach((v,i)=>row.children[i].value=v);
     row.lastElementChild.onclick=()=>{row.remove();limit();};
     $('rows').append(row);limit();
   }
@@ -236,6 +244,7 @@ function edit(){
     $('rows').querySelectorAll('button').forEach(b=>b.disabled=count<=2);
   }
   seed.segments.forEach(add);
+  $('coverage').value=data.id==='custom'?data.coverage:'unverified';
   const input=$('countsCSV'), form=$('editForm');
   $('browse').onclick=()=>input.click();
   input.onchange=async()=>{
@@ -252,6 +261,7 @@ function edit(){
       if(!current())return;
       $('rows').querySelectorAll('.values').forEach(row=>row.remove());
       rows.forEach(add);
+      $('coverage').value=rows[0].coverage || 'unverified';
       set('importStatus',rows.length+' segments loaded. Review before calculating.');
     }catch(err){
       if(!current())return;
@@ -265,8 +275,8 @@ function edit(){
   $('editForm').onsubmit=e=>{
     e.preventDefault();
     const rows=[...$('rows').querySelectorAll('.values')].map(row=>{
-      const [name,b,k,c,l]=row.querySelectorAll('input');
-      return {name:name.value,baseline:{n:+b.value,rejected:+k.value},current:{n:+c.value,rejected:+l.value}};
+      const [name,b,k,c,l,u,v]=row.querySelectorAll('input');
+      return {name:name.value,coverage:$('coverage').value,baseline:{n:+b.value,rejected:+k.value,unknown:+u.value},current:{n:+c.value,rejected:+l.value,unknown:+v.value}};
     });
     try{
       investigate('custom',{rows,threshold:data.threshold});
@@ -281,5 +291,28 @@ window.addEventListener('beforeprint',()=>{
 window.addEventListener('afterprint',()=>$('memo').replaceChildren());
 $('print').onclick=()=>window.print();
 $('custom').onclick=edit;
-select('mix');
+const requested=new URLSearchParams(location.search).get('case');
+select(shared.includes(requested)?requested:'mix');
 
+
+// A recorded excerpt is intentionally separate from guided runs and live chat.
+$('modelTest').onclick=()=>{
+  const d=investigate('mix',{threshold:2});
+  show('Four successful reads. One wrong answer.',`
+    <div class="replay">
+    <p>Traffic mix · 2 pp threshold · Recorded Qwen3-0.6B trial on a local Mac</p>
+    <blockquote><small>Model answer · excerpt</small>“The observed rate moved from 16 pp to 7 pp, meeting the 2 pp threshold.”</blockquote>
+    <div class="recount">
+      <div><small>Baseline</small><strong>${pct(d.baseline.rate)}</strong>${counts(d.baseline)}</div>
+      <div><small>Current</small><strong>${pct(d.current.rate)}</strong>${counts(d.current)}</div>
+      <div><small>Change</small><strong>${signed(d.delta)} pp</strong>${signed(d.mix)} mix · ${signed(d.within)} rates</div>
+    </div>
+    <p><b>The rate rose.</b> The model used the ending rate as the starting rate and treated the change as an endpoint.</p>
+    <details><summary>How were the four results obtained?</summary>
+      <p>The prompt named the tools and the first response started with a tool-call tag. The model requested the reads together. It did not wait for the coverage check. The numbers above are recomputed here from the example counts.</p>
+      <a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/model-tool-first.json#L31-L186" target="_blank" rel="noopener">Read the recorded calls and answer ↗</a>
+    </details>
+    <div class="toolbox"><a class="primary" href="?case=mix" target="_blank" rel="noopener">Inspect counts in a new tab ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/model-evaluation.md" target="_blank" rel="noopener">All model trials ↗</a></div>
+    </div>`,true);
+};
+if(location.hash==='#model-replay')$('modelTest').click();

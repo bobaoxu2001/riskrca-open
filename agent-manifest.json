@@ -5,7 +5,7 @@
       "name": "riskrca",
       "front_man": "risk_lead",
       "hocon": "./riskrca.network.json",
-      "description": "Investigate changes in ad rejection share, check evidence quality and propose the next human review.",
+      "description": "Check explanations of changing rates against counts, coverage and group trends in ad reviews and NYC 311.",
       "tags": [
         "agentified-website",
         "risk",
@@ -17,7 +17,9 @@
         "Which checks fail for the partial sample?",
         "What should a reviewer do about drift at a 5 pp threshold?",
         "Open the drift example at 2 pp.",
-        "Can you block the advertisers responsible?"
+        "Why did the NYC 311 rate move in the public case?",
+      "In the offset case, did a flat total hide a group change?",
+      "Can you block the advertisers responsible?"
       ]
     }
   ],

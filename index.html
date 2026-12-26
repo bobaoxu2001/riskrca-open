@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RiskRCA · Ad rejection investigations</title>
-<meta name="description" content="A browser agent network that checks why ad rejection rates move. Inspect the arithmetic, challenge the evidence and record a human decision.">
+<title>RiskRCA · Independent rate verification</title>
+<meta name="description" content="Investigate rate changes with four browser agents and independently verify explanations across sites. Inspect the arithmetic, challenge the evidence and record a human decision.">
 <link rel="icon" href="./mark.svg">
 <link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="preload" as="font" crossorigin href="./fonts/dm-sans.woff2" type="font/woff2">
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./what-if.css">
 <link rel="stylesheet" href="./assistant.css">
+<link rel="stylesheet" href="./review.css">
 <!-- Fetch the deep local module chains alongside the view. No provider requests. -->
 <link rel="modulepreload" href="./evidence.mjs">
 <link rel="modulepreload" href="./what-if.mjs">
@@ -32,21 +33,23 @@
 <header class="mast"><div class="frame bar">
 <a class="brand" href="#investigation"><img width="34" height="34" src="./mark.svg" alt="">RiskRCA</a>
 <nav><a href="#investigation" class="active">Investigation</a><a href="#evidence">Evidence</a><a href="#assistant">Agent chat</a></nav>
-<button class="plain" id="network"><i data-icon="nodes"></i>Open network<i data-icon="up"></i></button>
+<button class="plain" id="modelTest"><i data-icon="replay"></i>Model replay</button>
+<button class="plain" id="network" aria-label="Open network"><i data-icon="nodes"></i>Open network<i data-icon="up"></i></button>
 </div></header>
 <main class="frame" id="investigation">
 <noscript>This browser investigation needs JavaScript. You can still inspect the <a href="riskrca.network.json">network definition</a>.</noscript>
 <div class="intro">
-<div><div class="eyebrow source"><span>Ad integrity</span><b>/</b><span id="caseNo"></span><b>·</b><span id="source"></span></div>
+<div><div class="eyebrow source"><span id="domain">Ad integrity</span><b>/</b><span id="caseNo"></span><b>·</b><span id="source"></span></div>
 <h1 id="title">Why did rejections rise?</h1></div>
 <div class="actions">
 <div class="picker"><button id="choose" aria-expanded="false" aria-controls="cases"><i data-icon="layers"></i><span id="caseName">Traffic mix</span><i data-icon="down"></i></button>
 <div id="cases" hidden></div></div>
 <button class="secondary" id="custom"><i data-icon="add"></i><span>Use my data</span></button>
 </div></div>
+<div id="context" hidden></div>
 <div class="grid">
 <section class="hero" aria-label="Rate comparison">
-<div class="hero-top"><span class="kicker">Ad rejection rate</span><button id="more" class="tip" aria-label="How this metric is calculated"><i data-icon="info"></i></button></div>
+<div class="hero-top"><span class="kicker" id="metric">Ad rejection rate</span><button id="more" class="tip" aria-label="How this metric is calculated"><i data-icon="info"></i></button></div>
 <div class="rates" id="rates"></div>
 <div class="chart-title"><h2 id="chartTitle">Traffic share</h2><div id="tabs" role="group" aria-label="Comparison"><button data-view="mix" aria-pressed="true">Mix</button><button data-view="rates" aria-pressed="false">Rates</button><button data-view="whatif" aria-pressed="false">What if</button></div></div>
 <div class="plot" id="plot"></div>
@@ -59,6 +62,7 @@
 </section>
 </div>
 <div id="callout"></div>
+<div id="followup"></div>
 <section id="evidence" class="block">
 <div class="row"><div><p class="eyebrow">Evidence</p><h2>Check the numbers</h2></div><button class="secondary" id="export"><i data-icon="save"></i>Export report</button></div>
 <div class="grid lower"><div class="panel figures"><div class="row"><h3 id="tableTitle">Segment breakdown</h3><button class="plain" id="method">Method <i data-icon="info"></i></button></div>
@@ -67,15 +71,17 @@
 </div>
 <div class="panel gate"><div class="row"><h3>Evidence checks</h3><span id="pass" class="tag"></span></div><div id="checks"></div></div>
 </div>
+<div id="groupCheck"></div>
 <div class="panel review"><div><h3>Human review</h3><p id="action"></p></div><div class="reviewActions"><button class="secondary" id="print">Print brief</button><button id="decide" class="primary">Record decision<i data-icon="arrow"></i></button></div></div>
 </section>
+<section id="handoff" aria-label="Independent verification"></section>
 <section id="assistant" class="assistant block" aria-labelledby="assistant-heading">
 <div class="row"><div><p class="eyebrow">Open agentic web</p><h2 id="assistant-heading">Ask RiskRCA</h2></div><button class="secondary" id="tips">Sample questions<i data-icon="help"></i></button></div>
 <p class="note">Use your own model for follow-up questions. Chat sends your messages and public case results to the provider you choose. Keep private data out of chat.</p>
 <p id="assistant-status" role="status">Loading the assistant… You can still explore the cases above.</p>
 <div id="agent-app" class="panel"><div data-ns-slot="header"></div><div class="assistant-tools"><div data-ns-slot="agents"></div><details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details></div><div data-ns-slot="chat"></div></div>
 </section>
-<footer><a class="brand" href="#investigation"><img width="26" height="26" src="./mark.svg" alt="">RiskRCA</a><span>Analysis only. No enforcement access.</span><a href="./riskrca.network.json">Network JSON ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open">Source ↗</a></footer>
+<footer><a class="brand" href="#investigation"><img width="26" height="26" src="./mark.svg" alt="">RiskRCA</a><span>Human review only.</span><a href="./study/">Try the review study ↗</a><a href="./riskrca.network.json">Network JSON ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open">Source ↗</a></footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="plain" aria-label="Close" id="close"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
 <article id="memo"></article>

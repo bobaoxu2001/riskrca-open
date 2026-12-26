@@ -89,15 +89,15 @@ try {
     const { runGuided } = await import("./protocol-guided.mjs");
     const before = window.riskRCA.getState();
     const outcomes = [];
-    for (const id of ["mix","drift","partial"]) {
+    for (const id of ["mix","drift","partial","offset","public"]) {
       const record = await runGuided(id, 2);
       outcomes.push([record.steps.length, record.steps.at(-1).result.verdict]);
     }
     return {before, after:window.riskRCA.getState(), outcomes};
   });
   assert.deepEqual(local.before,local.after);
-  assert.deepEqual(local.outcomes,[[4,"MIX_SHIFT"],[4,"RATE_SHIFT"],[3,"INSUFFICIENT"]]);
-  console.log("PASS · Guided policy ran all three cases without a provider, skipping incomplete attribution");
+  assert.deepEqual(local.outcomes,[[4,"MIX_SHIFT"],[4,"RATE_SHIFT"],[3,"INSUFFICIENT"],[4,"MONITOR"],[4,"RATE_SHIFT"]]);
+  console.log("PASS · Guided policy ran all five cases without a provider, skipping incomplete attribution");
 
   for (const choice of ["Keep current case","Escape","Switch case"]) {
     const pending = page.evaluate(async () => {
@@ -143,10 +143,12 @@ try {
     } finally {engine.top.llm=original;}
   });
   assert.match(markers.withReads,/mix at 2 pp · counts, checks, breakdown, strategy/);
+  assert.match(markers.withReads,/Recomputed from public counts .*9% → 16%/);
+  assert.doesNotMatch(markers.withoutReads,/Recomputed/);
   assert.match(markers.withoutReads,/No confirmed case read/);
   assert.ok(markers.cleared);
   await page.locator('#tips').click();
-  await page.locator('[data-prompt="2"]').click();
+  await page.locator('[data-prompt]').filter({hasText:"drift at a 5 pp"}).click();
   assert.match(await page.locator('#ns-input').inputValue(),/drift/);
   assert.equal(await page.locator('#turnEvidence').isHidden(),true);
   console.log('PASS · Chat marks evidence per turn, flags a tool-free response and stages a question without sending');

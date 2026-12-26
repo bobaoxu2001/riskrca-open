@@ -28,7 +28,7 @@ Public examples and your messages are sent directly to your chosen provider when
 | `strategist` | `website_review_strategy` | Gated review recommendation and rationale |
 | `risk_lead`, local page only | `website_open_case` | Confirmed view change with readback, or refusal |
 
-The first four actions accept optional `id` (one of `mix`, `drift`, `partial`) and `threshold` (0–10 percentage points). A read with no arguments on the page uses the selected public case. In a private view it instead requests an explicit public case. The bridge has no page accessor. It defaults to `mix` and 2 pp regardless of the site owner's selection. Every public calculation uses [the shared evidence engine](./evidence.mjs). [Method and data](./EVIDENCE.md) covers the underlying counts and limits.
+The first four actions accept optional `id` (one of `mix`, `drift`, `partial`, `offset`, `public`) and `threshold` (0–10 percentage points). A read with no arguments on the page uses the selected public case. In a private view it instead requests an explicit public case. The bridge has no page accessor. It defaults to `mix` and 2 pp regardless of the site owner's selection. Every public calculation uses [the shared evidence engine](./evidence.mjs). [Method and data](./EVIDENCE.md) covers the underlying counts and limits.
 
 The fifth action requires both fields and restricts the threshold to the slider's half-point increments. The reference runtime only prompts before its strongest action class. The site therefore marks this reversible local change `irreversible` to require confirmation. The dialog shows the origin, operation and parameters, and warns that switching clears the trace and any unexported note. A refusal changes nothing. A failed readback returns an unknown outcome. The tool cannot record a human decision or act on an ad.
 
@@ -86,3 +86,11 @@ The reference graph format is [MVP 0.2 at the start of submissions](https://gith
 [Second Look](https://riskrca-review.vercel.app/) runs on a second origin. It does not load the publisher's workspace. After explicit consent it reads discovery metadata, validates the graph and invokes the website tools across the sandboxed action bridge. Its [separate calculation](reviewer/METHOD.md) checks the numerical response against pinned inputs. See [caller setup](reviewer/PROTOCOL.md) for the exact contract and tests. The same project maintains both sites. This test cannot establish a third party's identity or the truth of the underlying sample.
 
 When someone asks a model a question, [chat-evidence.mjs](chat-evidence.mjs) observes only the chat engine's run boundaries and tool events. A case marker requires the pinned runtime's successful local website receipt prefix, a known read action, a public example and a numeric threshold. A missing, unknown or truncated prefix cannot establish a read. The helper neither sends prompts nor evaluates model prose. It records only the current turn's public case, threshold and types of reads. It clears on a new turn or New chat. If a model answers from memory, a warning directs the reader to the deterministic investigation.
+
+## Verify what a model actually used
+
+[Review a captured failure](https://riskrca-open.vercel.app/#model-replay) or [inspect the trials and rerun instructions](docs/model-evaluation.md). The local experiment uses the reference runner with MLX. It is separate from the default guided policy and visitor-configured chat. The recorded model responses are included only in the test evidence.
+
+On the website, a completed chat turn lists confirmed read tools by case and threshold. The page recomputes reference figures for each observed case. It cannot tell whether the model answered the question you intended. Compare the case, units and direction before acting. This view reads trace markers only and never interprets a reply as a tool result.
+
+For a separate site's check with a different implementation, see the [caller](reviewer/PROTOCOL.md) and the [local file contract](reviewer/CLAIMS.md). File verification does not invoke the agent graph or send counts to its publisher.

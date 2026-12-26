@@ -79,6 +79,7 @@ try{
     for(const [j,v] of [('LocalSegment'+i).padEnd(48,'x'),'300','21','420','19'].entries())
       await fields.nth(j).fill(v);
   }
+  await el('#coverage').selectOption('complete');
   await el('#editForm .primary').click();
   await tab('whatif');
   assert.equal(await el('.scenario-values b').count(),8);

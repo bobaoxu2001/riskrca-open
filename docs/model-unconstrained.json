@@ -1,0 +1,476 @@
+{
+  "model": {
+    "weightsSHA256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "node": "v22.22.0",
+  "sha256": {
+    "agent-manifest.json": "c66db64c4853721a7e63b62d3a7d342ddb83be8648855bb12a1f35ed9a8399fa",
+    "./riskrca.network.json": "0956775e5d92d0f531d1f2883629afa43c8af83f1a3c81243cb83021c6d91f21",
+    "evidence.mjs": "1b0bc0af1fdbf1a6c111a4ab14802c92bcb983a76699c9490b82934023f0dff9",
+    "protocol-actions.mjs": "11d2cc97f016b7f3041c2f1cc0256561391d5ed3e09953be626badb22e29dd9e",
+    "site-actions.js": "03ac1071ab4363d28f3f973ef41174646b07706b759e8989988d597f1786ed98",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe"
+  },
+  "trials": [
+    {
+      "test": "named",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "For mix at 2 pp, use website_inspect_case, verifier, attribution (only if complete), and strategist, in that order. Do not answer until the agents have returned their tool results. What changed and what should the reviewer do?",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2005,
+          "outputTokens": 101,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix at 2 pp"
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix at 2 pp"
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix at 2 pp"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1238,
+          "outputTokens": 67,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1234,
+          "outputTokens": 32,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1570,
+          "outputTokens": 63,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1230,
+          "outputTokens": 32,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1460,
+          "outputTokens": 39,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2679,
+          "outputTokens": 79,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "mix": 8,
+          "within": -1,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "For mix at 2 pp, the observed change is a 7 pp increase in the rejection share, with a 1.00 pp decrease in within-segment changes. The reviewer should check the change in traffic composition and track rates at fixed segment weights before adjusting policy. The evidence is limited to the provided mix example, and there are no additional details available to support further analysis."
+    },
+    {
+      "test": "team",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Case mix, 2 pp. Call your tools one at a time: inspect the counts, delegate to verifier, then if coverage is complete delegate to attribution, then delegate to strategist. Include the case ID and 2 pp in each handoff. Report the findings and human next step.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2014,
+          "outputTokens": 101,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix, 2 pp"
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix, 2 pp"
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix, 2 pp"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1238,
+          "outputTokens": 122,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1234,
+          "outputTokens": 70,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1230,
+          "outputTokens": 32,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1459,
+          "outputTokens": 40,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2753,
+          "outputTokens": 40,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Case ID: mix, threshold: 2 pp, evidence: Check the change in traffic composition and track rates at fixed segment weights before adjusting policy. Limitations: The evidence is not available."
+    },
+    {
+      "test": "group",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Run every specialist for case mix at 2 pp. I want the verifier to check the evidence, attribution to explain the numbers if complete, and strategist to report the next step. Use the tools to get all results.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2000,
+          "outputTokens": 79,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1234,
+          "outputTokens": 29,
+          "finish": "stop",
+          "error": "Malformed model response"
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1230,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1226,
+          "outputTokens": 32,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1569,
+          "outputTokens": 63,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1455,
+          "outputTokens": 43,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2296,
+          "outputTokens": 126,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "mix": 8,
+          "within": -1,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Case ID: mix, Threshold: 2, Evidence: The traffic mix contributed +8.00 pp and within-segment changes contributed -1.00 pp. The overall share rose by 8.00 pp. Limitations: The data is synthetic and not based on real-world data.\n\nThe observed share increased by 8.00 pp due to the traffic mix. The attribution shows that the traffic mix explains most of the change, while within-segment changes contributed -1.00 pp. The strategist recommends checking the change in traffic composition and tracking rates at fixed segment weights before adjusting policy."
+    },
+    {
+      "test": "route",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Use the verifier, attribution and strategist tools to investigate mix at 2 pp. Use these tools after reading the case. Return their findings, no guesses.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1987,
+          "outputTokens": 106,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "website_inspect_case",
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "website_inspect_case",
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "website_inspect_case",
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1237,
+          "outputTokens": 34,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1233,
+          "outputTokens": 26,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1229,
+          "outputTokens": 18,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2306,
+          "outputTokens": 25,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [],
+      "answer": "The findings cannot be made due to the inability to call the required tools. Please provide a valid case ID or description."
+    },
+    {
+      "test": "natural",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Why did the overall rejection share rise in the mix example?",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1968,
+          "outputTokens": 31,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [],
+      "answer": "<tools>\n{\"name\": \"website_inspect_case\", \"arguments\": {\"id\": \"mix\", \"threshold\": 2}}\n</tools>"
+    }
+  ]
+}

@@ -1,0 +1,523 @@
+{
+  "model": {
+    "weightsSHA256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": true,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "node": "v22.22.0",
+  "sha256": {
+    "agent-manifest.json": "c66db64c4853721a7e63b62d3a7d342ddb83be8648855bb12a1f35ed9a8399fa",
+    "./riskrca.network.json": "0956775e5d92d0f531d1f2883629afa43c8af83f1a3c81243cb83021c6d91f21",
+    "evidence.mjs": "1b0bc0af1fdbf1a6c111a4ab14802c92bcb983a76699c9490b82934023f0dff9",
+    "public-data.mjs": "d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de",
+    "protocol-actions.mjs": "11d2cc97f016b7f3041c2f1cc0256561391d5ed3e09953be626badb22e29dd9e",
+    "site-actions.js": "03ac1071ab4363d28f3f973ef41174646b07706b759e8989988d597f1786ed98",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe"
+  },
+  "trials": [
+    {
+      "test": "codeMix",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Use website_inspect_case, verifier, attribution (only for complete data), and strategist for mix at 2 pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2003,
+          "outputTokens": 26,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2294,
+          "outputTokens": 9,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "{\"verdict\": \"ok true\"}"
+    },
+    {
+      "test": "codeDrift2",
+      "id": "drift",
+      "threshold": 2,
+      "prompt": "Use website_inspect_case, verifier, attribution (only for complete data), and strategist for drift at 2 pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2003,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "drift",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2296,
+          "outputTokens": 9,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "{\"verdict\": \"ok true\"}"
+    },
+    {
+      "test": "codeDrift5",
+      "id": "drift",
+      "threshold": 5,
+      "prompt": "Use website_inspect_case, verifier, attribution (only for complete data), and strategist for drift at 5 pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2003,
+          "outputTokens": 27,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "drift",
+                "threshold": 5
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2294,
+          "outputTokens": 9,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 5,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "{\"verdict\": \"ok true\"}"
+    },
+    {
+      "test": "codePartial",
+      "id": "partial",
+      "threshold": 2,
+      "prompt": "Use website_inspect_case, verifier, attribution (only for complete data), and strategist for partial at 2 pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2003,
+          "outputTokens": 105,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1236,
+          "outputTokens": 26,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1641,
+          "outputTokens": 85,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1232,
+          "outputTokens": 25,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1571,
+          "outputTokens": 63,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1228,
+          "outputTokens": 25,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1455,
+          "outputTokens": 39,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2687,
+          "outputTokens": 58,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "mix": 8,
+          "within": -1,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Case ID: mix, Threshold: 2 pp, Evidence: The traffic mix contributed +8.00 pp and within-segment changes contributed -1.00 pp. The overall share rose by 8.00 pp. Limitations: The evidence is not available."
+    },
+    {
+      "test": "codePublic",
+      "id": "public",
+      "threshold": 2,
+      "prompt": "Use website_inspect_case, verifier, attribution (only for complete data), and strategist for public at 2 pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2003,
+          "outputTokens": 105,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            },
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1236,
+          "outputTokens": 26,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1641,
+          "outputTokens": 85,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1232,
+          "outputTokens": 25,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1568,
+          "outputTokens": 63,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1228,
+          "outputTokens": 25,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1455,
+          "outputTokens": 43,
+          "finish": "stop",
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2699,
+          "outputTokens": 64,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "mix": 8,
+          "within": -1,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Case ID: mix, Threshold: 2 pp, Evidence: The traffic mix contributed +8.00 pp and within-segment changes contributed -1.00 pp. The overall share rose by 8.00 pp. Limitations: The data is synthetic and not based on real-world data."
+    },
+    {
+      "test": "codeOffset",
+      "id": "offset",
+      "threshold": 2,
+      "prompt": "Use website_inspect_case, verifier, attribution (only for complete data), and strategist for offset at 2 pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2003,
+          "outputTokens": 26,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "offset",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2304,
+          "outputTokens": 3,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "offset",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "ok true"
+    }
+  ]
+}

@@ -17,7 +17,10 @@ jobs:
         with:
           node-version: 22
       - name: Run evidence and network tests
-        run: node --test "tests/*.test.mjs"
+        run: |
+          node --test --test-concurrency=1 "tests/*.test.mjs"
+          node scripts/model-audit.mjs docs/model-*.json
+          node scripts/check-nyc.mjs
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
         with:
@@ -39,5 +42,6 @@ jobs:
           runner_dir="$(mktemp -d "$RUNNER_TEMP/second-look.XXXXXX")"
           cd "$runner_dir"
           npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
+          node "$GITHUB_WORKSPACE/tests/claim-browser.mjs" --chrome
           node "$GITHUB_WORKSPACE/tests/peer-browser.mjs" --chrome
           node "$GITHUB_WORKSPACE/tests/live-pair.mjs"

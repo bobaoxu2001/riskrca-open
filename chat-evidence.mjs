@@ -1,3 +1,4 @@
+import {investigate} from './evidence.mjs';
 // The chat engine has its own trace bus. The guided investigation and the peer
 // reviewer use separate engines. Never treat model prose as an action receipt.
 const tools = new Map([
@@ -12,11 +13,24 @@ export function readMarker(event, origin) {
   if(event.kind!=='tool'||event.phase!=='end'||event.status!=='ok'||!tools.has(event.tool))return;
   const prefix='{"action":'+JSON.stringify(origin+'/riskrca#'+event.tool.slice(8))+',"requestId":';
   if(!event.resultPreview?.startsWith(prefix))return;
-  const match=/^"[a-f0-9-]+:\d+","status":"succeeded","result":\{"ok":true,"id":"(mix|drift|partial)","threshold":([0-9.e+-]+),/.exec(event.resultPreview.slice(prefix.length));
+  const match=/^"[a-f0-9-]+:\d+","status":"succeeded","result":\{"ok":true,"id":"(mix|drift|partial|offset|public)","threshold":([0-9.e+-]+),/.exec(event.resultPreview.slice(prefix.length));
   if(!match)return;
   const t=Number(match[2]);
   if(!Number.isFinite(t)||t<0||t>10)return;
   return {caseKey:match[1]+' at '+t+' pp',read:tools.get(event.tool)};
+}
+
+// Recompute a reference next to the reply. A successful read alone cannot
+// certify the model's text or show that it selected the requested example.
+export function referenceFor(key) {
+  const m=/^(mix|drift|offset|public|partial) at ([0-9.e+-]+) pp$/.exec(key);
+  if(!m||!Number.isFinite(+m[2])||+m[2]<0||+m[2]>10)return '';
+  const d=investigate(m[1],{threshold:+m[2]});
+  const fmt=v=>String(+v.toFixed(2));
+  const signed=v=>(+v.toFixed(2)>0?'+':'')+fmt(v);
+  const result=d.complete?`${signed(d.delta)} pp. Mix ${signed(d.mix)} pp, within ${signed(d.within)} pp.`:
+    'Incomplete coverage. Withhold attribution.';
+  return `${d.title} · ${fmt(d.baseline.rate)}% → ${fmt(d.current.rate)}%. ${result} ${d.action}`;
 }
 
 export function observeChat(engine){
@@ -53,7 +67,13 @@ export function observeChat(engine){
     else if(!reads.size)note.textContent='No confirmed case read on this turn. Check any figures with Run agents before relying on them.';
     else{
       const list=[...reads].map(([query,set])=>query+' · '+[...set].join(', ')).join(' / ');
-      note.textContent='Reads this turn — '+list+'. '+(reads.size>1?'Keep these results separate. ':'')+'Check the model’s wording against the evidence.';
+      note.textContent='Reads this turn — '+list+'. '+(reads.size>1?'Keep these results separate. ':'')+'Confirm the case and threshold match your question.';
+      for(const key of reads.keys()){
+        const row=document.createElement('div');
+        row.className='recomputed';
+        row.textContent='Recomputed from public counts · '+referenceFor(key);
+        note.append(row);
+      }
     }
   });
 }
