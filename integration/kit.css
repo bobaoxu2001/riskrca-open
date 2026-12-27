@@ -9,3 +9,6 @@ button:disabled{cursor:default;opacity:.55}
 .kit{margin:20px 0 45px}.kit h2{margin-top:12px}
 .sheet a{text-decoration:underline}
 @media(max-width:760px){.desk{grid-template-columns:1fr}.sheet{font-size:15px}textarea{font-size:12px}}
+#policyReview{margin:14px 0;padding:15px;background:#fff6e9;border:1px solid #f2ceb1;border-radius:12px;overflow-wrap:anywhere}
+#acceptPolicy{width:1.1em;height:1.1em;margin:0 5px 0 0;vertical-align:text-bottom}
+#policyReview button{margin:4px 7px 2px 0}

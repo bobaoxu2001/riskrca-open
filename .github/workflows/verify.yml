@@ -25,6 +25,9 @@ jobs:
           node scripts/mission-audit.mjs
           node scripts/inquiry-audit.mjs
           node scripts/inquiry-notes.mjs --audit
+          node scripts/relay-audit.mjs
+          node scripts/shift-snapshots.mjs
+          node scripts/shift-audit.mjs
           node reviewer/cli.mjs --require-v2 reviewer/example.json
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
@@ -40,6 +43,8 @@ jobs:
       - name: Verify the standalone publisher network
         run: |
           node upstream/skills/agentify-website/scripts/build_network.mjs publisher/dispatch.hocon --manifest publisher/agent-manifest.json --runtime runtime --check
+          node upstream/skills/agentify-website/scripts/build_network.mjs publisher/records/totals.hocon --manifest publisher/records/agent-manifest.json --runtime runtime --check
+          node upstream/skills/agentify-website/scripts/build_network.mjs reviewer/records/policy.hocon --manifest reviewer/records/agent-manifest.json --runtime runtime --check
           node upstream/skills/agentify-website/scripts/check_partner.mjs https://riskrca-publisher.vercel.app/dispatch
       - name: Check Otari preflight with the published origin
         run: node scripts/check-otari.mjs
@@ -67,3 +72,10 @@ jobs:
           node "$GITHUB_WORKSPACE/tests/protocol-dispatch-browser.mjs"
           node "$GITHUB_WORKSPACE/tests/compare-browser.mjs" --live
           node "$GITHUB_WORKSPACE/tests/protocol-dispatch-browser.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/receipt-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/blind-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/shift-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/shift-browser.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/shift-read.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/shift-return.mjs"
+          node "$GITHUB_WORKSPACE/tests/shift-return.mjs" --live

@@ -52,7 +52,7 @@ function verifyResponse(receipt,selection){
     receipt.result?.production_action_authorized===false,'The request ended without a confirmed result.');
   const r=receipt.result;
   if(!r.ok){
-    if(['declined','stopped'].includes(r.reason))return {state:r.reason,receipt};
+    if(['declined','stopped','timeout','read_failed'].includes(r.reason))return {state:r.reason,receipt};
     throw new Error('The publisher read did not complete. No result accepted.');
   }
   const p=r.report;

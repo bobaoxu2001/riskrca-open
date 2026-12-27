@@ -128,3 +128,6 @@ body > dialog button { margin-right: 8px; }
 #modelReview .model-preview{margin-top:12px;font-size:13px;color:#41574e}
 #modelReview .model-preview summary{font-weight:500}
 #modelReview li pre{background:white;padding:10px 12px;max-height:14rem;overflow:auto;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#turnEvidence .dispatch-receipt{padding:5px 0;font-weight:600}
+#turnEvidence .dispatch-receipt+.dispatch-receipt{border-top:1px solid #0002}
+#turnEvidence .dispatch-receipt a{color:#14503d;text-decoration:underline}

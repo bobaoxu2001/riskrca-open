@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "description": "Read a revised synthetic support volume or observation period for one handover.",
+    "sample_queries": [
+      "Read shift record 1."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 3,
+  "tools": [
+    {
+      "name": "librarian",
+      "function": {
+        "description": "Read a revised synthetic support volume or observation period for one handover.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "A request for one public report."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "Read exactly the requested public shift record using website_read_revision once. Never infer an unavailable value or issue an assignment.",
+      "tools": [
+        "website_read_revision"
+      ]
+    }
+  ]
+}

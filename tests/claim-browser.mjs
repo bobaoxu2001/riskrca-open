@@ -8,6 +8,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
+import {makeReport} from '../publisher/site-actions.js';
 import {parseClaim,verifyClaim} from '../reviewer/claim.mjs';
 const require=createRequire(import.meta.url);
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -175,6 +176,32 @@ try{
     await upload(valid);
     await loc('#local-result[data-state=matched]').waitFor();
   }
+  // The strict policy stops the original even if its own math is correct.
+  // A human may confirm the receiver rule for a separate, rechecked copy.
+  const conflict=makeReport(17,'policy');
+  await loc('#receiver-rule').selectOption('4');
+  await upload(JSON.stringify(conflict));
+  await loc('#policyReview[data-state=pending]').waitFor();
+  assert.match(await content('#local-status'),/Policy conflict.*matches its own/);
+  assert.equal(await loc('#local-result').isVisible(),false);
+  assert(await loc('#confirmPolicy').isDisabled());
+  assert.equal(await loc('#localCopy').count(),0);
+  await dimensions(320,'policy preview');
+  await click('#acceptPolicy');await click('#confirmPolicy');
+  await dimensions(320,'policy confirmed');
+  const [recordFile]=await Promise.all([page.waitForEvent('download'),click('#policyRecord')]);
+  const policy=JSON.parse(await readFile(await recordFile.path(),'utf8'));
+  assert.deepEqual(policy.original,conflict);
+  assert.equal(policy.publisher_confirmed,false);assert.equal(policy.production_action_authorized,false);
+  assert.equal(policy.local.threshold,4);assert.equal(verifyClaim(policy.local,{requireV2:true}).ok,true);
+  assert.deepEqual(policy.local.claim.targets,[2]);
+  await click('#clear-local');
+  await upload(await data('legacy-example.json'));
+  await loc('#local-status.error').waitFor();
+  assert.match(await content('#local-status'),/Policy conflict.*Request V2/);
+  assert.equal(await loc('#policyReview').count(),0);
+  await loc('#receiver-rule').selectOption('sender');
+  console.log('PASS · Strict local JSON, V2 policy preview and separate confirmation, V1 blocked, no upload');
   const extreme=JSON.parse(valid);
   extreme.claim.statuses=Array(8).fill('MONITOR');
   extreme.rows=Array.from({length:8},(_,i)=>({name:String(i)+'X'.repeat(47),

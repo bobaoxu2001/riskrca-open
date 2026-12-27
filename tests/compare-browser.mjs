@@ -36,7 +36,7 @@ try {
  for(const width of [320,390,768,960,1400]){
    await p.setViewportSize({width,height:900});await snap('trio-'+width);
  }
- await p.click('#again');assert.equal(await p.isVisible('#review'),false);
+ assert.equal(await p.getAttribute('#again','href'),'../blind/');await p.fill('#sample','8314');assert.equal(await p.isVisible('#review'),false);
  await p.click('#connect');await p.waitForSelector('#receipts');
  await p.click('#reveal');assert.equal(await p.locator('.accept').count(),1);
  await p.fill('#sample','10000');assert(await p.isDisabled('#connect'));assert(await p.isHidden('#report, #review'));
@@ -55,5 +55,5 @@ try {
  await p.setViewportSize({width:320,height:840});await snap('integration-mobile');
  assert.deepEqual(errors,[]);
  assert(requests.every(u=>[site,publisherOrigin,'null'].includes(new URL(u).origin)));
- console.log('PASS | '+(live?'live':'offline')+' | receipt binding, correction, shuffle, sample validation, responsive layout, CSV import and policy stop');
+ console.log('PASS | '+(live?'live':'offline')+' | receipt binding, correction, challenge link, sample validation, responsive layout, CSV import and policy stop');
 }finally{await browser.close()}

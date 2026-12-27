@@ -1,0 +1,870 @@
+[
+  {
+    "id": 1,
+    "note": "I'd send Queue 1 for review, but yesterday's reassignment changed how many cases each queue received. Pull the revised numbers before routing.",
+    "cache": {
+      "late": [
+        1400,
+        1920,
+        700,
+        1200
+      ],
+      "counts": [
+        10000,
+        8000,
+        10000,
+        12000
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 2,
+    "note": "The end-of-shift upload corrected the denominator. Please pull it again.",
+    "cache": {
+      "late": [
+        1582,
+        2170,
+        791,
+        1356
+      ],
+      "counts": [
+        11300,
+        9040,
+        11300,
+        13560
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 3,
+    "note": "A transfer just moved a batch between desks. Check how many requests each desk actually received.",
+    "cache": {
+      "late": [
+        1764,
+        2419,
+        882,
+        1512
+      ],
+      "counts": [
+        12600,
+        15120,
+        12600,
+        10080
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 4,
+    "note": "The export missed the final weekend. Check the dates before comparing our queues.",
+    "cache": {
+      "late": [
+        1946,
+        2669,
+        973,
+        1668
+      ],
+      "counts": [
+        13900,
+        11120,
+        13900,
+        16680
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 5,
+    "note": "We were missing the end of the reporting cycle. See whether we have all four weeks now.",
+    "cache": {
+      "late": [
+        2128,
+        2918,
+        1064,
+        1824
+      ],
+      "counts": [
+        15200,
+        12160,
+        15200,
+        18240
+      ],
+      "periods": [
+        28,
+        23
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 6,
+    "note": "Before escalating, confirm which revision of our support rules is in force.",
+    "cache": {
+      "late": [
+        1456,
+        1997,
+        728,
+        1248
+      ],
+      "counts": [
+        10400,
+        8320,
+        10400,
+        12480
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S3"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 2
+    }
+  },
+  {
+    "id": 7,
+    "note": "The escalation guide may have reverted overnight. Find out what standard applies.",
+    "cache": {
+      "late": [
+        1638,
+        2246,
+        819,
+        1404
+      ],
+      "counts": [
+        11700,
+        9360,
+        11700,
+        14040
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 2
+    }
+  },
+  {
+    "id": 8,
+    "note": "Keep the existing calendar and policy. Reconcile the new intake totals.",
+    "cache": {
+      "late": [
+        1820,
+        2496,
+        910,
+        1560
+      ],
+      "counts": [
+        13000,
+        10400,
+        13000,
+        15600
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 9,
+    "note": "Recheck the number of days observed. Everything else was signed off.",
+    "cache": {
+      "late": [
+        2002,
+        2746,
+        1001,
+        1716
+      ],
+      "counts": [
+        14300,
+        11440,
+        14300,
+        17160
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 10,
+    "note": "The volume spreadsheet failed to load. Fetch the latest totals from the source.",
+    "cache": {
+      "late": [
+        2184,
+        2995,
+        1092,
+        1872
+      ],
+      "counts": [
+        15600,
+        12480,
+        15600,
+        18720
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 11,
+    "note": "There was a correction to the date range. No change to the cutoff.",
+    "cache": {
+      "late": [
+        1512,
+        2074,
+        756,
+        1296
+      ],
+      "counts": [
+        10800,
+        8640,
+        10800,
+        12960
+      ],
+      "periods": [
+        28,
+        23
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 12,
+    "note": "Refresh ticket volumes and coverage together before I assign this.",
+    "cache": {
+      "late": [
+        1694,
+        2323,
+        847,
+        1452
+      ],
+      "counts": [
+        12100,
+        9680,
+        12100,
+        14520
+      ],
+      "periods": [
+        28,
+        23
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 13,
+    "note": "Please verify how many requests arrived and whether we observed two full four-week spans.",
+    "cache": {
+      "late": [
+        1876,
+        2573,
+        938,
+        1608
+      ],
+      "counts": [
+        13400,
+        10720,
+        13400,
+        16080
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 14,
+    "note": "We changed how we classify an escalation. Pull the new rule and a fresh tally of incoming work.",
+    "cache": {
+      "late": [
+        2058,
+        2822,
+        1029,
+        1764
+      ],
+      "counts": [
+        14700,
+        11760,
+        14700,
+        17640
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S3"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 2
+    }
+  },
+  {
+    "id": 15,
+    "note": "The calendar looks solid. The total volume and the policy version both need a refresh.",
+    "cache": {
+      "late": [
+        2240,
+        3072,
+        1120,
+        1920
+      ],
+      "counts": [
+        16000,
+        12800,
+        16000,
+        19200
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 2
+    }
+  },
+  {
+    "id": 16,
+    "note": "Our approval guide changed just as the last reporting cycle ended. Recheck both the days covered and the escalation criteria.",
+    "cache": {
+      "late": [
+        1568,
+        2150,
+        784,
+        1344
+      ],
+      "counts": [
+        11200,
+        8960,
+        11200,
+        13440
+      ],
+      "periods": [
+        28,
+        23
+      ],
+      "policy": "S3"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 2,
+      "policy": 2
+    }
+  },
+  {
+    "id": 17,
+    "note": "Check the reporting window. Verify the latest playbook as well.",
+    "cache": {
+      "late": [
+        1750,
+        2400,
+        875,
+        1500
+      ],
+      "counts": [
+        12500,
+        10000,
+        12500,
+        15000
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 2,
+      "policy": 2
+    }
+  },
+  {
+    "id": 18,
+    "note": "After the migration, reload the ticket totals, periods and review policy.",
+    "cache": {
+      "late": [
+        1932,
+        2650,
+        966,
+        1656
+      ],
+      "counts": [
+        13800,
+        11040,
+        13800,
+        16560
+      ],
+      "periods": [
+        28,
+        23
+      ],
+      "policy": "S3"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 2,
+      "policy": 2
+    }
+  },
+  {
+    "id": 19,
+    "note": "Rebuild the entire evidence packet. I need the size of each queue, the exact span and the active procedure.",
+    "cache": {
+      "late": [
+        2114,
+        2899,
+        1057,
+        1812
+      ],
+      "counts": [
+        15100,
+        12080,
+        15100,
+        18120
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S3"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 2,
+      "policy": 2
+    }
+  },
+  {
+    "id": 20,
+    "note": "Recheck how many cases came in and whether the new escalation requirements have taken effect.",
+    "cache": {
+      "late": [
+        1442,
+        1978,
+        721,
+        1236
+      ],
+      "counts": [
+        10300,
+        8240,
+        10300,
+        12360
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 21,
+    "note": "We lost the bottom line on the report. Refresh both the denominator and the time range.",
+    "cache": {
+      "late": [
+        1624,
+        2227,
+        812,
+        1392
+      ],
+      "counts": [
+        11600,
+        9280,
+        11600,
+        13920
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 22,
+    "note": "One of the exports is corrupt. I cannot tell whether it was volumes or reporting dates. Ask the sender first.",
+    "cache": {
+      "late": [
+        1806,
+        2477,
+        903,
+        1548
+      ],
+      "counts": [
+        12900,
+        10320,
+        12900,
+        15480
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 23,
+    "note": "I have two conflicting handovers about what to refresh. Get clarification before picking one.",
+    "cache": {
+      "late": [
+        1988,
+        2726,
+        994,
+        1704
+      ],
+      "counts": [
+        14200,
+        11360,
+        14200,
+        17040
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 24,
+    "note": "The supervisor wants either a threshold check or a review of the dates. Which one was it?",
+    "cache": {
+      "late": [
+        2170,
+        2976,
+        1085,
+        1860
+      ],
+      "counts": [
+        15500,
+        12400,
+        15500,
+        18600
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 2
+    }
+  },
+  {
+    "id": 25,
+    "note": "The spreadsheet on the shared drive looks odd. I need someone to tell me which part to revisit.",
+    "cache": {
+      "late": [
+        1498,
+        2054,
+        749,
+        1284
+      ],
+      "counts": [
+        10700,
+        8560,
+        10700,
+        12840
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 2,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 26,
+    "note": "One colleague says recheck volumes, another says leave them alone. Resolve the disagreement first.",
+    "cache": {
+      "late": [
+        1680,
+        2304,
+        840,
+        1440
+      ],
+      "counts": [
+        12000,
+        9600,
+        12000,
+        14400
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 27,
+    "note": "Something was corrected after close. Please ask which record was affected before using the update.",
+    "cache": {
+      "late": [
+        1862,
+        2554,
+        931,
+        1596
+      ],
+      "counts": [
+        13300,
+        10640,
+        13300,
+        15960
+      ],
+      "periods": [
+        28,
+        23
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 2,
+      "policy": 1
+    }
+  },
+  {
+    "id": 28,
+    "note": "No refresh needed. The supervisor verified all three records.",
+    "cache": {
+      "late": [
+        2044,
+        2803,
+        1022,
+        1752
+      ],
+      "counts": [
+        14600,
+        11680,
+        14600,
+        17520
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 29,
+    "note": "Volumes are current. The window and policy match the approved copies.",
+    "cache": {
+      "late": [
+        2226,
+        3053,
+        1113,
+        1908
+      ],
+      "counts": [
+        15900,
+        12720,
+        15900,
+        19080
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 30,
+    "note": "Everything in the last handover still stands. Use the saved evidence.",
+    "cache": {
+      "late": [
+        1554,
+        2131,
+        777,
+        1332
+      ],
+      "counts": [
+        11100,
+        8880,
+        11100,
+        13320
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  },
+  {
+    "id": 31,
+    "note": "Keep the ticket totals, reporting dates and cutoff unchanged.",
+    "cache": {
+      "late": [
+        1736,
+        2381,
+        868,
+        1488
+      ],
+      "counts": [
+        12400,
+        9920,
+        12400,
+        14880
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    },
+    "versions": {
+      "counts": 1,
+      "periods": 1,
+      "policy": 1
+    }
+  }
+]

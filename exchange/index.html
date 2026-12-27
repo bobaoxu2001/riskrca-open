@@ -33,6 +33,7 @@
 <p>When rates drive or tie the overall change, rank qualifying queues moving in that direction by their contribution. A mix shift calls for a traffic review. Without an overall alert, review individual flags separately.</p></details></div>
 </section>
 <section class="results" aria-label="Independent check"><div class="eyebrow">02 &nbsp; / &nbsp; Independent check</div>
+<div id="continuity" hidden></div><div id="readStatus" role="status" hidden></div>
 <div id="state" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><h2>Can two agreeing fields both be wrong?</h2><p>Read the report to see the proposed queue and its status. Then check both against the ticket counts.</p></div>
 <div id="intro"><div class="flow">
 <div><span>01 &nbsp; Field check</span><strong>Do the labels agree?</strong><p>Every proposed queue should carry a review flag.</p></div>
@@ -43,6 +44,7 @@
 <div id="checks" hidden><div id="fieldCheck"></div><div id="measuredCheck"></div></div>
 <table aria-label="Late replies per ticket by queue"><thead><tr><th scope="col">Queue</th><th scope="col">Prior</th><th scope="col">Current</th><th scope="col">Δ late</th><th scope="col">Δ rate</th></tr></thead><tbody></tbody></table>
 <p id="explain"></p>
+<div id="resolution"></div>
 <div class="actions"><button id="audit" class="primary">Check the assignment →</button>
 <button id="fix" class="primary" hidden>Correct &amp; recheck</button>
 <button id="save">Save claim ↓</button></div>

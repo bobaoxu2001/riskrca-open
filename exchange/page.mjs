@@ -1,4 +1,5 @@
 import {auditReport,modes,threshold} from './audit.mjs';
+import {readLink,changes,policyPanel,saveJSON} from './receipt.mjs';
 import {readReport,publishers} from './peer.mjs';
 const $=s=>document.querySelector(s), params=new URLSearchParams(location.search);
 const input=$('#sample'), mode=$('#mode'), select=$('#settings');
@@ -6,7 +7,7 @@ $('#publisher').href=publishers.dispatch;
 $('#publisher').textContent=new URL(publishers.dispatch).host;
 if(/^[1-9]\d{0,3}$/.test(params.get('sample')))input.value=params.get('sample');
 if(modes.includes(params.get('mode')))mode.value=params.get('mode');
-let result,packet,controller,corrected=false;
+let result,packet,controller,corrected=false,first=null;
 const node=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e;};
 const number=(x,digits=3)=>x.toLocaleString('en-US',{maximumFractionDigits:digits});
 const signed=x=>(x>0?'+':'')+number(x);
@@ -18,9 +19,19 @@ function state(title,details,status=''){
 }
 function focusResult(){
   $('#state').focus({preventScroll:true});
-  if(matchMedia('(max-width: 760px)').matches)$('#state').scrollIntoView({block:'start'});
+  if(matchMedia('(max-width: 760px)').matches)($('#continuity').hidden?$('#state'):$('#continuity')).scrollIntoView({block:'start'});
+}
+function message(text='',name=''){
+  $('#readStatus').textContent=text;
+  $('#readStatus').dataset.state=name;
+  $('#readStatus').hidden=!text;
 }
 function reset(){
+  first=null;message();$('#state').hidden=false;
+  $('#resolution').replaceChildren();$('#continuity').replaceChildren();$('#continuity').hidden=true;
+  $('#connect').textContent='Connect & read report ↗';
+  const query=input.validity.valid?'?sample='+input.valueAsNumber+'&mode='+mode.value:'';
+  history.replaceState(null,'',location.pathname+query);
   controller?.abort();controller=null;result=packet=null;corrected=false;
   $('#report').hidden=true;$('#intro').hidden=false;
   $('#receipt').textContent='';$('tbody').replaceChildren();$('#numbers').replaceChildren();
@@ -34,7 +45,7 @@ $('#another').onclick=()=>{
   const old=input.validity.valid?input.valueAsNumber:0;
   input.value=1+(old+Math.floor(Math.random()*9998))%9999;reset();
 };
-$('#stop').onclick=()=>{reset();$('#connect').focus();};
+$('#stop').onclick=()=>{controller?.abort();};
 function target(c){return c.targets.map(i=>packet.rows[i-1].name).join(c.action==='REVIEW_SEGMENTS'?' + ':' → ')||'No queue';}
 function scores(report){
   const box=$('#numbers');box.replaceChildren();
@@ -87,7 +98,7 @@ function calculations(a){
   const d=a.verification.computed, box=$('#calculation');
   const band=ci=>ci.map(x=>signed(x)).join(' to ')+' pp';
   box.replaceChildren(node('p','Submitted threshold '+packet.threshold+' pp · receiver threshold '+threshold+' pp. '+
-    (a.policyOK?'The thresholds agree.':'The thresholds differ. The receiver rule takes precedence.')),
+    (a.policyOK?'The thresholds agree.':'The thresholds differ. Confirm the receiver rule before saving any local revision.')),
     node('p','Field check · '+(packet.claim.targets.length
       ? 'Each target must carry a REVIEW flag. This test ignores counts, missing targets and priority.'
       : 'No targets were submitted. The field check has nothing to compare.')),
@@ -109,7 +120,7 @@ function check(){
       corrected?'The local copy now matches your policy. The original receipt is unchanged.':
       'The submitted decision, flags and review order agree with the counts and your policy.','ok');
   }else if(!a.policyOK){
-    state('Different rules. Different queues.',
+    state('Resolve the policy conflict',
       'Dispatch used '+packet.threshold+' pp. Your rule requires '+threshold+' pp. '+(a.supplied.ok?'The report fits its own threshold.':'Its own checks also fail.'),'hold');
   }else if(!d.sufficient){
     state('Hold the assignment','A review flag and a target can agree even when there are too few tickets.','hold');
@@ -121,44 +132,114 @@ function check(){
   }else if(a.verification.checks.every(v=>v.pass||v.id==='targets')){
     state('Check the review order','The flags agree with the counts. The proposed priority differs from your rule.','hold');
   }else state('The decision conflicts with the counts','Review the flags and the recommended action before proceeding.','hold');
-  $('#explain').textContent=explain(a);
-  $('#audit').hidden=true;$('#fix').hidden=a.ok;
-  $('#fix').onclick=()=>{packet=a.correction;corrected=true;check();};
-  $('#save').textContent=corrected?'Save corrected copy ↓':'Save claim ↓';
+  $('#explain').textContent=a.policyOK?explain(a):
+    'The table compares the sender’s labels with a local 4 pp calculation. Keep the two policies separate.';
+  $('#audit').hidden=true;
+  $('#fix').hidden=$('#fix').disabled=a.ok||!a.policyOK;
+  $('#fix').onclick=()=>{
+    if(!a.policyOK||a.ok||!auditReport(a.correction).ok)return;
+    packet=a.correction;corrected=true;check();
+  };
+  if(!a.policyOK){
+    if(!auditReport(a.correction).ok)throw Error('Invalid local preview.');
+    policyPanel($('#resolution'),{original:packet,local:a.correction,source:'Dispatch',
+      receipt:{report:result,via:first.via||'Dispatch',outerId:first.outerId,
+        first_report:first.report!==result?first.report:undefined},
+      confirmed:()=>{
+        state('Local copy ready','The 4 pp copy passed the count check. The sender’s '+packet.threshold+' pp report still conflicts with your policy.','hold');
+      }});
+  }
+  $('#save').textContent=corrected?'Save corrected copy ↓':a.policyOK?'Save claim ↓':'Save original ↓';
+  focusResult();
+}
+function continuity(read){
+  const box=$('#continuity');
+  box.replaceChildren();box.hidden=false;
+  const linked=first.via&&first.report===read;
+  const title='Dispatch '+read.sample+' · '+read.mode+' · '+read.packet.schema;
+  box.append(node('strong',title));
+  if(linked)box.append(node('p','Linked snapshot from '+first.via+'. Source unverified. No new read.'));
+  if(first.report!==read){
+    const diff=changes(first.report.packet,read.packet);
+    const note=diff.length?'Changed since '+(first.via||'the first read')+' · '+diff.join(', ')+'. Reviewing the new report.':
+      'Fresh receipt · same counts, threshold and proposal as '+(first.via||'the first read')+'.';
+    box.append(node('p',note));box.dataset.state=diff.length?'changed':'same';
+  }else box.dataset.state=linked?'linked':'fresh';
+  const history=node('details','');
+  history.append(node('summary','Trace receipt IDs'),node('p',new URL(read.origin).host+' · '+read.tool));
+  if(first.outerId)history.append(node('p','RiskRCA · '+first.outerId));
+  if(first.report!==read){
+    history.append(node('p','First Dispatch · '+first.report.requestId),node('pre',JSON.stringify(first.report,null,2)));
+  }
+  history.append(node('p','Dispatch · '+read.requestId));
+  box.append(history);
+}
+function show(read,linked=false){
+  if(!first)first={report:read};
+  corrected=false;result=read;packet=structuredClone(read.packet);
+  $('#report').hidden=false;$('#intro').hidden=true;
+  $('#resolution').replaceChildren();
+  $('#checks').hidden=$('#math').hidden=$('#fix').hidden=$('#fix').disabled=true;
+  $('#report').querySelectorAll('details').forEach(d=>{d.open=false;});
+  $('#connect').textContent='Read again & compare ↗';
+  $('#receipt').textContent=JSON.stringify(read,null,2);
+  continuity(read);
+  if(linked){check();return;}
+  const title=packet.claim.targets.length===1?'Review '+target(packet.claim)+' first?':
+    packet.claim.targets.length?'Does this review order hold up?':'Should the queues stay unassigned?';
+  state(title,'Dispatch used a '+packet.threshold+' pp threshold. Check its labels and proposed assignment against the counts.');
+  $('#audit').hidden=false;$('#save').textContent='Save claim ↓';
+  scores();counts();
+  $('#explain').textContent='The table shows late replies / all tickets. The flags come from Dispatch.';
   focusResult();
 }
 select.onsubmit=async e=>{
-  e.preventDefault();reset();
+  e.preventDefault();if(controller)return;
   const current=controller=new AbortController();
   $('#connect').disabled=true;$('#stop').hidden=false;$('#intro').hidden=true;
-  state('Reading public counts…','Discovering the agent network and requesting one read.');
+  $('#report').hidden=true;$('#state').hidden=true;
+  message('Reading public counts… One new read from Dispatch.','reading');
   try{
     const read=await readReport({consent:true,sample:input.valueAsNumber,mode:mode.value,signal:current.signal});
     if(current!==controller)return;
-    result=read;packet=structuredClone(read.packet);
-    const title=packet.claim.targets.length===1?'Review '+target(packet.claim)+' first?':
-      packet.claim.targets.length?'Does this review order hold up?':'Should the queues stay unassigned?';
-    state(title,'Dispatch used a '+packet.threshold+' pp threshold. Check its labels and proposed assignment against the counts.');
-    $('#report').hidden=false;$('#fix').hidden=true;$('#audit').hidden=false;
-    $('#save').textContent='Save claim ↓';
-    scores();counts();
-    $('#explain').textContent='The table shows late replies / all tickets. The flags come from Dispatch.';
-    $('#receipt').textContent=JSON.stringify(read,null,2);
-    focusResult();
+    current.signal.throwIfAborted();
+    message();$('#state').hidden=false;show(read);
   }catch(error){
     if(current!==controller)return;
-    reset();state('Read stopped',error.name==='TimeoutError'?'The publisher did not respond in time. Try a new read.':error.message,'hold');
-    focusResult();
+    const aborted=current.signal.aborted;
+    const timed=error.name==='TimeoutError';
+    message((aborted?'Read cancelled.':timed?'Read timed out.':'Read failed.')+
+      (result?' Keeping the earlier receipt.':' No report accepted.')+' No automatic retry.',
+      aborted?'stopped':timed?'timeout':'failed');
+    $('#report').hidden=!result;$('#intro').hidden=!!result;
+    $('#state').hidden=false;
+    if(!result)state('No report to review','Try a new read when you are ready.','hold');
+    $('#connect').focus();
   }finally{if(current===controller){$('#connect').disabled=false;$('#stop').hidden=true;controller=null;}}
 };
 $('#audit').onclick=()=>check();
-$('#save').onclick=()=>{
-  const link=document.createElement('a');
-  link.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));
-  link.download='dispatch-'+result.sample+(corrected?'-corrected':'')+'.json';
-  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2500);
-};
-
+$('#save').onclick=()=>saveJSON(packet,'dispatch-'+result.sample+(corrected?'-corrected':''));
+function loadLink(){
+  try{
+    const link=readLink(new URL(location.href),modes,packet=>auditReport(packet).verification.valid);
+    if(!link)return;
+    if(link.report.sample!==input.valueAsNumber||link.report.mode!==mode.value)throw Error('Different report.');
+    first=link;show(link.report,true);
+  }catch{
+    reset();
+    message('The linked receipt is invalid or does not match this selection. No report accepted.','failed');
+  }
+}
+loadLink();
+// Pasting another receipt for the same sample may change only the fragment.
+window.addEventListener('hashchange',()=>{
+  if(location.hash&&!location.hash.startsWith('#receipt='))return;
+  const href=location.href;
+  reset();
+  history.replaceState(null,'',href);
+  loadLink();
+});
+window.addEventListener('pagehide',()=>controller?.abort());
 // Wait for the graph and submit handler before accepting a first click.
 $('#connect').disabled=false;
 $('#another').disabled=false;

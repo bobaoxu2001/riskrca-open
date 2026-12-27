@@ -68,7 +68,16 @@ try {
     if(mode==='policy')assert.match(await p.innerText('#state'),/3 pp.*4 pp/);
     if(mode==='sparse')assert.match(await p.innerText('#verdict'),/Hold/);
     if(mode==='boundary')assert.match(await p.innerText('#numbers'),/3\.995 pp/);
-    if(!expected.ok){
+    if(!expected.policyOK){
+      assert(await p.isDisabled('#fix'));assert(await p.isHidden('#fix'));
+      assert(await p.isDisabled('#confirmPolicy'));assert.equal(await p.locator('#localCopy').count(),0);
+      assert.deepEqual(await download('#save'),r.packet);
+      await click('#acceptPolicy');await click('#confirmPolicy');await overflow();
+      assert.match(await p.innerText('#verdict'),/Local copy/);
+      assert.equal(await p.getAttribute('#measuredCheck','data-state'),'fail');
+      assert.deepEqual(JSON.parse(await p.textContent('#receipt')),r);
+      assert.deepEqual(await download('#save'),r.packet);
+    }else if(!expected.ok){
       await click('#fix');
       assert.match(await p.innerText('#verdict'),/verified/);
       assert.equal(await p.getAttribute('#measuredCheck','data-state'),'pass');
@@ -76,7 +85,7 @@ try {
       assert.match(await p.innerText('#verdict'),/matches/);
       assert(await p.isHidden('#fix'));
     }
-    const packet=await download('#save');
+    const packet=await download(expected.policyOK?'#save':'#localCopy');
     assert(verifyClaim(packet,{requireV2:true}).ok);
     assert.deepEqual(packet,expected.correction);
     assert.equal(packet.production_action_authorized,false);

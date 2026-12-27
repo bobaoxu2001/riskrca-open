@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Queue challenge · RiskRCA</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./desk.css">
+<script type="module" src="./page.mjs"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../"><img src="../mark.svg" alt="" width="28" height="28">RiskRCA</a><span>Queue challenge</span>
+<nav><a href="../relay/">Live review</a><a href="../compare/">Walkthrough</a><a id="trial" href="../trial/">Separate trial</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div>
+<div class="eyebrow">Local practice &nbsp; / &nbsp; Synthetic support reports</div>
+<h1>Which reports would you accept?</h1>
+<p>Each desk has its own counts. Check both queue labels and their review order. Accept any number, including none.</p>
+</div>
+<div class="share"><span id="round"></span><button id="copy">Copy link</button><span id="copied" role="status"></span><input id="link" aria-label="Round link" readonly hidden></div>
+</section>
+<section class="rules" aria-label="Review criteria">
+<div><b>Check the sample</b><p>Hold both if a period has fewer than 10 late replies across queues.</p></div>
+<div><b>Check the rate</b><p>Review a rise of at least 4 pp only if its adjusted interval excludes zero.</p></div>
+<div><b>Rank by contribution</b><p>When both qualify, review the larger weighted increase first.</p></div>
+</section>
+<section id="cards" aria-label="Three proposed decisions"></section>
+<noscript>Enable JavaScript to generate a practice round locally.</noscript>
+<div class="toolbar">
+  <button id="check" class="primary" disabled>Check decisions</button>
+  <button id="next" class="primary" hidden>Next round →</button>
+  <div id="score" aria-live="polite" tabindex="-1"></div>
+</div>
+<details class="method"><summary>How to check these reports</summary>
+  <p>Each row shows late replies divided by all tickets. One percentage point (pp) is the difference between 11% and 10%. Use the unrounded difference. A change of 3.99 pp falls short of 4 pp.</p>
+  <p>The sample rule comes first. These examples always meet the minimum ticket and on-time reply counts. If either period contains fewer than 10 late replies in total, hold both queues for more evidence. Otherwise check each row. Monitor a queue when it has no qualifying increase. No referral means both should be monitored.</p>
+  <p>Expand the calculations on a card for the adjusted interval and contribution. The two queues use 97.5% intervals to account for two comparisons. A positive increase needs a lower bound above zero. Each queue keeps the same ticket count across periods, so its contribution is its rate change times its share of all tickets.</p>
+  <p>The practice set has 8,192 rounds. Each group of eight holds desk names, queue sizes and proposals fixed. Only late counts change. Every possible acceptance combination occurs once per group. The local checker recalculates each proposal from its counts.</p>
+</details>
+<footer>No answers are uploaded or saved. A shared link opens only the starting reports. Practice rounds are independent of the trial.</footer>
+</main>
+</body>
+</html>

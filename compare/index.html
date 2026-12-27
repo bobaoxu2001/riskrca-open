@@ -3,12 +3,12 @@
 <title>Three reports, one decision · RiskRCA</title><link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="./desk.css"><script type="module" src="./page.mjs"></script></head>
 <body>
-<header><div class="wrap"><a class="home" href="../"><img src="../mark.svg" alt="" width="30" height="30">RiskRCA</a><span>Dispatch review</span><nav><a href="../inquiry/">Missing evidence</a><a href="../mission/">Model replay</a><a href="../integration/">Developer kit</a></nav></div></header>
+<header><div class="wrap"><a class="home" href="../"><img src="../mark.svg" alt="" width="30" height="30">RiskRCA</a><span>Guided example</span><nav><a href="../relay/">Shift review</a><a href="../mission/">Model replay</a><a href="../integration/">Developer kit</a></nav></div></header>
 <main class="wrap">
-<section class="intro"><div><div class="kicker">Support operations &nbsp; / &nbsp; Synthetic reports</div>
+<section class="intro"><div><div class="kicker">Support operations &nbsp; / &nbsp; Guided example · Synthetic</div>
 <h1>Same counts. Which report holds up?</h1>
-<p>Two queues report late replies. Accept only the report that follows <b>your 4 percentage point rule</b>.</p></div>
-<div class="controls"><label for="sample">Sample</label><input type="number" inputmode="numeric" id="sample" min="1" max="9999" required value="17"><button id="random" disabled>Shuffle cases</button></div></section>
+<p>This walkthrough keeps the same pattern. Apply <b>your 4 percentage point rule</b> or try the separate blind challenge.</p></div>
+<div class="controls"><label for="sample">Sample</label><input type="number" inputmode="numeric" id="sample" min="1" max="9999" required value="17"><a class="dark" href="../blind/" id="random">New challenge →</a></div></section>
 <section class="bar"><div><strong id="origin">Example 17 · Not connected</strong><p id="status" role="status">Connect to read three versions from Dispatch. Only the sample number and the scenarios go to the publisher.</p></div>
 <button class="primary" id="connect" disabled>Read 3 public reports ↗</button><button id="cancel" hidden>Stop reads</button></section>
 <noscript>Enable JavaScript to run the comparison.</noscript>
@@ -16,7 +16,7 @@
 <div id="table"></div>
 <div class="prompt"><h2 id="question" tabindex="-1">Which one would you accept?</h2><span id="note">All three reports agree with their own flags.</span></div>
 <div id="cards"></div>
-<div class="toolbar"><button id="reveal" class="dark">Check all three →</button><button id="again" hidden>Try another sample</button><span id="summary" role="status">Make a prediction or skip straight to the checks.</span></div>
+<div class="toolbar"><button id="reveal" class="dark">Check all three →</button><a href="../blind/" id="again" hidden>Try three unseen reports →</a><span id="summary" role="status">Make a prediction or skip straight to the checks.</span></div>
 <details id="receipts" hidden><summary>Inspect the three cross-site receipts</summary><div id="proof"></div></details>
 </section>
 <section class="next"><a href="../inquiry/"><b>What if the totals are missing?</b><span>Ask for more evidence →</span></a>

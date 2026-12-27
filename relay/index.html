@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same total. Different team. · RiskRCA</title>
+<meta name="description" content="Check a support handover against fresh cross-site evidence. See what changes when the queue totals are corrected.">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="desk.css"><script type="module" src="page.mjs"></script></head>
+<body>
+<header><nav><a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt=""> RiskRCA</a><span>Shift review</span><a href="../blind/">Try a challenge</a><a href="#results">Experiment</a><a href="../compare/">Three reports ↗</a></nav></header>
+<main>
+<section class="lead"><div><small>SUPPORT OPERATIONS &nbsp; / &nbsp; SYNTHETIC HANDOVER</small><h1 id="heading">Same total. Different team?</h1>
+<p>Review a queue if its late reply rate rose at least <b>4 percentage points</b> and the evidence supports it.</p></div>
+<div class="pick"><label for="case">Shift record</label><select id="case" disabled></select></div></section>
+<div id="board">
+<section class="casebox">
+<div class="summary"><small>SHIFT LEAD’S NOTE</small><span id="identity"></span></div>
+<blockquote id="note">Opening handover…</blockquote>
+<div class="sub"><b id="evidence">Saved report</b><span id="overall"></span></div>
+<div id="data"></div><div id="changes" hidden></div>
+<p id="scope">Each rate uses late replies divided by tickets handled. Two complete 28-day windows are required.</p>
+</section>
+<aside id="decision" data-state="loading" tabindex="-1">
+<small id="step">AWAITING REVIEW</small><h2 id="verdict" aria-live="polite">Loading…</h2>
+<p id="why"></p>
+<div id="activity" aria-live="polite"></div>
+<div id="actions">
+<button id="start" disabled>Approve &amp; run →</button><button id="clarify" hidden>Refresh ticket totals →</button>
+<button id="stop" class="light" hidden>Stop</button><button id="decline" class="light" disabled>Decline</button>
+<button id="reset" class="light" hidden>Start over</button><button id="save" hidden>Save review ↓</button>
+<button class="light" id="return-shift" type="button" hidden>Return to Second Look →</button>
+</div><p id="consent"></p>
+</aside>
+</div>
+<details id="proof" hidden><summary id="proofTitle">Inspect the tool receipts</summary><div id="receipts"></div></details>
+<div class="controls"><div><label for="method">How to choose evidence</label>
+<select id="method"><option value="hybrid">Rules + recorded Qwen</option><option value="model">Recorded Qwen only</option><option value="keyword">Keywords only</option><option value="live">Live model · own Otari key</option></select></div>
+<div id="byok" hidden><label for="key">Otari key for this run</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Not saved"></div>
+<div class="mode"><b id="modeTitle"></b><p id="modeInfo"></p></div></div>
+<section class="guide"><a id="example20" href="?case=20"><strong>Two sources, one call each ↗</strong><span>Try shift 20. The agent chooses which documents to request.</span></a>
+<a href="?case=10"><strong>When data is missing ↗</strong><span>Try shift 10. No evidence means no assignment.</span></a>
+<a href="../blind/"><strong>Make the call yourself ↗</strong><span>Check three new reports without a fixed answer pattern.</span></a></section>
+<section id="results"><small>FROZEN TEST &nbsp; / &nbsp; 30 NEW SYNTHETIC HANDOVERS</small><h2>When did the model help?</h2>
+<p>The hybrid asked Qwen3-4B to interpret 9 notes that the keyword rule could not resolve. It completed two more tasks than keywords alone. Five tasks still failed.</p>
+<div class="overflow"><table><thead><tr><th>Method</th><th>Solved</th><th>Wrong releases</th><th>Reads</th><th>Model cases</th></tr></thead>
+<tbody><tr><th>Read all</th><td>24/30</td><td>5</td><td>90</td><td>0</td></tr>
+<tr><th>Version changes</th><td>22/30</td><td>5</td><td>34</td><td>0</td></tr>
+<tr><th>Keywords</th><td>23/30</td><td>0</td><td>28</td><td>0</td></tr>
+<tr><th>Qwen3-4B</th><td>24/30</td><td>0</td><td>27</td><td>30</td></tr>
+<tr><th>Hybrid</th><td>25/30</td><td>0</td><td>30</td><td>9</td></tr></tbody></table></div>
+<p>Each method used the same receiver. We scored the requested reads, the decision and when to ask. A wrong release means an incorrect non-hold decision in simulation. Reads exclude the separate browser confirmation. One run per method, no human productivity claims. Shift 1 and its clarification are outside the 30.</p>
+<a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/relay-study.md">Inspect the experiment ↗</a> &nbsp; <a href="../data/relay-results.json">View all choices ↗</a></section>
+<footer>All three sites are maintained by this project. Every record is synthetic. No tickets move. Receipts establish what was returned, not whether the source is truthful.</footer>
+</main></body></html>

@@ -1,0 +1,49 @@
+{
+  "id": 1,
+  "note": "Please refresh the ticket totals only.",
+  "model": {
+    "route": "model",
+    "answer": "DONE",
+    "rounds": [
+      {
+        "available": [
+          "website_counts",
+          "website_periods",
+          "website_policy"
+        ],
+        "calls": [
+          {
+            "name": "website_counts",
+            "arguments": {}
+          }
+        ],
+        "finish": "stop",
+        "inputTokens": 420,
+        "outputTokens": 16
+      },
+      {
+        "available": [
+          "website_periods",
+          "website_policy"
+        ],
+        "calls": [],
+        "finish": "stop",
+        "inputTokens": 423,
+        "outputTokens": 2
+      }
+    ],
+    "receipts": [
+      {
+        "name": "counts",
+        "value": [
+          10000,
+          12000,
+          10000,
+          8000
+        ]
+      }
+    ],
+    "reads": 1,
+    "elapsedMs": 1831.716
+  }
+}

@@ -1,3 +1,5 @@
+import {takeDispatch} from './protocol-dispatch.mjs';
+import {detailURL} from './exchange/receipt.mjs';
 import {investigate,decisionNumber} from './evidence.mjs';
 import {isPublicQuery} from './protocol-actions.mjs';
 // The chat engine has its own trace bus. The guided investigation and the peer
@@ -10,15 +12,20 @@ const tools = new Map([
 // The pinned reference runner emits a truncated preview for tool spans. Accept
 // only an intact, typed prefix from our local registry. Unknown layouts provide
 // no confirmation. Do not read the prompt, model text or action arguments.
-export function readMarker(event, base, pageOrigin=globalThis.location?.origin) {
-  if(event.kind!=='tool'||event.phase!=='end'||event.status!=='ok'||!tools.has(event.tool))return;
+function actionRef(event,base,pageOrigin){
+  if(event.kind!=='tool'||event.phase!=='end'||event.status!=='ok')return;
   // Use the manifest folder selected by the engine, never a base from a receipt.
   // ActionRegistry preserves subpaths and removes a trailing slash.
   let site;
   try {site=new URL(base);} catch {return;}
   if(!['https:','http:'].includes(site.protocol)||site.username||site.password||site.search||site.hash||
     (pageOrigin && site.origin!==pageOrigin))return;
-  const action=site.href.replace(/\/$/,'')+'/riskrca#'+event.tool.slice(8);
+  return site.href.replace(/\/$/,'')+'/riskrca#'+event.tool.slice(8);
+}
+export function readMarker(event,base,pageOrigin=globalThis.location?.origin){
+  if(!tools.has(event.tool))return;
+  const action=actionRef(event,base,pageOrigin);
+  if(!action)return;
   const prefix='{"action":'+JSON.stringify(action)+',"requestId":';
   if(typeof event.resultPreview!=='string'||!event.resultPreview.startsWith(prefix))return;
   const match=/^"[a-f0-9-]+:\d+","status":"succeeded","result":\{"ok":true,"id":"([a-z0-9_-]+)","threshold":([0-9.e+-]+),/.exec(event.resultPreview.slice(prefix.length));
@@ -95,6 +102,50 @@ function addRecheck(row,{id,threshold}){
   row.prepend(button);
 }
 
+// A trace preview locates a local receipt. Neither model output nor a clipped
+// tool preview can supply any of the counts, assignment or confirmation state.
+function dispatchMarker(event,base){
+  const action=actionRef(event,base,location.origin);
+  const preview=event.resultPreview;
+  if(!action||typeof preview!=='string')return;
+  const prefix='{"action":'+JSON.stringify(action)+',';
+  if(!preview.startsWith(prefix))return;
+  const suffix=preview.slice(prefix.length);
+  if(suffix.startsWith('"status":"cancelled",'))return {state:'declined'};
+  const id=/^"requestId":"([a-f0-9-]{36}:\d+)","status":"succeeded","result":/.exec(suffix)?.[1];
+  if(!id)return;
+  const receipt=takeDispatch(id);
+  if(!receipt)return;
+  const {args,result:r}=receipt;
+  if(JSON.stringify({action,requestId:id,status:'succeeded',result:r}).slice(0,240)!==preview)return;
+  if(!r.ok)return {state:r.reason,...args};
+  return {state:'verified',...args,outerId:id,result:r};
+}
+function dispatchRow(marker){
+  const row=document.createElement('div');
+  row.className='dispatch-receipt';
+  row.dataset.state=marker?.state||'unconfirmed';
+  const label=marker?.sample?'Dispatch '+marker.sample+' · '+marker.mode:'Dispatch';
+  const r=marker?.result;
+  if(!r){
+    const detail={declined:'Permission declined. No publisher request.',stopped:'Request stopped. No report accepted.',
+      timeout:'Request timed out. No report accepted.',read_failed:'Read failed. No report accepted.'}[marker?.state]
+      ||'No verified receipt. Do not rely on the suggested queue.';
+    row.textContent=label+' · '+detail;
+    return row;
+  }
+  const route=c=>c.targets.map(i=>'Queue '+i).join(c.action==='REVIEW_SEGMENTS'?' + ':' → ')||'no queue';
+  const sender=r.report.packet;
+  const decision=!r.policyOK?'Policy conflict · preview only':r.publisherOK?'Matches local rule':'Assignment challenged';
+  row.textContent=label+' · Read confirmed. '+decision+'. Sender at '+sender.threshold+' pp · '+route(sender.claim)+
+    '. Local '+r.threshold+' pp · '+route(r.expected)+' ('+r.expected.action.replaceAll('_',' ').toLowerCase()+'). ';
+  const link=document.createElement('a');
+  link.href=detailURL(new URL('./exchange/',import.meta.url),{...marker,report:r.report,via:'RiskRCA chat'});
+  link.textContent='Inspect receipt and counts →';link.target='_blank';link.rel='noopener noreferrer';
+  row.append(link);
+  return row;
+}
+
 export function observeChat(engine){
   const bar=document.querySelector('#agent-app .ns-inputbar');
   if(!bar)return;
@@ -103,10 +154,10 @@ export function observeChat(engine){
   note.setAttribute('role','status');
   note.hidden=true;
   bar.before(note);
-  const reads=new Map();
+  const reads=new Map(),dispatch=[];
   let active,unconfirmed;
   function reset(){
-    active=null;unconfirmed=false;reads.clear();note.textContent='';note.hidden=true;
+    active=null;unconfirmed=false;dispatch.length=0;reads.clear();note.textContent='';note.hidden=true;
   }
   document.querySelector('#ns-newchat')?.addEventListener('click',reset);
   engine.trace.addEventListener('event',({detail:event})=>{
@@ -116,6 +167,8 @@ export function observeChat(engine){
       return;
     }
     if(!active)return;
+    if(event.kind==='tool'&&event.phase==='end'&&event.tool==='website_audit_dispatch')
+      dispatch.push(dispatchMarker(event,engine.top?.base));
     if(event.kind==='tool'&&event.phase==='end'&&tools.has(event.tool)){
       const marker=readMarker(event,engine.top?.base,location.origin);
       if(!marker)unconfirmed=true;
@@ -128,8 +181,12 @@ export function observeChat(engine){
     active=null;
     note.hidden=false;
     const reports=[...reads].map(([key,set])=>describeReads(key,set));
-    note.classList.toggle('caution',reports.length!==1||unconfirmed||event.status!=='ok'||reports.some(r=>r.caution));
-    if(event.status!=='ok')note.textContent='This turn did not finish. Use Run agents to check a public example without a provider.';
+    note.classList.toggle('caution',reports.length+dispatch.length!==1||unconfirmed||event.status!=='ok'||
+      reports.some(r=>r.caution)||dispatch.some(m=>!m?.result?.publisherOK));
+    if(dispatch.length&&(!reads.size||event.status!=='ok')){
+      note.textContent=event.status==='ok'?'':'This turn did not finish. Only the tool outcomes below are confirmed.';
+    }
+    else if(event.status!=='ok')note.textContent='This turn did not finish. Use Run agents to check a public example without a provider.';
     else if(!reads.size)note.textContent='No confirmed case read on this turn. Check any figures with Run agents before relying on them.';
     else{
       const list=reports.map(r=>r.summary).join(' ');
@@ -143,5 +200,6 @@ export function observeChat(engine){
         note.append(row);
       }
     }
+    if(dispatch.length)note.prepend(...dispatch.map(dispatchRow));
   });
 }

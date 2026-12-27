@@ -1,6 +1,19 @@
 # Connecting to RiskRCA
 
-RiskRCA publishes one portable agent network. A visiting site can load the graph, run it in its own browser and read the same example calculations a human sees here. It gets no access to custom rows, recorded decisions, private chat or credentials.
+The main site publishes a portable agent network. A visiting site can load the graph, run it in its own browser and read the same example calculations a human sees here. It gets no access to custom rows, recorded decisions, private chat or credentials.
+
+## Shift review across three sites
+
+[RiskRCA](https://riskrca-open.vercel.app/relay/) owns the review session. The caller approves one shift in the support-shift-8 collection. [Planning](relay/planning.mjs) handles a note using rules or allowed tool choices. A clarification starts a new run with narrower permission. A declined request, an ASK before any read or a malformed choice gives the agent no further authority. Stop discards the decision and leaves completed reads visible.
+
+| Site | Graph at its records path | Read-only capability |
+| --- | --- | --- |
+| [Dispatch](https://riskrca-publisher.vercel.app/records/agent-manifest.json) | [totals](publisher/records/totals.hocon) | Ticket totals and period lengths |
+| [Second Look](https://riskrca-review.vercel.app/records/agent-manifest.json) | [policy](reviewer/records/policy.hocon) | Receiving rule and a fresh calculation on the receiver's own snapshot |
+
+The [transport](relay/transport.mjs) discovers each allowed graph and uses its action bridge through the reference runtime. The planner selects fields. The application supplies the origin, shift number and expected revision and checks each receipt. A second calculation runs only for a complete recommendation. The receiver must agree on the change, action and ordered queues. The two calculations use the same underlying synthetic data. They test implementation agreement and cannot detect a false source. The saved JSON contains no key. A request ID traces the review and does not authenticate an issuer.
+
+Build the two hosts with `node scripts/build-publisher.mjs ../publisher-site` and `node scripts/build-reviewer.mjs ../review-site`. These commands include the records bridges and runtime. Use empty dedicated output directories. Serve the main project separately. See [the study](docs/relay-study.md) for offline and browser checks.
 
 ## Try it without a key
 
@@ -125,3 +138,7 @@ For a separate site's check with a different implementation, see the [caller](re
 The published [router settings](./agent-manifest.json) select hosted Otari. Run `node scripts/check-otari.mjs` to check whether the production origin is allowed to send the browser request. This command uses OPTIONS only. It cannot test credentials, credit, or generation.
 
 Run the organizer's original Stage 1 checker on a network where public hosts resolve to public addresses. A local network returning 198.18.0.0/15 for a provider can make the checker's address guard deny that connection even when ordinary HTTPS works. Keep that guard enabled. The [release workflow](./.github/workflows/verify.yml) runs the public checks separately on a hosted runner. Inspect the P2 result. An INFO about a missing Otari key means the checker did not confirm real inference. The [model trials](./docs/model-evaluation.md) measure a separate local model.
+
+## Returning a shift to Second Look
+
+At [the receiver](https://riskrca-review.vercel.app/request/), choose shift 1, 20 or 10 and select **Open shift**. Follow the same approval steps. Send a complete result back explicitly in the same tab. Second Look compares the selected shift, series, revision and supplied facts against its own snapshot, then recalculates the decision. The link carries public fields in its fragment. The originating tab keeps a single pending request for up to 20 minutes. A held assessment has no return link. This correlation check cannot establish authorship. Use Chrome and Playwright to run `node tests/shift-return.mjs` or add `--live` for the hosted example.

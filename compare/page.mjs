@@ -1,3 +1,4 @@
+import {detailURL} from '../exchange/receipt.mjs';
 import {readReport} from '../exchange/peer.mjs';
 import {scenarios,trio,verifyReceipts} from './check.mjs';
 import {preview} from './example.mjs';
@@ -8,15 +9,15 @@ const signed=x=>(x>0?'+':'')+number(x);
 const name=i=>'ABC'[i];
 const assignment=p=>p.claim.targets.map(i=>'Queue '+i).join(' → ');
 const fmt=x=>number(100*x.rejected/x.n)+'%';
-let order=scenarios.slice(),pass,chosen=-1,current=null,live=false;
+let receipts=[],order=scenarios.slice(),pass,chosen=-1,current=null,live=false;
 function update(){
   const busy=!!current;
   $('connect').disabled=busy||!$('sample').validity.valid;
-  $('sample').disabled=$('random').disabled=busy;
+  $('sample').disabled=busy;
   $('cancel').hidden=!busy;
 }
 function reset(){
-  current?.abort();current=null;pass=null;chosen=-1;live=false;
+  current?.abort();current=null;receipts=[];pass=null;chosen=-1;live=false;
   $('review').hidden=true;$('receipts').hidden=true;$('receipts').open=false;
   for(const id of ['proof','table','cards'])$(id).replaceChildren();
   $('origin').textContent='One-time permission';
@@ -58,7 +59,8 @@ function draw(reveal=false){
         policy:'Both qualify at 3 pp. Confirm the different rule before using our 4 pp result.'
       }[type]));
       if(live){
-        const link=tag('a','Inspect in detail →');link.href='../exchange/?sample='+$('sample').valueAsNumber+'&mode='+order[i];el.append(link);
+        const link=tag('a','Inspect in detail →');
+        link.href=detailURL(new URL('../exchange/',location.href),{sample:$('sample').valueAsNumber,mode:order[i],via:'Compare',report:receipts[i]});el.append(link);
       }
     }else{
       const button=tag('button','Choose '+name(i));button.onclick=()=>{chosen=i;draw(true);$('question').focus({preventScroll:true})};el.append(button);
@@ -68,15 +70,7 @@ function draw(reveal=false){
   $('summary').textContent=reveal?((chosen<0?'':chosen===pass.winner?'Correct. ':'You picked '+name(chosen)+'. ')+'Report '+name(pass.winner)+' matches your policy. Review '+correct+'. No tickets moved.'):'Make a prediction or skip straight to the checks.';
   $('reveal').hidden=reveal;$('again').hidden=!reveal;$('review').hidden=false;
 }
-function shuffle(){
-  reset();
-  const values=crypto.getRandomValues(new Uint32Array(3));
-  $('sample').value=1+values[0]%9999;
-  order=scenarios.slice();for(let i=2;i>0;i--){const j=values[i]%(i+1);[order[i],order[j]]=[order[j],order[i]]}
-  reset();$('connect').focus();
-}
-$('sample').oninput=()=>{order=scenarios.slice();reset()};
-$('random').onclick=$('again').onclick=shuffle;
+$('sample').oninput=reset;
 $('reveal').onclick=()=>{draw(true);$('question').focus({preventScroll:true})};
 $('cancel').onclick=()=>{reset();$('status').textContent='Stopped. No partial batch was used.'};
 $('connect').onclick=async()=>{
@@ -88,7 +82,7 @@ $('connect').onclick=async()=>{
   try{
     const records=await Promise.all(order.map(mode=>readReport({sample,mode,signal:controller.signal,consent:true})));
     if(current!==controller)return;
-    pass=verifyReceipts(records,sample,order);live=true;draw();
+    pass=verifyReceipts(records,sample,order);receipts=records;live=true;draw();
     $('origin').textContent='Live · Sample '+sample+' · 3 receipts';
     $('status').textContent='riskrca-publisher.vercel.app  /  website_fetch_report  /  read only';
     $('receipts').hidden=false;

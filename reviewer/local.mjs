@@ -1,3 +1,4 @@
+import {policyPanel} from '../exchange/receipt.mjs';
 import { LIMIT, parseClaim, verifyClaim } from './claim.mjs';
 
 // The demonstration is bundled so opening a local file and trying the example
@@ -120,6 +121,7 @@ export function mountLocal() {
   function clear(){
     version++;
     packet=report=null;
+    $('local-resolution').replaceChildren();
     synthetic=assignment=false;
     picker.value='';
     $('local-guide').hidden=false;
@@ -135,12 +137,21 @@ export function mountLocal() {
   const rule=$('receiver-rule');
   rule.onchange=()=>{clear();status('Policy changed. Choose a report to check against it.');};
   function render(input,corrected=false){
-    if(rule.value==='4'&&(input.schema!=='riskrca.claim.v2'||input.threshold!==4)){
-      clear();
-      return status('Policy conflict. Require a V2 assignment and a 4 pp threshold. Resolve this with the publisher before reviewing.',true);
-    }
     const review=verifyClaim(input);
-    if (!review.valid) return status(review.error,true);
+    if(!review.valid)return status(review.error,true);
+    if(rule.value==='4'&&(review.version!==2||input.threshold!==4)){
+      clear();
+      if(review.version!==2)return status('Policy conflict. Require a V2 assignment and a 4 pp threshold. Request V2 from the publisher.',true);
+      const preview=verifyClaim({...input,threshold:4},{requireV2:true});
+      const local={...input,threshold:4,claim:preview.correction};
+      if(!preview.valid||!verifyClaim(local,{requireV2:true}).ok)return status('Unable to rebuild this claim at 4 pp.',true);
+      $('local-guide').hidden=true;
+      $('clear-local').hidden=false;
+      policyPanel($('local-resolution'),{original:input,local,source:'Local JSON',
+        confirmed:()=>status('4 pp copy checked locally. The original remains in policy conflict.',true)});
+      return status('Policy conflict. Require a V2 assignment and a 4 pp threshold. '+
+        (review.ok?'The original matches its own rule.':'The original also fails its own rule.'),true);
+    }
     packet=input;
     report=review;
     const {checks,ok,balanced,arithmeticOK}=review;

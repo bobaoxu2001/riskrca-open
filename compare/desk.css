@@ -89,3 +89,5 @@ th:first-child{width:19%;padding-left:7px}th:nth-child(4){width:16%}td:last-chil
 .prompt{margin:20px 0 10px}.controls{gap:5px}.controls label{font-size:10px}button{padding:10px 12px}#sample{width:74px}
 }
 @media(prefers-reduced-motion:no-preference){article{transition:background .15s ease}}
+
+#random{display:inline-block;padding:11px 14px;border-radius:9px;font-size:14px;background:#103b32;color:white} #again{font-weight:700;color:#103b32}

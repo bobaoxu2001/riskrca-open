@@ -84,3 +84,9 @@ footer{justify-content:space-between;padding:18px 0 34px;flex-wrap:wrap}
 #checks small{display:block;font-size:12px;font-weight:500}
 @media(max-width:940px){#checks small{display:none}}
 @media(min-width:761px){footer a:first-of-type{display:none}}
+#continuity,#readStatus{margin:8px 0 12px;padding:9px 13px;background:#eef5f0;border-radius:9px;font-size:14px;overflow-wrap:anywhere;scroll-margin-top:8px}
+#continuity p,#continuity details{margin:3px 0;padding:0;border:none;font-size:13px}#continuity summary{font-size:13px}
+#continuity[data-state=changed],#readStatus:not([data-state=reading]){background:#fff2df;color:#903616}
+#policyReview{margin:14px 0;padding:14px;background:#fff6e9;border:1px solid #f2ceb1;border-radius:12px;overflow-wrap:anywhere;font-size:15px}
+#policyReview label{font-weight:550;margin:6px 0 10px}#acceptPolicy{width:1.12em;height:1.12em;margin:0 5px 0 0;cursor:pointer;vertical-align:text-bottom}
+#policyReview button{margin:2px 6px 2px 0}#policyReview button:disabled{cursor:not-allowed}

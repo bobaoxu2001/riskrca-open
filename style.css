@@ -280,3 +280,8 @@ div.trace-grid{font:12px/1.3 var(--mono);color:#5c6e68;text-transform:uppercase;
 @media(max-width:1070px){.paths7{grid-template-columns:1fr 1fr}}
 @media(max-width:610px){.paths7{grid-template-columns:1fr;margin-top:12px;gap:9px}.paths7 a{padding:17px}.paths7 span{margin-bottom:3px}.dispatch-links{gap:10px 14px}.dispatch small{line-height:1.45}}
 @media print{.paths7,.more7{display:none}}
+
+.dispatch-bar .qty1{width:83.333%;background:#116748}
+.dispatch-bar .qty2{width:25%;background:#99b3ab}
+.dispatch-bar .rate1{width:16.667%}
+.dispatch-bar .rate2{width:66.667%}

@@ -3,18 +3,24 @@
 <title>Second Look · Request an investigation</title>
 <link rel="icon" href="../lens.svg"><link rel="stylesheet" href="page.css"><script type="module" src="page.mjs"></script></head>
 <body>
-<header><a href="../"><img src="../lens.svg" alt="" width="32" height="32">Second Look</a><a href="https://riskrca-open.vercel.app/exchange/">Check Dispatch directly ↗</a></header>
+<header><a href="../"><img src="../lens.svg" alt="" width="32" height="32">Second Look</a><a id="direct" href="https://riskrca-open.vercel.app/exchange/?sample=731&amp;mode=proposal">Check Dispatch directly ↗</a></header>
 <main>
 <p class="eyebrow">Cross-site investigation &nbsp; / &nbsp; Support operations</p>
 <h1>Which queue needs review?</h1>
 <p class="intro">Ask RiskRCA to investigate a Dispatch report. Second Look checks the answer against the returned ticket counts.</p>
+<section class="shift-request" aria-label="Request a shift review">
+<div><strong>Check a revised shift</strong><p class="fine">Open RiskRCA in this tab. Return a public result here for an independent check. The link is unsigned.</p></div>
+<div class="shift-pick"><select id="shift-picker" aria-label="Public shift"><option value="1">01 · Walkthrough</option><option value="20">20 · Two sources</option><option value="10">10 · Missing totals</option></select>
+<button id="request-shift" type="button">Open shift →</button></div>
+<p id="shift-result" role="status" aria-live="polite" hidden></p>
+</section>
 <div class="layout">
 <section><h2>Request a report</h2>
 <form id="form">
 <label for="sample">Public sample number</label>
 <input type="number" id="sample" value="731" min="1" max="9999" required>
 <label for="mode">Scenario</label>
-<select id="mode"><option value="proposal">Volume priority</option><option value="checked">Rate priority</option><option value="policy">Different threshold</option><option value="sparse">Sparse evidence</option><option value="rerank">Two queues</option><option value="boundary">Near the cutoff</option><option value="masked">Offsetting changes</option><option value="none">Overall shift only</option><option value="mix">Mix shift</option><option value="quiet">Small change</option></select>
+<select id="mode"><option value="proposal">Volume priority</option><option value="checked">Rate priority</option><option value="policy">Different threshold</option><option value="sparse">Sparse evidence</option><option value="rerank">Two queues</option><option value="boundary">Near the cutoff</option><option value="masked">Offsetting changes</option><option value="none">Overall shift only</option><option value="mix">Mix shift</option><option value="quiet">Small change</option><option value="insufficient">Small sample · hold</option><option value="multiple">Two queues · in order</option><option value="mixed">Equal contributions</option></select>
 <button id="connect" type="submit">Find RiskRCA’s tool →</button>
 <button id="open" type="button" hidden>Open RiskRCA ↗</button>
 <button id="stop" type="button" hidden>Cancel request</button>
@@ -28,9 +34,10 @@
 <div class="numbers"><div>Reported shift<strong id="delta"></strong></div><div>Proposed<strong id="proposal"></strong></div><div>4 pp rule<strong id="expected"></strong></div></div>
 <table aria-label="Independent calculations"><thead><tr><th>Queue</th><th>Rate change</th><th>Extra late replies</th><th>Rule</th></tr></thead><tbody></tbody></table>
 <p class="fine" id="explain"></p>
+<a id="details" rel="noreferrer">Inspect this receipt in RiskRCA →</a>
 <details><summary>Inspect both tool receipts</summary><pre id="receipt"></pre></details>
 </div>
-<aside id="intro"><b>What comes back</b><p>Two linked tool receipts, late reply counts and a proposed review order. This page has no preloaded reports.</p></aside>
+<aside id="intro"><b>What comes back</b><p>Two linked tool receipts, late reply counts and a proposed review order. The Dispatch request uses the returned counts.</p></aside>
 </section>
 </div><footer>All three sites belong to this project. Synthetic reports, fixed routing and no model key. No tickets move.</footer>
 </main></body></html>

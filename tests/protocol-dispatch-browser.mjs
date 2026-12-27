@@ -23,7 +23,7 @@ try{
       const path=new URL(route.request().url()).pathname.slice(1);
       const file=path.endsWith('/')?path+'index.html':path;
       if(!/^[\w./-]+$/.test(file)||file.includes('..')||!types[extname(file)])return route.abort();
-      const src=/^(runtime|fonts)\//.test(file)?file:'reviewer/'+file;
+      const src=/^(runtime|fonts)\//.test(file)||file==='exchange/receipt.mjs'?file:'reviewer/'+file;
       const headers=Object.fromEntries(config.headers.filter(r=>['/(.*)','/request/(.*)'].includes(r.source))
         .flatMap(r=>r.headers.map(h=>[h.key,h.value])));
       await route.fulfill({contentType:types[extname(file)],body:await readFile(new URL(src,root)),headers});
@@ -70,7 +70,7 @@ try{
   await popup.click('#dispatch-decline');await state('declined');
   assert.equal(reads(),0);
   console.log('PASS · discovery, cancellation and trusted-click refusal · 0 Dispatch requests');
-  const cases=[[731,'proposal'],[1277,'policy'],[6024,'sparse'],[8312,'checked'],[8314,'proposal']];
+  const cases=[[731,'proposal'],[731,'policy'],[1277,'policy'],[6024,'sparse'],[8312,'checked'],[8314,'proposal']];
   for(const [sample,mode] of cases){
     if(mode==='sparse')await page.setViewportSize({width:350,height:780});
     const start=urls.length;
@@ -99,6 +99,26 @@ try{
     const calls=urls.slice(start);
     for(const path of ['/agent-manifest.json','/links.json','/dispatch.network.json','/bridge/action-bridge.html'])
       assert.equal(calls.filter(url=>url===publisher+path).length,1);
+    const link=await page.getAttribute('#direct','href');
+    assert.equal(link,await page.getAttribute('#details','href'));
+    const url=new URL(link);
+    assert.equal(url.search,'?sample='+sample+'&mode='+mode);
+    const binding=JSON.parse(decodeURIComponent(url.hash.slice(9)));
+    assert.equal(binding.outerId,outer.requestId);
+    assert.deepEqual(binding.report,result.report);
+    if(mode==='policy'){
+      const before=reads();
+      const detail=await context.newPage();
+      await detail.goto(link);
+      await detail.waitForSelector('#continuity[data-state=linked]');
+      assert.equal(await detail.inputValue('#sample'),String(sample));
+      assert.equal(await detail.inputValue('#mode'),mode);
+      assert((await detail.textContent('#continuity')).includes(outer.requestId));
+      assert.deepEqual(JSON.parse(await detail.textContent('#receipt')),result.report);
+      assert(await detail.isDisabled('#fix'));assert(await detail.isDisabled('#confirmPolicy'));
+      assert.equal(reads(),before);await detail.close();
+      console.log('PASS · Second Look direct detail retains both request IDs and exact packet · zero re-reads');
+    }
     await page.click('summary');await fit(page);
     console.log('PASS',sample,mode,result.expected.action,order,outer.requestId,result.report.requestId);
   }

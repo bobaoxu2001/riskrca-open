@@ -1,3 +1,4 @@
+import {policyPanel} from '../exchange/receipt.mjs';
 import {fromServiceExport} from './map.mjs';
 import {auditReport} from '../exchange/audit.mjs';
 const $=id=>document.getElementById(id);
@@ -7,7 +8,7 @@ const sentence=(head,...body)=>{
   $('result').replaceChildren(...nodes);
 };
 function clear(){
-  source=copy=null;
+  source=copy=null;$('resolution').replaceChildren();
   $('original').textContent='Check the claim to see the mapping.';
   $('fix').disabled=$('save').disabled=$('save2').hidden=true;
   sentence('Prediction pending','Choose a team, then verify. Any change clears the previous result.');
@@ -22,7 +23,14 @@ $('test').onclick=()=>{
     source=p;
     $('original').textContent=JSON.stringify(p,null,2);
     $('save').disabled=false;
-    if(!a.policyOK){sentence('Confirm the cutoff','The sender used '+p.threshold+' pp. We require 4 pp. No automatic correction.');return}
+    if(!a.policyOK){
+      sentence('Confirm the cutoff','The sender used '+p.threshold+' pp. We require 4 pp. No automatic correction.',
+        a.supplied.ok?'The sender’s claim fits its own rule.':'The sender’s claim also fails its own rule.');
+      if(!auditReport(a.correction).ok)throw Error('Invalid 4 pp preview.');
+      policyPanel($('resolution'),{original:p,local:a.correction,source:'Service CSV',
+        confirmed:()=>sentence('Local copy ready','The 4 pp copy passed the checks. The original remains in conflict.')});
+      return;
+    }
     const q=a.correction.claim;
     const changes=p.rows.map(r=>r.name+'   '+(100*(r.current.rejected-r.baseline.rejected)/r.baseline.n).toLocaleString('en-US',{maximumFractionDigits:9,signDisplay:'always'})+' pp');
     sentence(a.ok?'Assignment verified':q.action==='GATHER_DATA'?'Hold for evidence':'Return for correction',

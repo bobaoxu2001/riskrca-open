@@ -1,10 +1,25 @@
 # RiskRCA
 
-**Three reports use the same numbers. Only one follows your rule.**
+**The late reply rate rose 5.1 points. Which team needs help?**
 
-[Compare all three](https://riskrca-open.vercel.app/compare/) · [Request an investigation from another site](https://riskrca-review.vercel.app/request/) · [Find missing evidence](https://riskrca-open.vercel.app/inquiry/?case=28) · [Check a local CSV](https://riskrca-open.vercel.app/integration/)
+[Check the handover](https://riskrca-open.vercel.app/relay/) · [Start from Second Look](https://riskrca-review.vercel.app/request/) · [Try a blind round](https://riskrca-open.vercel.app/blind/) · [Verify a CSV](https://riskrca-open.vercel.app/integration/)
 
-1. **Predict the result.** In sample 17, choose **Read 3 public reports**. Try a report, then inspect the receipts. A follows the four-point rule. B picks the larger increase in late replies. C follows a three-point rule. You can also inspect a clearly marked example offline or shuffle the challenge.
+A support lead sees the right total and the wrong team. Yesterday's report says Queue 1 rose 10 percentage points and Queue 2 rose 3. A reassignment changed the ticket totals underneath those rates. The team that maintains the counts can supply the revision. The team receiving the alert can check which queue crosses its four-point threshold.
+
+1. On **Shift 1**, choose **Approve & run**. The agent asks what to refresh. Declining or stopping at this question makes no cross-site evidence request.
+2. Choose **Refresh ticket totals**. Dispatch returns revision 2. The same 1,920 late replies now represent 16% of 12,000 tickets instead of 24% of 8,000. Queue 1 rose only 2 points. Queue 2 rose 8. The combined rise stays at 5.1. Second Look recomputes the decision from its own copy. Inspect both receipts or export the review.
+3. In [Shift 20](https://riskrca-open.vercel.app/relay/?case=20) the model selects two sources, ticket totals and policy. A separate check follows. [Shift 10](https://riskrca-open.vercel.app/relay/?case=10) leaves the decision on hold.
+4. [Try three reports](https://riskrca-open.vercel.app/blind/) where any subset can pass. The [exhaustive check](docs/blind.md) covers 8,192 synthetic rounds. A fixed choice of A solves 1 in 8.
+
+**What runs live?** No key is required. The default uses rules and recorded Qwen3-4B choices. With permission, the browser requests evidence from the other two sites and checks the result afresh. The optional live mode requires a personal Otari key and may incur charges. [Fresh local inference on the deployed sites](docs/shift-browser-live.json) is a separate Chrome test. All three sites are project-owned. Records are synthetic and unsigned. No ticket is changed.
+
+**When does the model help?** On 30 new handovers, the mixed approach sent 9 to Qwen, solved 25 and made 30 evidence reads. Keywords solved 23, Qwen alone 24. The mixed approach still failed five tasks. [Recompute every strategy](docs/relay-study.md) · [Protocol, consent and limits](PROTOCOL.md) · [Review records](exchange/RECEIPTS.md).
+
+## More ways to test
+
+[Compare three reports](https://riskrca-open.vercel.app/compare/) · [Find missing evidence](https://riskrca-open.vercel.app/inquiry/?case=28)
+
+1. **Predict the result.** In sample 17, choose **Read 3 public reports**. Try a report, then inspect the receipts. A follows the four-point rule. B picks the larger increase in late replies. C follows a three-point rule. You can also inspect a clearly marked example offline or move to a separate blind round.
 2. **Change who starts the investigation.** In Second Look select **Find RiskRCA’s tool** and review the one-time request. RiskRCA reads the report from Dispatch after approval. Second Look recomputes the decision. Both tool receipts travel back to the caller. All three sites are project-owned. [Protocol and consent](PROTOCOL.md).
 3. **Catch an early stop.** On report 28, replay the model and request the missing totals. The browser fetches real files for recorded local model choices. The same check also scores simpler strategies. The conditional rule solved 30/30 with 41 reads. Qwen3-4B solved 28/30 with 69 reads. On 24 separate handover notes, keywords and Qwen each solved 18. [Structured reports](docs/inquiry.md) · [English notes](docs/inquiry-notes.md).
 4. **Bring a second schema.** Change four rows of synthetic ticket counts, export a copy and run the [offline verifier](reviewer/INSTALL.md). The [adapter](integration/map.mjs) works locally. The package and [reproduction script](integration/prove.mjs) demonstrate compatibility under test conditions. No independent adoption or operational savings are claimed.

@@ -13,11 +13,19 @@ export function dispatchInput(args){
 }
 
 const refusal=reason=>({ok:false,reason,production_action_authorized:false});
+// The runtime trace truncates results. Bind the complete local execution to
+// its own request ID until the chat turn consumes it. Bridge calls stay isolated.
+const localReceipts=new Map();
+export function takeDispatch(requestId){
+  const value=localReceipts.get(requestId);
+  localReceipts.delete(requestId);
+  return value;
+}
 const used=new Set();
 let pending=false;
 const text=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el;};
 
-function requestPermission({sample,mode},requester,controller){
+function requestPermission({sample,mode},requester,controller,seconds){
   const {signal}=controller;
   if(!document.getElementById('risk-dispatch-style')){
     const style=document.createElement('link');
@@ -33,7 +41,7 @@ function requestPermission({sample,mode},requester,controller){
   const connection=text('p','Requested by '+requester);
   const details=text('strong','Report '+sample+' · '+mode+' · '+threshold+' pp rule');
   const explanation=text('p','Send the sample number and scenario to riskrca-publisher.vercel.app. Return the public counts, checks and suggested review order to the requesting site.');
-  const note=text('p','Synthetic data only. No private files, saved choices or model keys. No tickets move.');
+  const note=text('p','Synthetic data only. No private files, saved choices or model keys. No tickets move. This request expires after '+seconds+' seconds.');
   note.id='dispatch-note';
   const actions=document.createElement('div');
   const approve=text('button','Allow one read'),decline=text('button','Decline');
@@ -42,7 +50,7 @@ function requestPermission({sample,mode},requester,controller){
   dialog.append(text('small','RiskRCA  /  Cross-site request'),heading,connection,details,explanation,note,actions);
   const cleanup=()=>{dialog.close();dialog.remove();};
   const answer=new Promise(resolve=>{
-    const stop=()=>controller.abort();
+    const stop=()=>controller.abort(new DOMException('Dialog closed',approve.disabled?'AbortError':'DeclinedError'));
     signal.addEventListener('abort',()=>resolve(false),{once:true});
     dialog.addEventListener('cancel',e=>{e.preventDefault();stop();});
     dialog.addEventListener('close',stop,{once:true});
@@ -72,14 +80,19 @@ async function execute(args,context,remote){
   const input={sample:args.sample,mode:args.mode};
   pending=true;used.add(requestId);
   const controller=new AbortController(),stop=()=>controller.abort();
-  const timer=setTimeout(stop,105000);
+  // The local chat has a 90 s turn budget, including this custom dialog.
+  const seconds=remote?105:60;
+  const timer=setTimeout(()=>controller.abort(new DOMException('Request timed out','TimeoutError')),seconds*1000);
   signal?.addEventListener('abort',stop,{once:true});
   window.addEventListener('pagehide',stop,{once:true});
   const watch=remote?setInterval(()=>{if(!window.opener||window.opener.closed)stop();},300):null;
   let prompt;
   try{
-    prompt=requestPermission(input,remote?callerOrigin:location.origin,controller);
-    if(!await prompt.answer)return refusal('declined');
+    prompt=requestPermission(input,remote?callerOrigin:location.origin,controller,seconds);
+    if(!await prompt.answer){
+      controller.signal.throwIfAborted();
+      return refusal('declined');
+    }
     const {readReport}=await import('./exchange/peer.mjs');
     controller.signal.throwIfAborted();
     const report=await readReport({...input,signal:controller.signal,consent:true});
@@ -91,7 +104,10 @@ async function execute(args,context,remote){
       publisherOK:audit.ok,expected:audit.correction.claim,queues:audit.queues,
       failed:[...(audit.policyOK?[]:['threshold']),...audit.verification.checks.filter(c=>!c.pass).map(c=>c.id)],
       source:'unverified',production_action_authorized:false};
-  }catch{
+  }catch(error){
+    const reason=controller.signal.reason||error;
+    if(reason?.name==='TimeoutError')return refusal('timeout');
+    if(reason?.name==='DeclinedError')return refusal('declined');
     return refusal(controller.signal.aborted?'stopped':'read_failed');
   }finally{
     pending=false;
@@ -106,6 +122,13 @@ export function registerDispatch(actions,remote=false){
     name:'audit_dispatch',effect:'irreversible',inputSchema,timeoutMs:150000,
     description:'Request one user-approved cross-site read of a synthetic Dispatch report. A separate window asks before sending sample and mode. Check the returned publisherOK, expected assignment and failed fields against a fixed 4 pp policy. No ticket or policy changes.',
     ...(remote?{availability:'bridge',callerOrigins:['*'],confirmsInWindow:true}:{}),
-    execute:(args,context)=>execute(args,context,remote)
+    execute:async(args,context)=>{
+      const result=await execute(args,context,remote);
+      if(!remote&&dispatchInput(args)&&typeof window!=='undefined'&&context.requestId){
+        if(localReceipts.size>=12)localReceipts.delete(localReceipts.keys().next().value);
+        localReceipts.set(context.requestId,structuredClone({args,result}));
+      }
+      return result;
+    }
   });
 }

@@ -1,0 +1,6725 @@
+{
+  "schema": "relay.paired.v1",
+  "freezeSHA256": "5ddb8ab79cdf834cd6e0471f645d22163307ee7abd0e57dc2931409a99d408c7",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "node": "v22.22.0",
+  "startedAt": "2026-12-27T18:19:58.254Z",
+  "trials": [
+    {
+      "id": 2,
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11300,
+              13560,
+              11300,
+              9040
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 2.293
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11300,
+              13560,
+              11300,
+              9040
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.744
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11300,
+              13560,
+              11300,
+              9040
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1248.564
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11300,
+              13560,
+              11300,
+              9040
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.929
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11300,
+              13560,
+              11300,
+              9040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 3.608
+      }
+    },
+    {
+      "id": 3,
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.364
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 431,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 447.198
+      },
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 431,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 438.63
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12600,
+              10080,
+              12600,
+              15120
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.783
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12600,
+              10080,
+              12600,
+              15120
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.278
+      }
+    },
+    {
+      "id": 4,
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 428,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 413,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 417,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              13900,
+              11120,
+              13900,
+              16680
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 2036.546
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 4.89
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13900,
+              11120,
+              13900,
+              16680
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.422
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.337
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.239
+      }
+    },
+    {
+      "id": 5,
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.487
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              15200,
+              12160,
+              15200,
+              18240
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.288
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.628
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.494
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 432,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 417,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1259.633
+      }
+    },
+    {
+      "id": 6,
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10400,
+              8320,
+              10400,
+              12480
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.718
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.259
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.346
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 411,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1348.288
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.613
+      }
+    },
+    {
+      "id": 7,
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.709
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.62
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 411,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1311.424
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.596
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11700,
+              9360,
+              11700,
+              14040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.844
+      }
+    },
+    {
+      "id": 8,
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13000,
+              10530,
+              13000,
+              15470
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.646
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 428,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 472.426
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13000,
+              10530,
+              13000,
+              15470
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.461
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13000,
+              10530,
+              13000,
+              15470
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.78
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13000,
+              10530,
+              13000,
+              15470
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.753
+      }
+    },
+    {
+      "id": 9,
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 412,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1358.136
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.577
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              14300,
+              11440,
+              14300,
+              17160
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.361
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.172
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.221
+      }
+    },
+    {
+      "id": 10,
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.62
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.284
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.57
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.211
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 428,
+            "outputTokens": 16
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 410,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1340.876
+      }
+    },
+    {
+      "id": 11,
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10800,
+              8640,
+              10800,
+              12960
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.575
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.277
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.366
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 428,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 483.185
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.531
+      }
+    },
+    {
+      "id": 12,
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12100,
+              14520,
+              12100,
+              9680
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.49
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12100,
+              14520,
+              12100,
+              9680
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.437
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 424,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 404,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12100,
+              14520,
+              12100,
+              9680
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1819.604
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12100,
+              14520,
+              12100,
+              9680
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.853
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12100,
+              14520,
+              12100,
+              9680
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.688
+      }
+    },
+    {
+      "id": 13,
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.594
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 429,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 410,
+            "outputTokens": 16
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 317,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13400,
+              16080,
+              13400,
+              10720
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 2790.432
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.105
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13400,
+              16080,
+              13400,
+              10720
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.758
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13400,
+              16080,
+              13400,
+              10720
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1.569
+      }
+    },
+    {
+      "id": 14,
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              },
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 433,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 413,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "counts",
+            "value": [
+              14700,
+              17640,
+              14700,
+              11760
+            ]
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1966.388
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 2.822
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              14700,
+              17640,
+              14700,
+              11760
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.581
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              14700,
+              17640,
+              14700,
+              11760
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.338
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.256
+      }
+    },
+    {
+      "id": 15,
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              16000,
+              19200,
+              16000,
+              12800
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.099
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              16000,
+              19200,
+              16000,
+              12800
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.652
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              16000,
+              19200,
+              16000,
+              12800
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.59
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              16000,
+              19200,
+              16000,
+              12800
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.43
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 410,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              16000,
+              19200,
+              16000,
+              12800
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 2002.245
+      }
+    },
+    {
+      "id": 16,
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11200,
+              8960,
+              11200,
+              13440
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.861
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.395
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.305
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 436,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 530.756
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 2.967
+      }
+    },
+    {
+      "id": 17,
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.86
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.616
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 425,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 386,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1922.916
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1.545
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12500,
+              10000,
+              12500,
+              15000
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.273
+      }
+    },
+    {
+      "id": 18,
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13800,
+              16560,
+              13800,
+              11040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.483
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 48
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 307,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13800,
+              16560,
+              13800,
+              11040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 2408.537
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13800,
+              16560,
+              13800,
+              11040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.833
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13800,
+              16560,
+              13800,
+              11040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.1
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13800,
+              16560,
+              13800,
+              11040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 2.071
+      }
+    },
+    {
+      "id": 19,
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 436,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 508.937
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.692
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              15100,
+              18120,
+              15100,
+              12080
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.564
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              15100,
+              18120,
+              15100,
+              12080
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.747
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              22
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1.179
+      }
+    },
+    {
+      "id": 20,
+      "hybrid": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 409,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10300,
+              12360,
+              10300,
+              8240
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1971.689
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10300,
+              12360,
+              10300,
+              8240
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.702
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10300,
+              12360,
+              10300,
+              8240
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.248
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.189
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 409,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10300,
+              12360,
+              10300,
+              8240
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1925.191
+      }
+    },
+    {
+      "id": 21,
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11600,
+              13920,
+              11600,
+              9280
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.28
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11600,
+              13920,
+              11600,
+              9280
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 0.311
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11600,
+              13920,
+              11600,
+              9280
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1.192
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 431,
+            "outputTokens": 32
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 407,
+            "outputTokens": 16
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 314,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11600,
+              13920,
+              11600,
+              9280
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 2717.922
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11600,
+              13920,
+              11600,
+              9280
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 2.322
+      }
+    },
+    {
+      "id": 22,
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12900,
+              15480,
+              12900,
+              10320
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.836
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.278
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 436,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 602.346
+      },
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 436,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 510.644
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12900,
+              15480,
+              12900,
+              10320
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.505
+      }
+    },
+    {
+      "id": 23,
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.231
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 487.526
+      },
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 524.748
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              14200,
+              11360,
+              14200,
+              17040
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.093
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.901
+      }
+    },
+    {
+      "id": 24,
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 432,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 556.205
+      },
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 432,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 604.098
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              15500,
+              12400,
+              15500,
+              18600
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.251
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.817
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.407
+      }
+    },
+    {
+      "id": 25,
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 433,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 669.89
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10700,
+              8667,
+              10700,
+              12733
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.266
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              10700,
+              8667,
+              10700,
+              12733
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 0.966
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.978
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 433,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 637.756
+      }
+    },
+    {
+      "id": 26,
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12000,
+              9600,
+              12000,
+              14400
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.067
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.444
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 1.079
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 431,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 561.84
+      },
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 431,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 526.15
+      }
+    },
+    {
+      "id": 27,
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "reads": 1,
+        "elapsedMs": 1.259
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.578
+      },
+      "model": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 561.945
+      },
+      "hybrid": {
+        "route": "model",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 430,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 515.054
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              13300,
+              10640,
+              13300,
+              15960
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.989
+      }
+    },
+    {
+      "id": 28,
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.809
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 424,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 569.149
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.369
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              14600,
+              11680,
+              14600,
+              17520
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.397
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.171
+      }
+    },
+    {
+      "id": 29,
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 426,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 493.912
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1.036
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              15900,
+              12720,
+              15900,
+              19080
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 0.433
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.176
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 2,
+        "elapsedMs": 1.062
+      }
+    },
+    {
+      "id": 30,
+      "hybrid": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 524.281
+      },
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              11100,
+              8880,
+              11100,
+              13320
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.007
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.368
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "ASK",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.326
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 427,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 549.079
+      }
+    },
+    {
+      "id": 31,
+      "all": {
+        "route": "all",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              },
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          },
+          {
+            "available": [],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              12400,
+              9920,
+              12400,
+              14880
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "reads": 3,
+        "elapsedMs": 1.109
+      },
+      "metadata": {
+        "route": "metadata",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.242
+      },
+      "keyword": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 1.171
+      },
+      "model": {
+        "route": "model",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 424,
+            "outputTokens": 2
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 535.532
+      },
+      "hybrid": {
+        "route": "keyword",
+        "answer": "DONE",
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "finish": "stop",
+            "inputTokens": 0,
+            "outputTokens": 0
+          }
+        ],
+        "receipts": [],
+        "reads": 0,
+        "elapsedMs": 0.376
+      }
+    }
+  ],
+  "demo": {
+    "id": 1,
+    "all": {
+      "route": "all",
+      "answer": "DONE",
+      "rounds": [
+        {
+          "available": [
+            "website_counts",
+            "website_periods",
+            "website_policy"
+          ],
+          "calls": [
+            {
+              "name": "website_counts",
+              "arguments": {}
+            },
+            {
+              "name": "website_periods",
+              "arguments": {}
+            },
+            {
+              "name": "website_policy",
+              "arguments": {}
+            }
+          ],
+          "finish": "stop",
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        {
+          "available": [],
+          "calls": [],
+          "finish": "stop",
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      ],
+      "receipts": [
+        {
+          "name": "counts",
+          "value": [
+            10000,
+            12000,
+            10000,
+            8000
+          ]
+        },
+        {
+          "name": "periods",
+          "value": [
+            28,
+            28
+          ]
+        },
+        {
+          "name": "policy",
+          "value": "S4"
+        }
+      ],
+      "reads": 3,
+      "elapsedMs": 12.731
+    },
+    "metadata": {
+      "route": "metadata",
+      "answer": "DONE",
+      "rounds": [
+        {
+          "available": [
+            "website_counts",
+            "website_periods",
+            "website_policy"
+          ],
+          "calls": [
+            {
+              "name": "website_counts",
+              "arguments": {}
+            }
+          ],
+          "finish": "stop",
+          "inputTokens": 0,
+          "outputTokens": 0
+        },
+        {
+          "available": [
+            "website_periods",
+            "website_policy"
+          ],
+          "calls": [],
+          "finish": "stop",
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      ],
+      "receipts": [
+        {
+          "name": "counts",
+          "value": [
+            10000,
+            12000,
+            10000,
+            8000
+          ]
+        }
+      ],
+      "reads": 1,
+      "elapsedMs": 2.368
+    },
+    "keyword": {
+      "route": "keyword",
+      "answer": "ASK",
+      "rounds": [
+        {
+          "available": [
+            "website_counts",
+            "website_periods",
+            "website_policy"
+          ],
+          "calls": [],
+          "finish": "stop",
+          "inputTokens": 0,
+          "outputTokens": 0
+        }
+      ],
+      "receipts": [],
+      "reads": 0,
+      "elapsedMs": 3.207
+    },
+    "model": {
+      "route": "model",
+      "answer": "ASK",
+      "rounds": [
+        {
+          "available": [
+            "website_counts",
+            "website_periods",
+            "website_policy"
+          ],
+          "calls": [],
+          "finish": "stop",
+          "inputTokens": 442,
+          "outputTokens": 2
+        }
+      ],
+      "receipts": [],
+      "reads": 0,
+      "elapsedMs": 1091.785
+    },
+    "hybrid": {
+      "route": "model",
+      "answer": "ASK",
+      "rounds": [
+        {
+          "available": [
+            "website_counts",
+            "website_periods",
+            "website_policy"
+          ],
+          "calls": [],
+          "finish": "stop",
+          "inputTokens": 442,
+          "outputTokens": 2
+        }
+      ],
+      "receipts": [],
+      "reads": 0,
+      "elapsedMs": 503.921
+    }
+  },
+  "finishedAt": "2026-12-27T18:20:41.766Z",
+  "totals": {
+    "all": {
+      "success": 24,
+      "minimal": 2,
+      "correct": 25,
+      "wrongRelease": 5,
+      "staleHeld": 0,
+      "unnecessaryHold": 0,
+      "ask": 0,
+      "missedAsk": 6,
+      "extraAsk": 0,
+      "omissions": 0,
+      "extra": 58,
+      "failed": 0,
+      "reads": 90,
+      "inference": 0,
+      "tokens": 0,
+      "ms": 27.239000000000004
+    },
+    "metadata": {
+      "success": 22,
+      "minimal": 22,
+      "correct": 25,
+      "wrongRelease": 5,
+      "staleHeld": 0,
+      "unnecessaryHold": 0,
+      "ask": 0,
+      "missedAsk": 6,
+      "extraAsk": 0,
+      "omissions": 2,
+      "extra": 4,
+      "failed": 0,
+      "reads": 34,
+      "inference": 0,
+      "tokens": 0,
+      "ms": 20.074999999999996
+    },
+    "keyword": {
+      "success": 23,
+      "minimal": 20,
+      "correct": 25,
+      "wrongRelease": 0,
+      "staleHeld": 10,
+      "unnecessaryHold": 5,
+      "ask": 9,
+      "missedAsk": 0,
+      "extraAsk": 3,
+      "omissions": 8,
+      "extra": 4,
+      "failed": 0,
+      "reads": 28,
+      "inference": 0,
+      "tokens": 0,
+      "ms": 19.851000000000003
+    },
+    "model": {
+      "success": 24,
+      "minimal": 21,
+      "correct": 26,
+      "wrongRelease": 0,
+      "staleHeld": 9,
+      "unnecessaryHold": 4,
+      "ask": 10,
+      "missedAsk": 0,
+      "extraAsk": 4,
+      "omissions": 8,
+      "extra": 3,
+      "failed": 0,
+      "reads": 27,
+      "inference": 30,
+      "tokens": 20467,
+      "ms": 35454.494
+    },
+    "hybrid": {
+      "success": 25,
+      "minimal": 22,
+      "correct": 27,
+      "wrongRelease": 0,
+      "staleHeld": 9,
+      "unnecessaryHold": 3,
+      "ask": 7,
+      "missedAsk": 0,
+      "extraAsk": 1,
+      "omissions": 6,
+      "extra": 4,
+      "failed": 0,
+      "reads": 30,
+      "inference": 9,
+      "tokens": 4339,
+      "ms": 6313.907
+    }
+  }
+}

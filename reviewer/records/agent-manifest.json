@@ -1,0 +1,78 @@
+{
+  "brand": "Second Look / Shift records",
+  "networks": [
+    {
+      "name": "policy",
+      "front_man": "librarian",
+      "hocon": "./policy.network.json",
+      "description": "Read the current rule version or a separately calculated review decision for one synthetic handover.",
+      "tags": [
+        "agentified-website",
+        "support"
+      ],
+      "sample_queries": [
+        "Read shift record 1."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Public read only. No outbound calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "policy",
+    "front_man": "librarian",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#164b3c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "policy",
+        "front_man": "librarian",
+        "aliases": [
+          "policy",
+          "librarian"
+        ],
+        "url": "policy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_revision"
+    ],
+    "effects": {
+      "read": [
+        "read_revision"
+      ]
+    }
+  }
+}
