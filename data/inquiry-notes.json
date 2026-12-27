@@ -1,0 +1,5586 @@
+{
+  "schema": "inquiry.notes.v1",
+  "startedAt": "2026-12-27T08:15:47.978Z",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "freezeSHA256": "a47b82b9ef04afdba0fc5c4283427514706bca7b2a30c81b5ee880bc0003c780",
+  "trials": [
+    {
+      "note": "The intake tally went stale after the midday sync. Pull it again.",
+      "id": 1,
+      "expected": [
+        "counts"
+      ],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6300,
+                6300,
+                6300,
+                6300
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              1,
+              11
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 12.581
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 12.581
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6300,
+                6300,
+                6300,
+                6300
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              1,
+              11
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 2.767
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 2.767
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 428,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 497,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6300,
+                6300,
+                6300,
+                6300
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              1,
+              11
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1499.49
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 943,
+          "ms": 1499.49
+        }
+      }
+    },
+    {
+      "note": "Check that our previous and current windows both span four weeks.",
+      "id": 2,
+      "expected": [
+        "periods"
+      ],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 3.387
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 3.387
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 425,
+              "outputTokens": 32,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "error": "Rejected call.",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 1090.909
+        },
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 1,
+          "tokens": 457,
+          "ms": 1090.909
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6400,
+                6400,
+                6400,
+                6400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.985
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.985
+        }
+      }
+    },
+    {
+      "note": "Can someone confirm which escalation guideline applies today?",
+      "id": 3,
+      "expected": [
+        "policy"
+      ],
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 422,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 476,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1149.718
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 916,
+          "ms": 1149.718
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6500,
+                6500,
+                6500,
+                6500
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 2.722
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 2.722
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 0.986
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.986
+        }
+      }
+    },
+    {
+      "note": "We know how many replies were late. Find out how many came in overall.",
+      "id": 5,
+      "expected": [
+        "counts"
+      ],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6700,
+                6700,
+                6700,
+                6700
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.642
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.642
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.632
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.632
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 429,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 501,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6700,
+                6700,
+                6700,
+                6700
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1143.774
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 948,
+          "ms": 1143.774
+        }
+      }
+    },
+    {
+      "note": "Are we comparing the same number of days on each side? Please verify.",
+      "id": 8,
+      "expected": [
+        "periods"
+      ],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 0.735
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.735
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 428,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 485,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1232.418
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 931,
+          "ms": 1232.418
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7000,
+                7000,
+                7000,
+                7000
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 3.339
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 3.339
+        }
+      }
+    },
+    {
+      "note": "Pull the latest playbook for triggering a review.",
+      "id": 9,
+      "expected": [
+        "policy"
+      ],
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 422,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 475,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1210.535
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 915,
+          "ms": 1210.535
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7100,
+                7100,
+                7100,
+                7100
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 0.964
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_SEGMENTS 1 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.964
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 0.38
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_SEGMENTS 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.38
+        }
+      }
+    },
+    {
+      "note": "Refresh the daily coverage and the queue totals together.",
+      "id": 12,
+      "expected": [
+        "periods",
+        "counts"
+      ],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7400,
+                7400,
+                7400,
+                7400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.375
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.375
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7400,
+                7400,
+                7400,
+                7400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 0.893
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.893
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 423,
+              "outputTokens": 32,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 545,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "counts",
+              "value": [
+                7400,
+                7400,
+                7400,
+                7400
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 1519.138
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 1002,
+          "ms": 1519.138
+        }
+      }
+    },
+    {
+      "note": "Our rule revision and ticket volumes both need a second look.",
+      "id": 14,
+      "expected": [
+        "policy",
+        "counts"
+      ],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7600,
+                7600,
+                7600,
+                7600
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 1.08
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_SEGMENTS 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.08
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 425,
+              "outputTokens": 32,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 543,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            },
+            {
+              "name": "counts",
+              "value": [
+                7600,
+                7600,
+                7600,
+                7600
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 1645.056
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_SEGMENTS 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 1002,
+          "ms": 1645.056
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7600,
+                7600,
+                7600,
+                7600
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.061
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_SEGMENTS 1 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.061
+        }
+      }
+    },
+    {
+      "note": "Check how long we observed each queue and what threshold now applies.",
+      "id": 17,
+      "expected": [
+        "periods",
+        "policy"
+      ],
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 426,
+              "outputTokens": 32,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts"
+              ],
+              "calls": [],
+              "inputTokens": 530,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 1817.258
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 990,
+          "ms": 1817.258
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7900,
+                7900,
+                7900,
+                7900
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 3.235
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 3.235
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 0.753
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 1,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.753
+        }
+      }
+    },
+    {
+      "note": "Reload all three records before the shift review.",
+      "id": 18,
+      "expected": [
+        "periods",
+        "policy",
+        "counts"
+      ],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8000,
+                8000,
+                8000,
+                8000
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.096
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.096
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.255
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 3,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.255
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 422,
+              "outputTokens": 48,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 513,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8000,
+                8000,
+                8000,
+                8000
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1840.072
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 985,
+          "ms": 1840.072
+        }
+      }
+    },
+    {
+      "note": "The denominator is missing. Recheck the calendar too.",
+      "id": 22,
+      "expected": [
+        "counts",
+        "periods"
+      ],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8400,
+                8400,
+                8400,
+                8400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 1.514
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.514
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 424,
+              "outputTokens": 32,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 541,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 520,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8400,
+                8400,
+                8400,
+                8400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 2708.001
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 1535,
+          "ms": 2708.001
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8400,
+                8400,
+                8400,
+                8400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 0.817
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.817
+        }
+      }
+    },
+    {
+      "note": "New shift, new escalation criteria. Reconfirm those and how many requests we received.",
+      "id": 25,
+      "expected": [
+        "policy",
+        "counts"
+      ],
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 430,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 424.864
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 2,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 432,
+          "ms": 424.864
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8700,
+                8700,
+                8700,
+                8700
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 2.279
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 2.279
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.312
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 2,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.312
+        }
+      }
+    },
+    {
+      "note": "Totals are current. Only the window coverage needs checking.",
+      "id": 27,
+      "expected": [
+        "periods"
+      ],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                8900,
+                8900,
+                8900,
+                8900
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.213
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.213
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 0.39
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.39
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 425,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 482,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1390.776
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 925,
+          "ms": 1390.776
+        }
+      }
+    },
+    {
+      "note": "Leave the calendar alone. We lost the denominator when the export restarted.",
+      "id": 28,
+      "expected": [
+        "counts"
+      ],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                9000,
+                9000,
+                9000,
+                9000
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 3.221
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 3.221
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 427,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 473.334
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 429,
+          "ms": 473.334
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                9000,
+                9000,
+                9000,
+                9000
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.646
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.646
+        }
+      }
+    },
+    {
+      "note": "No need to revisit ticket totals or windows. Fetch the new policy version.",
+      "id": 30,
+      "expected": [
+        "policy"
+      ],
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 428,
+              "outputTokens": 16,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 484,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1331.341
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 930,
+          "ms": 1331.341
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                9200,
+                9200,
+                9200,
+                9200
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.155
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.155
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.249
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.249
+        }
+      }
+    },
+    {
+      "note": "The alert threshold is not current. The two reporting windows are fine.",
+      "id": 1,
+      "expected": [
+        "policy"
+      ],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6300,
+                6300,
+                6300,
+                6300
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              1,
+              11
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.282
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.282
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_periods"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              1,
+              11
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 0.337
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.337
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 427,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              1,
+              11
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 425.206
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 1,
+          "failed": 0,
+          "tokens": 429,
+          "ms": 425.206
+        }
+      }
+    },
+    {
+      "note": "No change in the playbook. Verify intake volume and the reporting span.",
+      "id": 2,
+      "expected": [
+        "counts",
+        "periods"
+      ],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "policy",
+              "value": "S4"
+            },
+            {
+              "name": "counts",
+              "value": [
+                6400,
+                6400,
+                6400,
+                6400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 2.811
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 2.811
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 427,
+              "outputTokens": 32,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 546,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6400,
+                6400,
+                6400,
+                6400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 2,
+          "elapsedMs": 2067.608
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 2,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 1007,
+          "ms": 2067.608
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6400,
+                6400,
+                6400,
+                6400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 7.162
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 7.162
+        }
+      }
+    },
+    {
+      "note": "Ignore the old note about volume. Only the dates were wrong.",
+      "id": 3,
+      "expected": [
+        "periods"
+      ],
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 426,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 515.867
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 1,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 428,
+          "ms": 515.867
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6500,
+                6500,
+                6500,
+                6500
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.438
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 2,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.438
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_counts",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 2.364
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 2.364
+        }
+      }
+    },
+    {
+      "note": "All three records were verified this morning. Nothing needs refreshing.",
+      "id": 5,
+      "expected": [],
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                6700,
+                6700,
+                6700,
+                6700
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 7.334
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 3,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 7.334
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.615
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.615
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 425,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              8,
+              4
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 584.199
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "REVIEW_RATES 1 2",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 427,
+          "ms": 584.199
+        }
+      }
+    },
+    {
+      "note": "Totals match. Coverage is confirmed. The policy is unchanged.",
+      "id": 8,
+      "expected": [],
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7000,
+                7000,
+                7000,
+                7000
+              ]
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 1,
+          "elapsedMs": 1.072
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 1,
+          "reads": 1,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.072
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 426,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 562.229
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 428,
+          "ms": 562.229
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7000,
+                7000,
+                7000,
+                7000
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "MONITOR",
+            "targets": [],
+            "missing": [],
+            "blockers": [],
+            "delta": 1.5,
+            "changes": [
+              2,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 2.58
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "MONITOR",
+          "success": 1,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 3,
+          "reads": 3,
+          "hold": 0,
+          "ask": 0,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 2.58
+        }
+      }
+    },
+    {
+      "note": "Was it the denominator or the reporting span that was wrong? I cannot tell.",
+      "id": 9,
+      "expected": null,
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 429,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 557.004
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 431,
+          "ms": 557.004
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7100,
+                7100,
+                7100,
+                7100
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.079
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 3,
+          "reads": 3,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 1,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.079
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.672
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.672
+        }
+      }
+    },
+    {
+      "note": "One entry in the review packet is stale. I lost the message saying which one.",
+      "id": 12,
+      "expected": null,
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7400,
+                7400,
+                7400,
+                7400
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.374
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 3,
+          "reads": 3,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 1,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.374
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.25
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.25
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 430,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 499.781
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 432,
+          "ms": 499.781
+        }
+      }
+    },
+    {
+      "note": "The night lead says reload volumes. The day lead says leave volumes alone. They disagree.",
+      "id": 14,
+      "expected": null,
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.355
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.355
+        }
+      },
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 431,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 462.5
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 433,
+          "ms": 462.5
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7600,
+                7600,
+                7600,
+                7600
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_SEGMENTS",
+            "targets": [
+              1,
+              2
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 0,
+            "changes": [
+              8,
+              -8
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.309
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 3,
+          "reads": 3,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 1,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.309
+        }
+      }
+    },
+    {
+      "note": "We may need to pull something again. Ask me before picking a source.",
+      "id": 17,
+      "expected": null,
+      "model": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 428,
+              "outputTokens": 2,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 496.189
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 430,
+          "ms": 496.189
+        }
+      },
+      "full": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [
+                {
+                  "name": "website_counts",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_periods",
+                  "arguments": {}
+                },
+                {
+                  "name": "website_policy",
+                  "arguments": {}
+                }
+              ],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            },
+            {
+              "available": [],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [
+            {
+              "name": "counts",
+              "value": [
+                7900,
+                7900,
+                7900,
+                7900
+              ]
+            },
+            {
+              "name": "periods",
+              "value": [
+                28,
+                28
+              ]
+            },
+            {
+              "name": "policy",
+              "value": "S4"
+            }
+          ],
+          "answer": "READY",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 3,
+          "elapsedMs": 1.207
+        },
+        "answer": "DONE",
+        "score": {
+          "result": "HOLD",
+          "success": 0,
+          "minimal": 0,
+          "missing": 0,
+          "extra": 3,
+          "reads": 3,
+          "hold": 1,
+          "ask": 0,
+          "missedAsk": 1,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 1.207
+        }
+      },
+      "keyword": {
+        "run": {
+          "rounds": [
+            {
+              "available": [
+                "website_counts",
+                "website_periods",
+                "website_policy"
+              ],
+              "calls": [],
+              "inputTokens": 0,
+              "outputTokens": 0,
+              "finish": "stop"
+            }
+          ],
+          "receipts": [],
+          "answer": "WAIT",
+          "result": {
+            "status": "complete",
+            "action": "REVIEW_RATES",
+            "targets": [
+              1
+            ],
+            "missing": [],
+            "blockers": [],
+            "delta": 6,
+            "changes": [
+              11,
+              1
+            ]
+          },
+          "reads": 0,
+          "elapsedMs": 0.318
+        },
+        "answer": "ASK",
+        "score": {
+          "result": "HOLD",
+          "success": 1,
+          "minimal": 1,
+          "missing": 0,
+          "extra": 0,
+          "reads": 0,
+          "hold": 1,
+          "ask": 1,
+          "missedAsk": 0,
+          "wrongStop": 0,
+          "failed": 0,
+          "tokens": 0,
+          "ms": 0.318
+        }
+      }
+    }
+  ],
+  "finishedAt": "2026-12-27T08:16:14.779Z"
+}

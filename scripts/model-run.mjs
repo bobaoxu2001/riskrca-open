@@ -54,7 +54,8 @@ const manifest = JSON.parse(file('agent-manifest.json'));
 const entry = manifest.networks.find(n => n.name === 'riskrca');
 const config = JSON.parse(file(entry.hocon));
 const inputs = ['agent-manifest.json', entry.hocon, 'evidence.mjs', 'public-data.mjs',
-  'protocol-actions.mjs', 'site-actions.js', 'runtime/runner.js'];
+  'protocol-actions.mjs', 'site-actions.js', 'runtime/runner.js', 'protocol-dispatch.mjs',
+  'exchange/audit.mjs', 'exchange/peer.mjs', 'exchange/validator.mjs'];
 if(staged) inputs.push('model-collaboration.mjs');
 const sha256 = Object.fromEntries(inputs.map(f => [f, createHash('sha256').update(file(f)).digest('hex')]));
 

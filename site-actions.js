@@ -1,8 +1,10 @@
+import { registerDispatch } from "./protocol-dispatch.mjs";
 import { registerPublicReads, parameters, isPublicQuery } from "./protocol-actions.mjs";
 
 const getSelection = () => globalThis.riskRCA?.getState();
 
 export function registerActions(actions) {
+  registerDispatch(actions);
   registerPublicReads(actions, getSelection);
   actions.register({
     name: "open_case",

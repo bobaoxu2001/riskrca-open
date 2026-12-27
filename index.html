@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RiskRCA · Check a decision against the counts</title>
-<meta name="description" content="Investigate rate changes with four browser agents and independently verify explanations across sites. Inspect the arithmetic, challenge the evidence and record a human decision.">
+<meta name="description" content="Compare support reports across websites, ask for missing evidence and catch incorrect assignments before anyone acts.">
 <link rel="icon" href="./mark.svg">
 <link rel="agent-manifest" href="./agent-manifest.json">
 <link rel="preload" as="font" crossorigin href="./fonts/dm-sans.woff2" type="font/woff2">
@@ -39,9 +39,9 @@
 <section id="dispatch" class="frame dispatch" aria-labelledby="dispatchTitle">
  <div class="dispatch-intro">
    <div class="dispatch-label"><span class="report-mark" aria-hidden="true"></span> Dispatch &nbsp; / &nbsp; Sample 17 &nbsp; · &nbsp; Synthetic</div>
-   <h1 id="dispatchTitle">Two fields agree.<br>Both are wrong.</h1>
-   <p>A support agent flags Queue 1 and assigns it first. Can another website catch the mistake using only the ticket counts?</p>
-   <div class="dispatch-links"><a id="dispatchStart" href="./exchange/">Check the assignment <span aria-hidden="true">→</span></a><a href="./mission/">How the agent chose its checks <span aria-hidden="true">↗</span></a></div>
+   <h1 id="dispatchTitle">Three reports.<br>Same numbers.</h1>
+   <p>One report picks the wrong team. Another follows a different rule. Can you find the one your team should accept?</p>
+   <div class="dispatch-links"><a id="compareStart" href="./compare/">Compare the three <span aria-hidden="true">→</span></a><a id="dispatchStart" href="./exchange/">Check one report <span aria-hidden="true">↗</span></a></div>
    <small>Read-only · No account or key · You decide what happens next</small>
  </div>
  <div class="dispatch-proof">
@@ -59,6 +59,13 @@
   <div class="dispatch-note">The alert tracks a rise in percentage points (pp).</div>
  </div>
 </section>
+<section class="frame paths7" aria-label="Explore the support review">
+<a href="./inquiry/"><span>01 &nbsp; / &nbsp; Evidence</span><strong>Missing ticket totals?</strong><small>See which facts the agent requests before it decides.</small></a>
+<a href="./mission/"><span>02 &nbsp; / &nbsp; Model replay</span><strong>Catch a model mistake</strong><small>Check report 205 against fresh counts and the local rule.</small></a>
+<a href="https://riskrca-review.vercel.app/request/"><span>03 &nbsp; / &nbsp; Agent network ↗</span><strong>Ask from another site</strong><small>Send a review request and decide whether to allow it.</small></a>
+<a href="./integration/"><span>04 &nbsp; / &nbsp; Developer kit</span><strong>Bring a different format</strong><small>Map new counts locally and test a corrected report.</small></a>
+</section>
+<div class="frame more7"><strong>More investigations</strong><span>Explore rate changes in ad reviews and NYC 311 records.</span></div>
 <main class="frame" id="investigation">
 <noscript>This browser investigation needs JavaScript. You can still inspect the <a href="riskrca.network.json">network definition</a>.</noscript>
 <div class="intro">

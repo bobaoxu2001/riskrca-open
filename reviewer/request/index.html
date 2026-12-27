@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look · Request an investigation</title>
+<link rel="icon" href="../lens.svg"><link rel="stylesheet" href="page.css"><script type="module" src="page.mjs"></script></head>
+<body>
+<header><a href="../"><img src="../lens.svg" alt="" width="32" height="32">Second Look</a><a href="https://riskrca-open.vercel.app/exchange/">Check Dispatch directly ↗</a></header>
+<main>
+<p class="eyebrow">Cross-site investigation &nbsp; / &nbsp; Support operations</p>
+<h1>Which queue needs review?</h1>
+<p class="intro">Ask RiskRCA to investigate a Dispatch report. Second Look checks the answer against the returned ticket counts.</p>
+<div class="layout">
+<section><h2>Request a report</h2>
+<form id="form">
+<label for="sample">Public sample number</label>
+<input type="number" id="sample" value="731" min="1" max="9999" required>
+<label for="mode">Scenario</label>
+<select id="mode"><option value="proposal">Volume priority</option><option value="checked">Rate priority</option><option value="policy">Different threshold</option><option value="sparse">Sparse evidence</option><option value="rerank">Two queues</option><option value="boundary">Near the cutoff</option><option value="masked">Offsetting changes</option><option value="none">Overall shift only</option><option value="mix">Mix shift</option><option value="quiet">Small change</option></select>
+<button id="connect" type="submit">Find RiskRCA’s tool →</button>
+<button id="open" type="button" hidden>Open RiskRCA ↗</button>
+<button id="stop" type="button" hidden>Cancel request</button>
+</form>
+<p class="fine">First connect to riskrca-open.vercel.app. RiskRCA asks in a separate window before sending your sample number and scenario to Dispatch. Decline to skip the read.</p></section>
+<section class="proof">
+<div class="route"><span>Second Look</span> → <span>RiskRCA</span> → <span>Dispatch</span></div>
+<div id="status" aria-live="polite" role="status" data-state="ready"><h2>Ready to investigate</h2>
+<p>The report stays at the publisher until you authorize a single read. The receiving rule requires a change of at least 4 percentage points and enough evidence.</p></div>
+<div id="proof" hidden>
+<div class="numbers"><div>Reported shift<strong id="delta"></strong></div><div>Proposed<strong id="proposal"></strong></div><div>4 pp rule<strong id="expected"></strong></div></div>
+<table aria-label="Independent calculations"><thead><tr><th>Queue</th><th>Rate change</th><th>Extra late replies</th><th>Rule</th></tr></thead><tbody></tbody></table>
+<p class="fine" id="explain"></p>
+<details><summary>Inspect both tool receipts</summary><pre id="receipt"></pre></details>
+</div>
+<aside id="intro"><b>What comes back</b><p>Two linked tool receipts, late reply counts and a proposed review order. This page has no preloaded reports.</p></aside>
+</section>
+</div><footer>All three sites belong to this project. Synthetic reports, fixed routing and no model key. No tickets move.</footer>
+</main></body></html>

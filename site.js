@@ -1,5 +1,6 @@
 // Adapted from Cognizant AI Lab's Apache-2.0 agentify-website mount template.
 // Keep the investigation usable if a module or discovery file is unavailable.
+import { dispatchInput } from "./protocol-dispatch.mjs";
 import { isPublicQuery } from "./protocol-actions.mjs";
 import { observeChat } from "./chat-evidence.mjs";
 import { mountModelReview } from "./model-panel.mjs";
@@ -7,6 +8,10 @@ import { cases } from "./evidence.mjs";
 
 export async function confirmView(items) {
   const item = items[0];
+  // The Dispatch adapter owns its per-request dialog on both paths. This
+  // admits one valid request to that prompt only, never an approval to read.
+  if (items.length === 1 && item.origin === location.origin && item.action === "audit_dispatch"
+      && item.effect === "irreversible") return dispatchInput(item.arguments);
   // The only model-initiated change is the local case switch. Never accept a
   // form that bundles other actions, or a proposal from a different origin.
   if (items.length !== 1 || item.origin !== location.origin || item.action !== "open_case"

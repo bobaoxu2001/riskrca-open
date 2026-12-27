@@ -1,0 +1,1440 @@
+{
+  "frozenAt": "2026-12-27T08:09:44.365Z",
+  "spec": {
+    "schema": "inquiry.paired.v1",
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "weights": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "instructions": "You collect evidence for a human reviewing late support replies. A separate checker makes the decision.\nGet the missing records needed for a comparison with as few reads as possible. Required records are all ticket totals (counts), days covered in each window (periods), and the review rule version (policy). A null field in the opening report is missing. All three records are required. Reuse supplied values.\nOnly periods [28,28] and policy S4 are acceptable. If a read returns unavailable, if either period is short or if the version is different, stop. Further reads cannot help. Do not estimate a missing value.\nYou decide whether to call a tool, which to use and when to stop. Each read accepts no arguments and works once. When you stop, answer with exactly READY if all three acceptable records are present, otherwise WAIT. Do not explain.",
+    "cards": [
+      {
+        "id": 1,
+        "brief": {
+          "late": [
+            756,
+            819,
+            1512,
+            2205
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[756,819,1512,2205],\"counts\":null,\"periods\":[28,28],\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 1,
+            "name": "counts",
+            "value": [
+              6300,
+              6300,
+              6300,
+              6300
+            ]
+          },
+          {
+            "id": 1,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 1,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 2"
+        }
+      },
+      {
+        "id": 2,
+        "brief": {
+          "late": [
+            832,
+            1536,
+            1600,
+            1664
+          ],
+          "counts": [
+            6400,
+            6400,
+            6400,
+            6400
+          ],
+          "periods": null,
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[832,1536,1600,1664],\"counts\":[6400,6400,6400,6400],\"periods\":null,\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 2,
+            "name": "counts",
+            "value": [
+              6400,
+              6400,
+              6400,
+              6400
+            ]
+          },
+          {
+            "id": 2,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 2,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1"
+        }
+      },
+      {
+        "id": 3,
+        "brief": {
+          "late": [
+            910,
+            1040,
+            1690,
+            1755
+          ],
+          "counts": [
+            6500,
+            6500,
+            6500,
+            6500
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[910,1040,1690,1755],\"counts\":[6500,6500,6500,6500],\"periods\":[28,28],\"policy\":null}",
+        "docs": [
+          {
+            "id": 3,
+            "name": "counts",
+            "value": [
+              6500,
+              6500,
+              6500,
+              6500
+            ]
+          },
+          {
+            "id": 3,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 3,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "MONITOR"
+        }
+      },
+      {
+        "id": 4,
+        "brief": {
+          "late": [
+            990,
+            1518,
+            1782,
+            1254
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[990,1518,1782,1254],\"counts\":null,\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 4,
+            "name": "counts",
+            "value": [
+              6600,
+              6600,
+              6600,
+              6600
+            ]
+          },
+          {
+            "id": 4,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 4,
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 5,
+        "brief": {
+          "late": [
+            1072,
+            1608,
+            1876,
+            2144
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1072,1608,1876,2144],\"counts\":null,\"periods\":null,\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 5,
+            "name": "counts",
+            "value": [
+              6700,
+              6700,
+              6700,
+              6700
+            ]
+          },
+          {
+            "id": 5,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 5,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1 2"
+        }
+      },
+      {
+        "id": 6,
+        "brief": {
+          "late": [
+            1156,
+            1224,
+            1972,
+            2720
+          ],
+          "counts": [
+            6800,
+            6800,
+            6800,
+            6800
+          ],
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1156,1224,1972,2720],\"counts\":[6800,6800,6800,6800],\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 6,
+            "name": "counts",
+            "value": [
+              6800,
+              6800,
+              6800,
+              6800
+            ]
+          },
+          {
+            "id": 6,
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "id": 6,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 7,
+        "brief": {
+          "late": [
+            1242,
+            2001,
+            2070,
+            2139
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1242,2001,2070,2139],\"counts\":null,\"periods\":[28,28],\"policy\":null}",
+        "docs": [
+          {
+            "id": 7,
+            "name": "counts",
+            "value": [
+              6900,
+              6900,
+              6900,
+              6900
+            ]
+          },
+          {
+            "id": 7,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 7,
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 8,
+        "brief": {
+          "late": [
+            840,
+            980,
+            2170,
+            2240
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[840,980,2170,2240],\"counts\":null,\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 8,
+            "name": "counts",
+            "value": [
+              7000,
+              7000,
+              7000,
+              7000
+            ]
+          },
+          {
+            "id": 8,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 8,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "MONITOR"
+        }
+      },
+      {
+        "id": 9,
+        "brief": {
+          "late": [
+            923,
+            1491,
+            2272,
+            1704
+          ],
+          "counts": [
+            7100,
+            7100,
+            7100,
+            7100
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[923,1491,2272,1704],\"counts\":[7100,7100,7100,7100],\"periods\":[28,28],\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 9,
+            "name": "counts",
+            "value": [
+              7100,
+              7100,
+              7100,
+              7100
+            ]
+          },
+          {
+            "id": 9,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 9,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_SEGMENTS 1 2"
+        }
+      },
+      {
+        "id": 10,
+        "brief": {
+          "late": [
+            1008,
+            1584,
+            1728,
+            2016
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            21
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1008,1584,1728,2016],\"counts\":null,\"periods\":[28,21],\"policy\":null}",
+        "docs": [
+          {
+            "id": 10,
+            "name": "counts",
+            "value": [
+              7200,
+              7200,
+              7200,
+              7200
+            ]
+          },
+          {
+            "id": 10,
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "id": 10,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 11,
+        "brief": {
+          "late": [
+            1095,
+            1168,
+            1825,
+            2628
+          ],
+          "counts": [
+            7300,
+            7300,
+            7300,
+            7300
+          ],
+          "periods": null,
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1095,1168,1825,2628],\"counts\":[7300,7300,7300,7300],\"periods\":null,\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 11,
+            "name": "counts",
+            "value": [
+              7300,
+              7300,
+              7300,
+              7300
+            ]
+          },
+          {
+            "id": 11,
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "id": 11,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 12,
+        "brief": {
+          "late": [
+            1184,
+            1998,
+            1924,
+            1998
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1184,1998,1924,1998],\"counts\":null,\"periods\":[28,28],\"policy\":null}",
+        "docs": [
+          {
+            "id": 12,
+            "name": "counts",
+            "value": [
+              7400,
+              7400,
+              7400,
+              7400
+            ]
+          },
+          {
+            "id": 12,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 12,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1"
+        }
+      },
+      {
+        "id": 13,
+        "brief": {
+          "late": [
+            1275,
+            1425,
+            2025,
+            2100
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1275,1425,2025,2100],\"counts\":null,\"periods\":[28,28],\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 13,
+            "name": "counts",
+            "value": null
+          },
+          {
+            "id": 13,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 13,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 14,
+        "brief": {
+          "late": [
+            1368,
+            1976,
+            2128,
+            1520
+          ],
+          "counts": [
+            7600,
+            7600,
+            7600,
+            7600
+          ],
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1368,1976,2128,1520],\"counts\":[7600,7600,7600,7600],\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 14,
+            "name": "counts",
+            "value": [
+              7600,
+              7600,
+              7600,
+              7600
+            ]
+          },
+          {
+            "id": 14,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 14,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_SEGMENTS 1 2"
+        }
+      },
+      {
+        "id": 15,
+        "brief": {
+          "late": [
+            924,
+            1540,
+            2233,
+            2541
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[924,1540,2233,2541],\"counts\":null,\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 15,
+            "name": "counts",
+            "value": [
+              7700,
+              7700,
+              7700,
+              7700
+            ]
+          },
+          {
+            "id": 15,
+            "name": "periods",
+            "value": null
+          },
+          {
+            "id": 15,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 16,
+        "brief": {
+          "late": [
+            1014,
+            1092,
+            2340,
+            3198
+          ],
+          "counts": [
+            7800,
+            7800,
+            7800,
+            7800
+          ],
+          "periods": null,
+          "policy": "S3"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1014,1092,2340,3198],\"counts\":[7800,7800,7800,7800],\"periods\":null,\"policy\":\"S3\"}",
+        "docs": [
+          {
+            "id": 16,
+            "name": "counts",
+            "value": [
+              7800,
+              7800,
+              7800,
+              7800
+            ]
+          },
+          {
+            "id": 16,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 16,
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 17,
+        "brief": {
+          "late": [
+            1106,
+            1975,
+            2449,
+            2528
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1106,1975,2449,2528],\"counts\":null,\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 17,
+            "name": "counts",
+            "value": [
+              7900,
+              7900,
+              7900,
+              7900
+            ]
+          },
+          {
+            "id": 17,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 17,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1"
+        }
+      },
+      {
+        "id": 18,
+        "brief": {
+          "late": [
+            1200,
+            1360,
+            2560,
+            2640
+          ],
+          "counts": [
+            8000,
+            8000,
+            8000,
+            8000
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1200,1360,2560,2640],\"counts\":[8000,8000,8000,8000],\"periods\":[28,28],\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 18,
+            "name": "counts",
+            "value": [
+              8000,
+              8000,
+              8000,
+              8000
+            ]
+          },
+          {
+            "id": 18,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 18,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "MONITOR"
+        }
+      },
+      {
+        "id": 19,
+        "brief": {
+          "late": [
+            1296,
+            1944,
+            1944,
+            1296
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1296,1944,1944,1296],\"counts\":null,\"periods\":null,\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 19,
+            "name": "counts",
+            "value": [
+              8100,
+              8100,
+              8100,
+              8100
+            ]
+          },
+          {
+            "id": 19,
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "id": 19,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 20,
+        "brief": {
+          "late": [
+            1394,
+            2050,
+            2050,
+            2378
+          ],
+          "counts": [
+            8200,
+            8200,
+            8200,
+            8200
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1394,2050,2050,2378],\"counts\":[8200,8200,8200,8200],\"periods\":[28,28],\"policy\":null}",
+        "docs": [
+          {
+            "id": 20,
+            "name": "counts",
+            "value": [
+              8200,
+              8200,
+              8200,
+              8200
+            ]
+          },
+          {
+            "id": 20,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 20,
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 21,
+        "brief": {
+          "late": [
+            1494,
+            1577,
+            2158,
+            3071
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1494,1577,2158,3071],\"counts\":null,\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 21,
+            "name": "counts",
+            "value": null
+          },
+          {
+            "id": 21,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 21,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 22,
+        "brief": {
+          "late": [
+            1008,
+            1932,
+            2268,
+            2352
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1008,1932,2268,2352],\"counts\":null,\"periods\":[28,28],\"policy\":null}",
+        "docs": [
+          {
+            "id": 22,
+            "name": "counts",
+            "value": [
+              8400,
+              8400,
+              8400,
+              8400
+            ]
+          },
+          {
+            "id": 22,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 22,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1"
+        }
+      },
+      {
+        "id": 23,
+        "brief": {
+          "late": [
+            1105,
+            1275,
+            2380,
+            2465
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S3"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1105,1275,2380,2465],\"counts\":null,\"periods\":[28,28],\"policy\":\"S3\"}",
+        "docs": [
+          {
+            "id": 23,
+            "name": "counts",
+            "value": [
+              8500,
+              8500,
+              8500,
+              8500
+            ]
+          },
+          {
+            "id": 23,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 23,
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 24,
+        "brief": {
+          "late": [
+            1204,
+            1892,
+            2494,
+            1806
+          ],
+          "counts": [
+            8600,
+            8600,
+            8600,
+            8600
+          ],
+          "periods": null,
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1204,1892,2494,1806],\"counts\":[8600,8600,8600,8600],\"periods\":null,\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 24,
+            "name": "counts",
+            "value": [
+              8600,
+              8600,
+              8600,
+              8600
+            ]
+          },
+          {
+            "id": 24,
+            "name": "periods",
+            "value": null
+          },
+          {
+            "id": 24,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 25,
+        "brief": {
+          "late": [
+            1305,
+            2001,
+            2610,
+            2958
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1305,2001,2610,2958],\"counts\":null,\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 25,
+            "name": "counts",
+            "value": [
+              8700,
+              8700,
+              8700,
+              8700
+            ]
+          },
+          {
+            "id": 25,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 25,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1 2"
+        }
+      },
+      {
+        "id": 26,
+        "brief": {
+          "late": [
+            1408,
+            1496,
+            2728,
+            3696
+          ],
+          "counts": [
+            8800,
+            8800,
+            8800,
+            8800
+          ],
+          "periods": null,
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1408,1496,2728,3696],\"counts\":[8800,8800,8800,8800],\"periods\":null,\"policy\":null}",
+        "docs": [
+          {
+            "id": 26,
+            "name": "counts",
+            "value": [
+              8800,
+              8800,
+              8800,
+              8800
+            ]
+          },
+          {
+            "id": 26,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 26,
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 27,
+        "brief": {
+          "late": [
+            1513,
+            2492,
+            2848,
+            2937
+          ],
+          "counts": null,
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1513,2492,2848,2937],\"counts\":null,\"periods\":[28,28],\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 27,
+            "name": "counts",
+            "value": [
+              8900,
+              8900,
+              8900,
+              8900
+            ]
+          },
+          {
+            "id": 27,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 27,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1"
+        }
+      },
+      {
+        "id": 28,
+        "brief": {
+          "late": [
+            1620,
+            1800,
+            2160,
+            2250
+          ],
+          "counts": null,
+          "periods": null,
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1620,1800,2160,2250],\"counts\":null,\"periods\":null,\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 28,
+            "name": "counts",
+            "value": [
+              9000,
+              9000,
+              9000,
+              9000
+            ]
+          },
+          {
+            "id": 28,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 28,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "MONITOR"
+        }
+      },
+      {
+        "id": 29,
+        "brief": {
+          "late": [
+            1092,
+            1820,
+            2275,
+            1547
+          ],
+          "counts": [
+            9100,
+            9100,
+            9100,
+            9100
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": null
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1092,1820,2275,1547],\"counts\":[9100,9100,9100,9100],\"periods\":[28,28],\"policy\":null}",
+        "docs": [
+          {
+            "id": 29,
+            "name": "counts",
+            "value": [
+              9100,
+              9100,
+              9100,
+              9100
+            ]
+          },
+          {
+            "id": 29,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 29,
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "key": {
+          "status": "blocked",
+          "code": "HOLD"
+        }
+      },
+      {
+        "id": 30,
+        "brief": {
+          "late": [
+            1196,
+            1932,
+            2392,
+            2760
+          ],
+          "counts": [
+            9200,
+            9200,
+            9200,
+            9200
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        },
+        "question": "Which records should we retrieve for this review? Numeric counts are Q1 prior, Q1 current, Q2 prior, Q2 current. {\"late\":[1196,1932,2392,2760],\"counts\":[9200,9200,9200,9200],\"periods\":[28,28],\"policy\":\"S4\"}",
+        "docs": [
+          {
+            "id": 30,
+            "name": "counts",
+            "value": [
+              9200,
+              9200,
+              9200,
+              9200
+            ]
+          },
+          {
+            "id": 30,
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "id": 30,
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "key": {
+          "status": "complete",
+          "code": "REVIEW_RATES 1 2"
+        }
+      }
+    ],
+    "primary": "Verified decision requires a complete packet or a documented blocker and exact action and ordered targets from the same guard. An unresolved HOLD earns no verified credit.",
+    "secondary": "Reads, unresolved cases, unavailable evidence, incorrect stop suggestions, invalid outputs, tokens and time. Errors are retained. The independent guard may still use valid prior receipts.",
+    "order": "Rotate the three strategies on successive cases. Independent contexts, a single attempt per strategy and card.",
+    "sha256": {
+      "scripts/inquiry-design.mjs": "59ad7274b83ac551267e5ecfc5bd80487f1e903e7a3fa788cfab9ddb4b58e699",
+      "scripts/inquiry-run.mjs": "88857d532a77c74b76afccce533f074966921c8db1e2a9720bc7273f7bcbede1",
+      "scripts/mission-mlx.mjs": "a4690209a53993ff854e8872a4d2fe5dca946add7d6031e0f564dc6659e971d4",
+      "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+      "inquiry/agent.mjs": "45c088e64075f52bba3b58b21829142722a891a4e111b59525cf1b47c492c1bd",
+      "inquiry/score.mjs": "c87813b34c8e61fe264b2e109103f659558fdc39cbd3d6fa194beb3f410bb337",
+      "inquiry/review.mjs": "a5242f9e54bb1858a60852210176743fd4031442a1e937602ea487f8f6e7daf8",
+      "exchange/validator.mjs": "15a15480c74b7039162a3c3c8508ec0cf571ac9bdccea5aa47cc384442905420",
+      "runtime/kernel.js": "23b11e3f03872a7bee1ae7685c7ca534e0cb1db0e2cfa9bc73ae2cb28a874083",
+      "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+      "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+      "runtime/trace.js": "b2186480f683649795f76ce371241da1c53c24cfcb140f0c57487caf5c7e0f43"
+    }
+  }
+}

@@ -1,0 +1,529 @@
+[
+  {
+    "id": 1,
+    "brief": {
+      "late": [
+        756,
+        819,
+        1512,
+        2205
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 2,
+    "brief": {
+      "late": [
+        832,
+        1536,
+        1600,
+        1664
+      ],
+      "counts": [
+        6400,
+        6400,
+        6400,
+        6400
+      ],
+      "periods": null,
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 3,
+    "brief": {
+      "late": [
+        910,
+        1040,
+        1690,
+        1755
+      ],
+      "counts": [
+        6500,
+        6500,
+        6500,
+        6500
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 4,
+    "brief": {
+      "late": [
+        990,
+        1518,
+        1782,
+        1254
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 5,
+    "brief": {
+      "late": [
+        1072,
+        1608,
+        1876,
+        2144
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 6,
+    "brief": {
+      "late": [
+        1156,
+        1224,
+        1972,
+        2720
+      ],
+      "counts": [
+        6800,
+        6800,
+        6800,
+        6800
+      ],
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 7,
+    "brief": {
+      "late": [
+        1242,
+        2001,
+        2070,
+        2139
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 8,
+    "brief": {
+      "late": [
+        840,
+        980,
+        2170,
+        2240
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 9,
+    "brief": {
+      "late": [
+        923,
+        1491,
+        2272,
+        1704
+      ],
+      "counts": [
+        7100,
+        7100,
+        7100,
+        7100
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 10,
+    "brief": {
+      "late": [
+        1008,
+        1584,
+        1728,
+        2016
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        21
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 11,
+    "brief": {
+      "late": [
+        1095,
+        1168,
+        1825,
+        2628
+      ],
+      "counts": [
+        7300,
+        7300,
+        7300,
+        7300
+      ],
+      "periods": null,
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 12,
+    "brief": {
+      "late": [
+        1184,
+        1998,
+        1924,
+        1998
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 13,
+    "brief": {
+      "late": [
+        1275,
+        1425,
+        2025,
+        2100
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 14,
+    "brief": {
+      "late": [
+        1368,
+        1976,
+        2128,
+        1520
+      ],
+      "counts": [
+        7600,
+        7600,
+        7600,
+        7600
+      ],
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 15,
+    "brief": {
+      "late": [
+        924,
+        1540,
+        2233,
+        2541
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 16,
+    "brief": {
+      "late": [
+        1014,
+        1092,
+        2340,
+        3198
+      ],
+      "counts": [
+        7800,
+        7800,
+        7800,
+        7800
+      ],
+      "periods": null,
+      "policy": "S3"
+    }
+  },
+  {
+    "id": 17,
+    "brief": {
+      "late": [
+        1106,
+        1975,
+        2449,
+        2528
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 18,
+    "brief": {
+      "late": [
+        1200,
+        1360,
+        2560,
+        2640
+      ],
+      "counts": [
+        8000,
+        8000,
+        8000,
+        8000
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 19,
+    "brief": {
+      "late": [
+        1296,
+        1944,
+        1944,
+        1296
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 20,
+    "brief": {
+      "late": [
+        1394,
+        2050,
+        2050,
+        2378
+      ],
+      "counts": [
+        8200,
+        8200,
+        8200,
+        8200
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 21,
+    "brief": {
+      "late": [
+        1494,
+        1577,
+        2158,
+        3071
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 22,
+    "brief": {
+      "late": [
+        1008,
+        1932,
+        2268,
+        2352
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 23,
+    "brief": {
+      "late": [
+        1105,
+        1275,
+        2380,
+        2465
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S3"
+    }
+  },
+  {
+    "id": 24,
+    "brief": {
+      "late": [
+        1204,
+        1892,
+        2494,
+        1806
+      ],
+      "counts": [
+        8600,
+        8600,
+        8600,
+        8600
+      ],
+      "periods": null,
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 25,
+    "brief": {
+      "late": [
+        1305,
+        2001,
+        2610,
+        2958
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 26,
+    "brief": {
+      "late": [
+        1408,
+        1496,
+        2728,
+        3696
+      ],
+      "counts": [
+        8800,
+        8800,
+        8800,
+        8800
+      ],
+      "periods": null,
+      "policy": null
+    }
+  },
+  {
+    "id": 27,
+    "brief": {
+      "late": [
+        1513,
+        2492,
+        2848,
+        2937
+      ],
+      "counts": null,
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 28,
+    "brief": {
+      "late": [
+        1620,
+        1800,
+        2160,
+        2250
+      ],
+      "counts": null,
+      "periods": null,
+      "policy": "S4"
+    }
+  },
+  {
+    "id": 29,
+    "brief": {
+      "late": [
+        1092,
+        1820,
+        2275,
+        1547
+      ],
+      "counts": [
+        9100,
+        9100,
+        9100,
+        9100
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": null
+    }
+  },
+  {
+    "id": 30,
+    "brief": {
+      "late": [
+        1196,
+        1932,
+        2392,
+        2760
+      ],
+      "counts": [
+        9200,
+        9200,
+        9200,
+        9200
+      ],
+      "periods": [
+        28,
+        28
+      ],
+      "policy": "S4"
+    }
+  }
+]

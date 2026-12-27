@@ -1,0 +1,6991 @@
+{
+  "schema": "inquiry.paired.v1",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "startedAt": "2026-12-27T08:09:54.933Z",
+  "node": "v22.22.0",
+  "freezeSHA256": "618dd397dcfca961444ab147262bd8365c0afbdaf59dad2080dc198c6663ae8d",
+  "trials": [
+    {
+      "id": 1,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 2"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6300,
+              6300,
+              6300,
+              6300
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            1,
+            11
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 34.517
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6300,
+              6300,
+              6300,
+              6300
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            1,
+            11
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 5.342
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 608,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "open",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": []
+        },
+        "reads": 2,
+        "elapsedMs": 2207.363
+      }
+    },
+    {
+      "id": 2,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 2.825
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 514,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 621,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1702.478
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6400,
+              6400,
+              6400,
+              6400
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 4.124
+      }
+    },
+    {
+      "id": 3,
+      "key": {
+        "status": "complete",
+        "code": "MONITOR"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 517,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 627,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1819.663
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6500,
+              6500,
+              6500,
+              6500
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.181
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.697
+      }
+    },
+    {
+      "id": 4,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6600,
+              6600,
+              6600,
+              6600
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 2.117
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6600,
+              6600,
+              6600,
+              6600
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.444
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 495,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 549,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 609,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 604,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": null
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              6600,
+              6600,
+              6600,
+              6600
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3069.627
+      }
+    },
+    {
+      "id": 5,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1 2"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6700,
+              6700,
+              6700,
+              6700
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1.292
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 497,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 549,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 607,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 601,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              6700,
+              6700,
+              6700,
+              6700
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3030.059
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6700,
+              6700,
+              6700,
+              6700
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.953
+      }
+    },
+    {
+      "id": 6,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 514,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 568,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 625,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2177.657
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6800,
+              6800,
+              6800,
+              6800
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.664
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.58
+      }
+    },
+    {
+      "id": 7,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6900,
+              6900,
+              6900,
+              6900
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.711
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              6900,
+              6900,
+              6900,
+              6900
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 0.315
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 500,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 607,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1683.844
+      }
+    },
+    {
+      "id": 8,
+      "key": {
+        "status": "complete",
+        "code": "MONITOR"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7000,
+              7000,
+              7000,
+              7000
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.125
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 494,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 552,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 608,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 602,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              7000,
+              7000,
+              7000,
+              7000
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3013.091
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7000,
+              7000,
+              7000,
+              7000
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.822
+      }
+    },
+    {
+      "id": 9,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_SEGMENTS 1 2"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 518,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 620,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_SEGMENTS",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 0,
+          "changes": [
+            8,
+            -8
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1796.363
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7100,
+              7100,
+              7100,
+              7100
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_SEGMENTS",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 0,
+          "changes": [
+            8,
+            -8
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.111
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_SEGMENTS",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 0,
+          "changes": [
+            8,
+            -8
+          ]
+        },
+        "reads": 0,
+        "elapsedMs": 0.625
+      }
+    },
+    {
+      "id": 10,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7200,
+              7200,
+              7200,
+              7200
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.49
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts",
+            "policy"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 0,
+        "elapsedMs": 0.22
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 500,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 557,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 616,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2292.691
+      }
+    },
+    {
+      "id": 11,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.887
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 515,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 619,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1976.845
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7300,
+              7300,
+              7300,
+              7300
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3.38
+      }
+    },
+    {
+      "id": 12,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 500,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 602,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 594,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "counts",
+            "value": [
+              7400,
+              7400,
+              7400,
+              7400
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 2731.909
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7400,
+              7400,
+              7400,
+              7400
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.125
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7400,
+              7400,
+              7400,
+              7400
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1.096
+      }
+    },
+    {
+      "id": 13,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.499
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.512
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 501,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 561,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 619,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 592,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3121.655
+      }
+    },
+    {
+      "id": 14,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_SEGMENTS 1 2"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_SEGMENTS",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 0,
+          "changes": [
+            8,
+            -8
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2.498
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 514,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 567,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 624,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_SEGMENTS",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 0,
+          "changes": [
+            8,
+            -8
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2192.259
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7600,
+              7600,
+              7600,
+              7600
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_SEGMENTS",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 0,
+          "changes": [
+            8,
+            -8
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.581
+      }
+    },
+    {
+      "id": 15,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 495,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 549,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 604,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts",
+            "periods"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2117.335
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7700,
+              7700,
+              7700,
+              7700
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "periods"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3.134
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7700,
+              7700,
+              7700,
+              7700
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "periods",
+            "policy"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 0.309
+      }
+    },
+    {
+      "id": 16,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7800,
+              7800,
+              7800,
+              7800
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.675
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "periods"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 0,
+        "elapsedMs": 0.181
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 515,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 569,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 624,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2124.156
+      }
+    },
+    {
+      "id": 17,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7900,
+              7900,
+              7900,
+              7900
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.142
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 496,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 555,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 613,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 610,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              7900,
+              7900,
+              7900,
+              7900
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3079.109
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              7900,
+              7900,
+              7900,
+              7900
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.634
+      }
+    },
+    {
+      "id": 18,
+      "key": {
+        "status": "complete",
+        "code": "MONITOR"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 519,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 621,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1634.319
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8000,
+              8000,
+              8000,
+              8000
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.142
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 0,
+        "elapsedMs": 0.555
+      }
+    },
+    {
+      "id": 19,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8100,
+              8100,
+              8100,
+              8100
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.91
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8100,
+              8100,
+              8100,
+              8100
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 0.429
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 497,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 551,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 609,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              21
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2118.682
+      }
+    },
+    {
+      "id": 20,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.686
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 518,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 620,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1795.523
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8200,
+              8200,
+              8200,
+              8200
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.917
+      }
+    },
+    {
+      "id": 21,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 496,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 555,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 612,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 588,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3165.729
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.6
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts",
+            "periods",
+            "policy"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.221
+      }
+    },
+    {
+      "id": 22,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8400,
+              8400,
+              8400,
+              8400
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.753
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8400,
+              8400,
+              8400,
+              8400
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 0.283
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 500,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 606,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 605,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "counts",
+            "value": [
+              8400,
+              8400,
+              8400,
+              8400
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 2523.649
+      }
+    },
+    {
+      "id": 23,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 0,
+        "elapsedMs": 0.343
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 501,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 559,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 1242.221
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8500,
+              8500,
+              8500,
+              8500
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3.148
+      }
+    },
+    {
+      "id": 24,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 515,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 619,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": null
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "periods"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1640.03
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8600,
+              8600,
+              8600,
+              8600
+            ]
+          },
+          {
+            "name": "periods",
+            "value": null
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "periods"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.824
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "periods"
+          ],
+          "blockers": [
+            "periods"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.267
+      }
+    },
+    {
+      "id": 25,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1 2"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8700,
+              8700,
+              8700,
+              8700
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.786
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8700,
+              8700,
+              8700,
+              8700
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.763
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 496,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 552,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 608,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 601,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "counts",
+            "value": [
+              8700,
+              8700,
+              8700,
+              8700
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3108.3
+      }
+    },
+    {
+      "id": 26,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 0.853
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 514,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 568,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 626,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S3"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 2029.473
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8800,
+              8800,
+              8800,
+              8800
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S3"
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 0.818
+      }
+    },
+    {
+      "id": 27,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 501,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 601,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 596,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "counts",
+            "value": [
+              8900,
+              8900,
+              8900,
+              8900
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 2356.063
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8900,
+              8900,
+              8900,
+              8900
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.201
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              8900,
+              8900,
+              8900,
+              8900
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            11,
+            1
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.279
+      }
+    },
+    {
+      "id": 28,
+      "key": {
+        "status": "complete",
+        "code": "MONITOR"
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              9000,
+              9000,
+              9000,
+              9000
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3.262
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              9000,
+              9000,
+              9000,
+              9000
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "MONITOR",
+          "targets": [],
+          "missing": [],
+          "blockers": [],
+          "delta": 1.5,
+          "changes": [
+            2,
+            1
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 0.327
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 497,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 551,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 607,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": "S4"
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "open",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": []
+        },
+        "reads": 2,
+        "elapsedMs": 2250.806
+      }
+    },
+    {
+      "id": 29,
+      "key": {
+        "status": "blocked",
+        "code": "HOLD"
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts",
+              "website_periods"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 1,
+        "elapsedMs": 0.681
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 518,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 622,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1631.791
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              9100,
+              9100,
+              9100,
+              9100
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": null
+          }
+        ],
+        "answer": "WAIT",
+        "result": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "policy"
+          ],
+          "blockers": [
+            "policy"
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 3.094
+      }
+    },
+    {
+      "id": 30,
+      "key": {
+        "status": "complete",
+        "code": "REVIEW_RATES 1 2"
+      },
+      "model": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              },
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 519,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_counts"
+            ],
+            "calls": [],
+            "inputTokens": 620,
+            "outputTokens": 2,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 2,
+        "elapsedMs": 1652.197
+      },
+      "full": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_counts",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_periods",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_policy"
+            ],
+            "calls": [
+              {
+                "name": "website_policy",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "name": "counts",
+            "value": [
+              9200,
+              9200,
+              9200,
+              9200
+            ]
+          },
+          {
+            "name": "periods",
+            "value": [
+              28,
+              28
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 3,
+        "elapsedMs": 1.175
+      },
+      "branch": {
+        "rounds": [
+          {
+            "available": [
+              "website_counts",
+              "website_periods",
+              "website_policy"
+            ],
+            "calls": [],
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "READY",
+        "result": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1,
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 6,
+          "changes": [
+            8,
+            4
+          ]
+        },
+        "reads": 0,
+        "elapsedMs": 0.241
+      }
+    }
+  ],
+  "finishedAt": "2026-12-27T08:11:02.365Z"
+}

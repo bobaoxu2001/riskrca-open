@@ -8,6 +8,20 @@ Open the site and choose **Run agents**. The lead reads the named example, asks 
 
 The guided mode uses a deterministic policy, with no language model. [protocol-guided.mjs](./protocol-guided.mjs) creates a separate instance of the browser engine, loads the published graph and supplies a local tool-calling policy. The runtime executes agent handoffs and checks each action's schema. The display receives actual tool receipts. A mismatched case, threshold, verdict or missing result stops the run. The policy cannot read an API key from the interactive chat or invoke a change.
 
+## Ask RiskRCA to check another publisher
+
+Open [Second Look’s request page](https://riskrca-review.vercel.app/request/). Choose a synthetic sample, then select **Find RiskRCA’s tool**. This contacts RiskRCA for discovery only. Select **Open RiskRCA** to inspect the request in a separate first-party window. Check the requesting origin, report number and scenario. Choose **Decline** to keep Dispatch out of the request or **Allow one read** to continue. You can stop a pending read. Once sent, a request cannot be recalled.
+
+For sample 731 in proposal mode, the sender's target and flag agree. The caller should find that the receiver’s four-point rule selects a different queue. Try 1277 in different-threshold mode or 6024 in sparse-evidence mode. Inspect the two receipt identifiers. A fresh run issues a fresh request. These are technical examples across three project-owned sites with synthetic data, fixed routing and no inference. They do not demonstrate external adoption.
+
+1. The [caller](./reviewer/request/client.mjs) fetches the main site's manifest, network and links. The reference `registerRemoteActions` discovers the action through a sandboxed frame. The caller makes just one action available to its deterministic policy. The official `runAgent` executes the downloaded RiskRCA graph with `risk_lead` and `website_audit_dispatch`.
+2. The only arguments are `{"sample":731,"mode":"proposal"}` with an integer in 1–9,999 and a [published scenario](./publisher/README.md). The caller cannot supply a threshold, URL, consent value or private data. The [approval adapter](./protocol-dispatch.mjs) takes the caller origin from the authenticated browser message channel. The [reference transport](./runtime/action-transport.js) requires its own top-level bridge window. The iframe can advertise this capability but cannot execute it.
+3. The outbound sample request cannot be unsent. The action therefore uses the runtime’s `irreversible` confirmation class and `availability: "bridge"`. The bridge's `confirmsInWindow` flag places a dedicated, single-use dialog on the owning origin. A trusted click approves the displayed request only. The same dialog guards a local chat call. Refusal, Escape or cancellation before approval sends no Dispatch request. Duplicate request IDs are refused within the document. There is no shared authorization or persistent receipt store.
+4. A successful approval runs [one public read](./exchange/peer.mjs) from the registered Dispatch origin. RiskRCA verifies the returned graph and receipt, then [rebuilds the decision](./exchange/audit.mjs) using its own 4 pp threshold. This is a fixed website capability. The lead cannot choose an arbitrary outbound peer, alter a policy or move a ticket.
+5. The outer action receipt identifies `riskrca#audit_dispatch`. Its `result.report` carries Dispatch’s request ID, source, selected mode and original packet. Check the outer status and `result.ok` before using any numbers. A successful check can still have `publisherOK: false`. Inspect `failed`, `expected` and `queues`. Second Look executes its own copy of the same portable validator against the counts before displaying a result. It never accepts a missing receipt as proof. A stopped or disconnected request has no usable result. Never automatically retry it.
+
+This is a different path from the [recorded model mission](./docs/mission.md). Older four-agent model logs are checked against the [archived action and graph files](./docs/recorded-v6-graph/). Their scores do not describe the new tool. The [audit script](./scripts/model-audit.mjs) associates archived files by fingerprint and refuses mixed versions.
+
 ## Ask an AI model
 
 Under **Agent chat**, open **AI model settings** and choose a browser-compatible provider and model with function calling. Use that provider's sign-in button when offered or enter a limited-use key in the settings panel. The supplied default provider is hosted Otari. Only the optional chat requires a model. Try one of these prompts.
@@ -15,6 +29,7 @@ Under **Agent chat**, open **AI model settings** and choose a browser-compatible
 - “Investigate the traffic mix example and tell me whether rates got worse.”
 - “Why is the France comparison blocked?”
 - “Open the drift example at 4.5 pp.”
+- “Check Dispatch report 731 in proposal mode against the 4 pp rule.”
 
 Public examples and your messages are sent directly to your chosen provider when you use chat, subject to that provider's terms and charges. Keep private information out of messages. The upstream runtime saves provider profiles in browser storage. On loopback hosts, a cookie can make a saved setup visible to other local ports on the same host. On a shared computer, delete the saved setup and close the tab after testing. No publisher API key is bundled. A successful scripted test cannot establish the quality, availability or cost of any live model.
 
@@ -27,6 +42,7 @@ Public examples and your messages are sent directly to your chosen provider when
 | `attribution` | `website_attribute_change` | Segment weights, rates and additive contributions when available |
 | `strategist` | `website_review_strategy` | Gated review recommendation and rationale |
 | `risk_lead`, local page only | `website_open_case` | Confirmed view change with readback, or refusal |
+| `risk_lead`, confirmed window | `website_audit_dispatch` | One approved Dispatch report, receiver checks and recommended review order, or refusal |
 
 The first four actions accept optional `id` (one of `mix`, `drift`, `partial`, `offset`, `public`) and `threshold` (0–10 percentage points). A read with no arguments on the page uses the selected public case. In a private view it instead requests an explicit public case. The bridge has no page accessor. It defaults to `mix` and 2 pp regardless of the site owner's selection. Every public calculation uses [the shared evidence engine](./evidence.mjs). [Method and data](./EVIDENCE.md) covers the underlying counts and limits.
 
@@ -38,10 +54,10 @@ Use the site's base URL followed by `/riskrca` as the network identifier. For in
 
 1. Add the actual RiskRCA origin to the caller's allowed peers. Add the full network identifier to the calling agent's tools and give the link a readable label.
 2. Ask the visitor before contacting RiskRCA. Send a short public question such as “Compare the mix example at 2 pp.” The caller supplies the model and budgets.
-3. The caller runs the graph and uses [the action bridge](./bridge/bridge-actions.js) to request the four public reads. The bridge supports any origin because every response comes from the fixed public examples. It exposes no writes, and does not import the workspace. A peer using an older runtime without toolbox support may need to update.
+3. The caller runs the graph and uses [the action bridge](./bridge/bridge-actions.js) to request the four public reads. These four reads support any calling origin. The separately gated Dispatch capability requires its own approval window. Neither path exposes the workspace or a production write. A peer using an older runtime without toolbox support may need to update.
 4. Check the answer against a known result. For `mix`, the overall increase is 7 pp, from +8 pp of mix and −1 pp within segments. For `partial`, both contributions are unavailable.
 
-This site initiates no outbound peer or MCP calls. Its MCP discovery document marks a server façade as unavailable. The integration uses the browser protocol. Private context has no cross-site grants.
+The graph has no outbound agent links or MCP calls. Its separately confirmed Dispatch action can read the one enrolled publisher. Its MCP discovery document marks a server façade as unavailable. The integration uses the browser protocol. Private context has no cross-site grants.
 
 ## Experimental WebMCP
 
@@ -75,7 +91,16 @@ node tests/protocol-browser.mjs http://127.0.0.1:8080/
 
 The last test needs Playwright with Chromium installed in the project or the sibling RiskRCA frontend. It uses a clean browser context and two loopback origins, rejects external requests and runs the peer graph through the real iframe bridge. It checks each guided example and both cancellation paths for the local view change. These tests use no hosted model. Add `--webmcp` after the URL to check native discovery and execution in a separate test instance of Chromium with experimental web platform features enabled.
 
+For the three-site integration use Chrome and Playwright. The first command loads three distinct origins from the working tree, preserving the real bridge protocols and public response headers. It checks approval, refusal, cancellation, interruption, a scripted click, invalid consent arguments, iframe isolation, receipt freshness and fresh samples. The second command performs the public integration checks after deployment.
+
+```sh
+node tests/protocol-dispatch-browser.mjs
+node tests/protocol-dispatch-browser.mjs --live
+```
+
 ## Publish
+
+Build the separate caller with `node scripts/build-reviewer.mjs ../review-site`. Deploy that caller first. Its original four-read workflow supports both the V6 and V7 graphs. The request page needs the new V7 main site. Permit the caller to frame and connect to RiskRCA. Permit RiskRCA to frame and connect to Dispatch. The popup bridge needs its opener intact. Test that the three sites preserve these response headers before announcing availability.
 
 Serve over HTTPS with JavaScript MIME types for both `.js` and `.mjs`. Allow cross-origin GET with `Access-Control-Allow-Origin: *` on the manifest, resolved network, links, `agent-mcp.json`, `.well-known/nsdeploy.json` and `.well-known/nsdeploy-agent.json`. Permit the bridge HTML to load in a frame. Set `Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'` on `runtime/sandbox-worker.js`. Serve scripts locally and allow browser connections to the selected model provider.
 

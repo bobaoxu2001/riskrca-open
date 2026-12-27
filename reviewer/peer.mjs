@@ -18,6 +18,7 @@ const READS = Object.freeze({
 });
 const TOOLS = Object.values(READS);
 const AGENTS = Object.keys(READS);
+const DISPATCH = "website_audit_dispatch";
 const LOCAL_CHANGE = "website_open_case";
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
 const sameNames = (actual, allowed) => Array.isArray(actual) && actual.length === allowed.length
@@ -47,10 +48,13 @@ async function discover(origin, signal) {
   const manifest = await readJSON(folder + "/agent-manifest.json", signal);
   const matches = manifest.networks?.filter(n => n.name === name);
   const entry = matches?.[0];
+  // A V7 graph adds a separately authorized popup action. This caller never
+  // registers it, invokes it or changes its original four-read policy.
+  const extra = manifest.actions?.agentTools?.includes("audit_dispatch") ? [DISPATCH] : [];
   if (matches?.length !== 1 || entry.front_man !== LEAD || manifest.actions?.version !== 1
       || manifest.coded_tools || manifest.allowed_peers?.length
       || manifest.peer_policy?.mode !== "closed"
-      || !sameNames(manifest.actions.agentTools?.map(n => "website_" + n), [...TOOLS, LOCAL_CHANGE])) {
+      || !sameNames(manifest.actions.agentTools?.map(n => "website_" + n), [...TOOLS, LOCAL_CHANGE, ...extra])) {
     fail("RiskRCA published a different agent or capability set.");
   }
   const networkURL = sameOriginAsset(folder, entry.hocon);
@@ -66,33 +70,40 @@ async function discover(origin, signal) {
   const validation = validateNetwork(network);
   if (validation.errors.length || validation.externals.length || validation.mcps.length
       || network.findFrontMan() !== LEAD || network.linkSlots.size || Object.keys(network.links).length
-      || !sameNames(network.config.tools.map(t=>t.name), [...AGENTS, ...TOOLS, LOCAL_CHANGE])) {
+      || !sameNames(network.config.tools.map(t=>t.name), [...AGENTS, ...TOOLS, LOCAL_CHANGE, ...extra])) {
     fail("The RiskRCA graph failed local validation.");
   }
   // The graph names its page-local view switch, but a peer cannot call it.
   for (const agent of AGENTS) {
-    const expected = agent === LEAD ? [READS[agent], ...AGENTS.slice(1), LOCAL_CHANGE] : [READS[agent]];
+    const expected = agent === LEAD ? [READS[agent], ...AGENTS.slice(1), LOCAL_CHANGE, ...extra] : [READS[agent]];
     if (network.classifyTool(agent).kind !== "agent" || !sameNames(network.getAgentSpec(agent).tools, expected)) {
       fail("Unexpected delegation or tool in the published graph.");
     }
   }
-  for (const tool of [...TOOLS, LOCAL_CHANGE]) {
+  for (const tool of [...TOOLS, LOCAL_CHANGE, ...extra]) {
     const {kind,spec} = network.classifyTool(tool);
     if (kind !== "toolbox" || spec.toolbox !== tool || spec.args || spec.class) fail("Unexpected executable capability.");
   }
-  return {network, manifest, bridgeURL, key};
+  return {network, manifest, bridgeURL, key, extra};
 }
 
-async function bridgeActions(client, origin, signal) {
+async function bridgeActions(client, origin, signal, extra) {
   // Use one sandboxed frame. No window fallback, authentication or remote writes.
   await client.connect(false, signal);
   signal.throwIfAborted();
   const catalog = await client.request("catalog");
-  if (!Array.isArray(catalog) || !sameNames(catalog.map(t=>"website_" + t.name), TOOLS)) {
+  if (!Array.isArray(catalog) || !sameNames(catalog.map(t=>"website_" + t.name), [...TOOLS, ...extra])) {
     fail("The RiskRCA bridge did not offer exactly four public reads.");
   }
   const registry = new ActionRegistry();
   for (const item of catalog) {
+    if (item.name === "audit_dispatch") {
+      if (item.effect !== "irreversible" || item.availability !== "bridge" ||
+          item.slyData?.reads?.length || item.slyData?.writes?.length ||
+          !sameNames(Object.keys(item.inputSchema?.properties ?? {}), ["sample","mode"]) ||
+          item.inputSchema?.additionalProperties !== false) fail("Unexpected protected read definition.");
+      continue;
+    }
     if (item.effect !== "read" || item.availability !== "bridge" ||
         item.slyData?.reads?.length || item.slyData?.writes?.length ||
         !sameNames(Object.keys(item.inputSchema?.properties ?? {}), ["id","threshold"]) ||
@@ -181,10 +192,10 @@ export async function runPeer({id, threshold = 2, consent, onStep = () => {},
   const active = controller.signal;
   let client;
   async function collect() {
-    const {network, manifest, bridgeURL, key} = await discover(origin, active);
+    const {network, manifest, bridgeURL, key, extra} = await discover(origin, active);
     active.throwIfAborted();
     client = new ActionBridgeClient(bridgeURL, "RiskRCA");
-    const actions = await bridgeActions(client, origin, active);
+    const actions = await bridgeActions(client, origin, active, extra);
     const trace = new TraceBus();
     const steps = [];
     const llm = makeRouter({origin,id,threshold,onStep,signal:active,trace,steps});

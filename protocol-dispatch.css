@@ -1,0 +1,14 @@
+@font-face{font-family:DispatchDM;src:url(./fonts/dm-sans.woff2)}
+@font-face{font-family:DispatchSerif;src:url(./fonts/source-serif-4.woff2)}
+#dispatch-permission{box-sizing:border-box;font:16px/1.45 DispatchDM,system-ui;color:#173c31;background:#fff;border:1px solid #c4d6ce;border-radius:18px;width:min(92vw,530px);max-width:none;max-height:92dvh;margin:auto;padding:clamp(16px,4vw,28px)}
+#dispatch-permission::backdrop{background:rgba(13,46,36,.6)}
+#dispatch-permission small{font:600 12px/1.3 monospace;letter-spacing:1px;color:#3d6959;text-transform:uppercase}
+#dispatch-permission h1{font:600 clamp(25px,6vw,34px)/1.1 DispatchSerif,Georgia;letter-spacing:-1px;margin:10px 0;outline:none}
+#dispatch-permission strong{display:block;background:#e7f2eb;font-weight:700;padding:14px 16px;border-radius:10px}
+#dispatch-permission p{color:#39594e;overflow-wrap:anywhere;font:inherit;margin:13px 0}
+#dispatch-permission #dispatch-note{font-size:14px}
+#dispatch-permission div{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#dispatch-permission button{border-radius:9px;background:white;color:#164735;padding:12px 18px;border:1px solid #9bb7ac;font:650 15px DispatchDM,system-ui;cursor:pointer}
+#dispatch-permission button:first-child{background:#164735;color:white;border-color:#164735}
+#dispatch-permission button:focus-visible{outline:3px solid #377b61;outline-offset:3px}
+#dispatch-permission button[hidden]{display:none}

@@ -77,8 +77,9 @@ try {
       resultOrigins: engine.trace.events.filter(e=>e.kind==="agent_result").map(e=>e.origin),
     };
   }, base.origin);
-  assert.equal(bridged.reads.length,4);
-  assert.ok(bridged.reads.every(([,effect])=>effect === "read"));
+  assert.equal(bridged.reads.length,5);
+  assert.equal(bridged.reads.filter(([,effect])=>effect==="read").length,4);
+  assert.deepEqual(bridged.reads.find(([name])=>name==="audit_dispatch"),["audit_dispatch","irreversible"]);
   assert.deepEqual(bridged.steps,["website_inspect_case","website_verify_evidence","website_attribute_change","website_review_strategy"]);
   assert.match(bridged.text,/\+8\.00 pp/);
   assert.deepEqual(bridged.slyData,{});
@@ -129,6 +130,19 @@ try {
   assert.deepEqual(local.outcomes,[[4,"MIX_SHIFT"],[4,"RATE_SHIFT"],[3,"INSUFFICIENT"],[4,"MONITOR"],[4,"RATE_SHIFT"]]);
   console.log("PASS · Guided policy ran all five cases without a provider, skipping incomplete attribution");
 
+  const dispatch=()=>page.evaluate(async()=>{
+    const e=window.__nsweb.engine;
+    const scope={base:e.top.base,network:"riskrca"};
+    const action=e.actions.catalog(scope).find(a=>a.name==="audit_dispatch");
+    const plan=e.actions.prepare({kind:"action",action:action.ref,arguments:{sample:731,mode:"proposal"}});
+    return (await e.actions.execute(plan,e.onActionConfirm,"dispatch-test"))?.[0]?.result;
+  });
+  const denied=dispatch();
+  await page.click("#dispatch-decline");
+  assert.equal((await denied).reason,"declined");
+  assert.equal((await dispatch()).reason,"duplicate_or_busy");
+  assert.equal(await page.locator("#dispatch-permission").count(),0);
+  console.log("PASS · Dispatch declined and a repeated ID stopped without a new request");
   for (const choice of ["Keep current case","Escape","Switch case"]) {
     const pending = page.evaluate(async () => {
       const e = window.__nsweb.engine;

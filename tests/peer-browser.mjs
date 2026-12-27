@@ -17,7 +17,7 @@ const servers = [];
 const root = new URL("../", import.meta.url);
 const publicFiles = new Set(["agent-manifest.json","riskrca.network.json","links.json"]);
 const peerFiles = new Set([...publicFiles, "bridge/action-bridge.html","bridge/agent-manifest.json",
-  "bridge/bridge-actions.js","protocol-actions.mjs","evidence.mjs","public-data.mjs"]);
+  "bridge/bridge-actions.js","protocol-actions.mjs","protocol-dispatch.mjs","exchange/audit.mjs","exchange/validator.mjs","evidence.mjs","public-data.mjs"]);
 const types = {html:"text/html",json:"application/json",js:"text/javascript",mjs:"text/javascript"};
 let fault = "";
 const serve = async peer => {
@@ -37,7 +37,8 @@ const serve = async peer => {
         return;
       }
       const file = peer && !runtime ? "reviewer/" + path : path;
-      let content = await readFile(new URL(file,root));
+      const archived = fault==="v6" && ["agent-manifest.json","riskrca.network.json","bridge/bridge-actions.js"].includes(file);
+      let content = await readFile(new URL(archived?"docs/recorded-v6-graph/"+file.split("/").at(-1):file,root));
       if (publicFiles.has(path)) res.setHeader("Access-Control-Allow-Origin","*");
       if (fault === "graph" && path === "riskrca.network.json") {
         const network = JSON.parse(content);
@@ -141,6 +142,11 @@ try {
     console.log("PASS · " + origin + " · " + id + " · " + tools.length + " verified read receipts");
   }
   if (!live) {
+    fault="v6";
+    const v6=await run({approve:true});
+    assert.equal(v6.steps.length,4,v6.message);
+    assert.ok(verify(v6.steps,{id:"mix",threshold:2}).peerOK);
+    console.log("PASS · V6 bridge and V7 caller remain compatible");
     for (fault of ["graph","catalog","bridge"]) {
       const response=await run({approve:true,timeoutMs:fault==="bridge"?1000:10000});
       assert.ok(response.error,"Unexpected success with " + fault);

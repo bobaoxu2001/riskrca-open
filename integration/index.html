@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map a service export · RiskRCA</title><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../compare/desk.css"><link rel="stylesheet" href="kit.css">
+<script type="module" src="kit.mjs"></script></head>
+<body>
+<header><div class="wrap"><a class="home" href="../"><img src="../mark.svg" alt="" width="30" height="30">RiskRCA</a><span>Developer kit</span><nav><a href="../compare/">Compare</a><a href="../adopt/">Manual builder</a><a href="https://riskrca-review.vercel.app/#local">Second Look ↗</a></nav></div></header>
+<main class="wrap"><section class="intro"><div><div class="kicker">Local only &nbsp; / &nbsp; No account</div><h1>Can another team check this export?</h1>
+<p>Edit a synthetic CSV or try an unseen example. Nothing you enter is sent to a server.</p></div></section>
+<div class="desk">
+<section class="sheet"><div class="top"><h2>Service desk</h2><button id="new" disabled>New challenge</button></div>
+<p>Each lane is a queue. Breaches count late replies. Keep the number handled per lane constant over both windows.</p>
+<label for="csv">Four aggregate rows · synthetic data only</label>
+<textarea id="csv" rows="6" maxlength="2048" spellcheck="false">lane,window,handled,breaches
+1,prior,6400,768
+2,prior,2800,252
+2,recent,2800,588
+1,recent,6400,960</textarea>
+<label for="queue">Sender flags and assigns</label><select id="queue"><option value="1">Queue 1</option><option value="2">Queue 2</option></select>
+<label for="cutoff">Sender cutoff</label><select id="cutoff"><option value="4">4 percentage points</option><option value="3">3 percentage points</option><option value="5">5 percentage points</option></select>
+<p>The sender proposes a rate shift with one target. The review may find neither queue qualifies or require a different action.</p>
+<button class="dark" id="test" disabled>Verify this claim →</button></section>
+<section class="sheet"><h2>Receiving team</h2><p>Our rule is fixed at 4 percentage points. We also check evidence quality and uncertainty.</p>
+<div id="result" role="status"></div>
+<div class="actions"><button id="save" disabled>Save original ↓</button><button id="fix" disabled>Correct a copy</button><button id="save2" hidden>Save checked copy ↓</button></div>
+<details><summary>Inspect the original V2 packet</summary><pre id="original">Check the claim to see the mapping.</pre></details>
+<p><a href="https://riskrca-review.vercel.app/#local" target="_blank" rel="noopener noreferrer">Open Second Look ↗</a> and choose <b>Require 4 pp and V2</b> before loading your file. No ticket actions are authorized.</p></section>
+</div>
+<section class="sheet kit"><div class="kicker">Node 22+ &nbsp; / &nbsp; No repository checkout</div>
+<h2>Reproduce in an empty directory</h2><p>Download the <a href="map.mjs" download>mapper</a>, <a href="desk.csv" download>example CSV</a>, <a href="prove.mjs" download>checks</a> and the <a href="https://github.com/bobaoxu2001/riskrca-open/releases/download/v6.0.1/riskrca-second-look-2.1.0.tgz">Second Look 2.1.0 package</a>. Inspect the files, then run the commands below. The verifier is unchanged since V6.</p>
+<pre>npm install --offline --ignore-scripts --no-audit --no-fund ./riskrca-second-look-2.1.0.tgz
+node prove.mjs</pre>
+<p>Expected outcome: accept Queue 2, reject Queue 1, verify the correction, stop on policy mismatch and reject invalid counts. This exercise demonstrates technical interoperability. All sites and examples belong to the same project.</p>
+</section></main></body></html>

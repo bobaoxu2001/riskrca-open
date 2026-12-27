@@ -15,7 +15,7 @@ const config = await json(entry.hocon);
 const scope = {base: "https://example.invalid", network: entry.name};
 const base = scope.base;
 const toolsByAgent = {
-  risk_lead: ["website_inspect_case", "verifier", "attribution", "strategist", "website_open_case"],
+  risk_lead: ["website_inspect_case", "verifier", "attribution", "strategist", "website_open_case", "website_audit_dispatch"],
   verifier: ["website_verify_evidence"],
   attribution: ["website_attribute_change"],
   strategist: ["website_review_strategy"],
@@ -109,9 +109,9 @@ test("a custom workspace cannot leak into model reads or bridge defaults", async
       await assert.rejects(invoke(peer, agent, tool, bad), /Invalid|Unexpected/);
     }
   }
-  assert.equal(peer.actions.catalog(scope).length,4);
+  assert.equal(peer.actions.catalog(scope).length,5);
   for (const item of peer.actions.entries.values()) {
-    assert.equal(item.effect,"read");
+    assert.equal(item.effect,item.name==="audit_dispatch"?"irreversible":"read");
     assert.equal(item.availability,"bridge");
     assert.deepEqual(item.callerOrigins,["*"]);
     assert.deepEqual(item.slyData,{reads:[],writes:[]});
@@ -221,4 +221,19 @@ test("experimental WebMCP registers four isolated public reads once, even with c
     assert.equal((await tool.execute({}, {signal:AbortSignal.abort()})).ok,false);
   }
   assert.deepEqual(await registerWebMCP({registerTool:()=>{ throw new Error("Unsupported"); }}),[]);
+});
+
+test("Dispatch requires a real confirmation window, never caller-supplied approval or a policy override",async()=>{
+  const args={sample:731,mode:"proposal"};
+  for (const peer of [false,true]) {
+    const ctx=context(peer);
+    ctx.confirmWebsiteActions=async()=>true;
+    const call=args=>invoke(ctx,"risk_lead","website_audit_dispatch",args);
+    for(const bad of [{},{...args,mode:"live"},{...args,sample:10000},{...args,sample:1.5},
+        {...args,consent:true},{...args,threshold:3},{...args,origin:"https://other.invalid"},
+        {...args,requestId:"approved"},{...args,rows:[]}]) {
+      await assert.rejects(call(bad),/Missing|Invalid|Unexpected/);
+    }
+    assert.deepEqual((await call(args)).result,{ok:false,reason:"window_required",production_action_authorized:false});
+  }
 });

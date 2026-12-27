@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Evidence desk · RiskRCA</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./desk.css">
+<script type="module" src="./page.mjs"></script>
+</head>
+<body>
+<header><nav><a href="../" class="brand"><img src="../mark.svg" width="28" height="28" alt="">RiskRCA</a><span>Evidence desk</span><a href="../exchange/">Exchange ↗</a></nav></header>
+<main>
+<div class="intro">
+  <div><div class="eyebrow">Late replies · Synthetic support reports</div>
+  <h1>Can we compare these queues?</h1></div>
+  <label>Choose a report<select id="case" disabled></select></label>
+</div>
+<section class="desk" aria-label="Review a report">
+  <div class="task"><div><h2>Collect the missing evidence</h2>
+    <p>Open a record yourself or replay the model’s choices. Each read fetches one file from this site. No tickets move.</p></div>
+    <button id="reset" disabled>Reset</button></div>
+  <div class="layout">
+    <div class="records">
+      <table><thead><tr><th>Late / total</th><th>Previous</th><th>Current</th><th>Change</th></tr></thead>
+        <tbody id="queues"></tbody></table>
+      <div class="document"><div><strong>Ticket totals</strong><p id="counts-value"></p></div><button id="counts" disabled>Read totals</button></div>
+      <div class="document"><div><strong>Window coverage</strong><p id="periods-value"></p></div><button id="periods" disabled>Read periods</button></div>
+      <div class="document"><div><strong>Review policy</strong><p id="policy-value"></p></div><button id="policy" disabled>Read policy</button></div>
+    </div>
+    <article>
+      <div class="eyebrow" id="badge">Independent check</div>
+      <h2 id="verdict" aria-live="polite">Loading…</h2>
+      <p id="why"></p>
+      <div class="trace">
+        <div class="eyebrow" id="tally">Read history</div>
+        <div id="path"></div>
+        <p id="model"></p>
+      </div>
+    </article>
+  </div>
+  <div class="options">
+    <div class="buttons"><button id="replay" disabled>Replay Qwen</button><button id="branch" disabled>Use simple rules</button><button id="full" disabled>Check all</button><button id="stop" hidden>Stop</button></div>
+    <p>Starts from the original report. Qwen3-4B decisions are recorded. The checks run here.</p>
+  </div>
+  <p id="state" role="status">Loading local reports…</p>
+  <details><summary>Inspect the evidence and calls</summary>
+    <p>S4 requires two full 28-day windows. A rate change needs at least four percentage points and an interval excluding zero. Queue checks account for testing two groups. A missing record never counts as zero. A plus sign joins reads requested in the same model turn.</p>
+    <pre id="receipt"></pre>
+  </details>
+</section>
+<section id="study">
+  <div class="eyebrow">Frozen test · 30 reports · same independent check</div>
+  <h2>How much evidence did each approach need?</h2>
+  <p>Fifteen reports could be completed. The other fifteen required a documented hold. An unexplained stop earns no credit.</p>
+  <div class="scroll" tabindex="0" aria-label="Comparison by strategy">
+    <table><thead><tr><th>Approach</th><th>Verified</th><th>Complete</th><th>Justified holds</th><th>Unresolved</th><th>Reads</th><th>Tokens</th><th>Time</th></tr></thead>
+    <tbody id="metrics">
+      <tr><th>Check all</th><td>30/30</td><td>15</td><td>15</td><td>0</td><td>90</td><td>0</td><td>80 ms</td></tr>
+      <tr><th>Simple branch</th><td>30/30</td><td>15</td><td>15</td><td>0</td><td>41</td><td>0</td><td>26 ms</td></tr>
+      <tr><th>Qwen3-4B</th><td>28/30</td><td>13</td><td>15</td><td>2</td><td>69</td><td>49,068</td><td>67.28 s</td></tr>
+    </tbody></table>
+  </div>
+  <p>The simple rule checks missing totals, periods and policy in order, stopping at the first blocker. It resolved every case with the fewest reads of these three approaches. Time and tokens are totals for local runs. A read is one document request.</p>
+  <p class="links"><a href="?case=25">Complete three reads ↗</a><a href="?case=11">Find a short window ↗</a><a href="?case=28">Catch a false READY ↗</a></p>
+  <details id="compare"><summary>Compare every report and model suggestion</summary>
+    <p>READY and WAIT are model suggestions. The independent check uses only the evidence it actually received. Each row shows the resulting decision and number of reads.</p>
+    <div class="scroll" tabindex="0" aria-label="Trial results"><table><thead><tr><th>Report</th><th>Check all</th><th>Simple branch</th><th>Qwen path</th><th>Model said</th><th>Verified?</th></tr></thead><tbody id="cards"></tbody></table></div>
+  </details>
+  <details id="notes">
+    <summary>Separate test · Which records would you refresh from a handover note?</summary>
+    <p>We wrote 24 English shift notes. All three records are cached. A note may invalidate a subset, require no reads or call for human clarification. These are recorded simulations. The test uses a hand-labelled answer key to check which records needed refreshing.</p>
+    <div class="scroll" tabindex="0" aria-label="Handover test scores">
+      <table><thead><tr><th>Approach</th><th>Success</th><th>No extra reads on success</th><th>Reads</th><th>Clarified</th><th>Unneeded asks</th></tr></thead><tbody id="note-scores"></tbody></table>
+    </div>
+    <label>Read an example<select id="note-case" disabled></select></label>
+    <blockquote id="note-text"></blockquote>
+    <p id="note-key"></p>
+    <div class="scroll" tabindex="0" aria-label="Example source choices"><table>
+      <thead><tr><th>Approach</th><th>Documents read</th><th>Planner</th><th>Checked result</th></tr></thead><tbody id="note-routes"></tbody>
+    </table></div>
+    <p>The model and keyword rule tied on success. Check all fetched every record but never asked a human to clarify. Any ambiguous note or incomplete refresh caused the receiver to hold.</p>
+    <p class="links"><a href="./notes-freeze.json">Frozen notes ↗</a><a href="../data/inquiry-notes.json">Trial log ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/inquiry-notes.md">Method ↗</a></p>
+  </details>
+  <p class="links"><a href="./freeze.json">Frozen design ↗</a><a href="../data/inquiry-results.json">Full trial log ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/inquiry.md">Reproduce locally ↗</a></p>
+</section>
+</main>
+</body>
+</html>

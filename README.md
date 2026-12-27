@@ -1,6 +1,15 @@
 # RiskRCA
 
-**Two fields agree. Both are wrong.**
+**Three reports use the same numbers. Only one follows your rule.**
+
+[Compare all three](https://riskrca-open.vercel.app/compare/) · [Request an investigation from another site](https://riskrca-review.vercel.app/request/) · [Find missing evidence](https://riskrca-open.vercel.app/inquiry/?case=28) · [Check a local CSV](https://riskrca-open.vercel.app/integration/)
+
+1. **Predict the result.** In sample 17, choose **Read 3 public reports**. Try a report, then inspect the receipts. A follows the four-point rule. B picks the larger increase in late replies. C follows a three-point rule. You can also inspect a clearly marked example offline or shuffle the challenge.
+2. **Change who starts the investigation.** In Second Look select **Find RiskRCA’s tool** and review the one-time request. RiskRCA reads the report from Dispatch after approval. Second Look recomputes the decision. Both tool receipts travel back to the caller. All three sites are project-owned. [Protocol and consent](PROTOCOL.md).
+3. **Catch an early stop.** On report 28, replay the model and request the missing totals. The browser fetches real files for recorded local model choices. The same check also scores simpler strategies. The conditional rule solved 30/30 with 41 reads. Qwen3-4B solved 28/30 with 69 reads. On 24 separate handover notes, keywords and Qwen each solved 18. [Structured reports](docs/inquiry.md) · [English notes](docs/inquiry-notes.md).
+4. **Bring a second schema.** Change four rows of synthetic ticket counts, export a copy and run the [offline verifier](reviewer/INSTALL.md). The [adapter](integration/map.mjs) works locally. The package and [reproduction script](integration/prove.mjs) demonstrate compatibility under test conditions. No independent adoption or operational savings are claimed.
+
+## Inspect one report
 
 [Investigate in your browser](https://riskrca-open.vercel.app/) · [Challenge the explanation on a second site](https://riskrca-review.vercel.app/) · [Agent manifest](https://riskrca-open.vercel.app/agent-manifest.json) · [Portable network](https://riskrca-open.vercel.app/riskrca.network.json) · [Verification runs](https://github.com/bobaoxu2001/riskrca-open/actions/workflows/verify.yml)
 
@@ -10,7 +19,7 @@ A support report flags Queue 1 and puts it first. Both fields agree and the tota
 
 ![Synthetic Queue 1 recommendation passes the field check but fails independent calculation](docs/dispatch.png)
 
-## Reproduce the discrepancy
+### Reproduce the discrepancy
 
 1. In Dispatch sample 17, choose **Connect & read report**. One click permits one remote network read. The three deployment origins are maintained by this project.
 2. Choose **Check the assignment**. Queue 1 has 444 extra late replies, a rise from 14% to 17%. Queue 2 has 407 extra late replies, a rise from 7% to 18%. Volume and rate changes give different rankings. Only Queue 2 reaches the receiver’s four-point alert threshold and passes the evidence checks.

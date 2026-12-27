@@ -27,6 +27,11 @@ const archivedAdapters=new Map([
   ['02fb6389422e24f272972140f0b05aa168c5e40bd05ae3392129eaaf364ebb80','../docs/model-four-choice.txt'],
   ['4a407bd9c9713bf4659eec9bf5b7f2f75756c1cdf80dcb767bb013d93a01fd12','../docs/model-first-staged.txt'],
 ]);
+// The V3 and V4 model recordings used the same pre-Dispatch graph through V6.
+// Pin the manifest, resolved graph and action module together to prevent mixing
+// their historical scores with new Dispatch-capable runs.
+const preDispatch='c66db64c4853721a7e63b62d3a7d342ddb83be8648855bb12a1f35ed9a8399fa';
+const graphFiles=new Set(['agent-manifest.json','./riskrca.network.json','site-actions.js']);
 const sources = new Set([
   'agent-manifest.json', './riskrca.network.json', 'evidence.mjs', 'public-data.mjs',
   'protocol-actions.mjs', 'site-actions.js', 'runtime/runner.js',
@@ -37,6 +42,9 @@ for (const filename of inputs) {
   const bytesLog=readFileSync(filename);
   const {sha256, model, trials} = JSON.parse(bytesLog);
   const allowed = new Set(sources);
+  const oldGraph=sha256['agent-manifest.json']===preDispatch;
+  if(!oldGraph)for(const f of ['protocol-dispatch.mjs','exchange/audit.mjs','exchange/peer.mjs','exchange/validator.mjs'])allowed.add(f);
+  if(versions.has(sha256['evidence.mjs'])&&!oldGraph)throw Error('Recorded engine requires the archived graph.');
   if (model.collaboration === true) allowed.add('model-collaboration.mjs');
   const early=earlyLogs.has(createHash('sha256').update(bytesLog).digest('hex'));
   if(early) console.log('Early trial: checking public-data against the archived release, no trial-time digest.');
@@ -49,7 +57,8 @@ for (const filename of inputs) {
   }
   for (const [file, digest] of Object.entries(sha256)) {
     if (!allowed.has(file)) throw new Error('Unexpected source name');
-    const dir=historical&&['evidence.mjs','public-data.mjs'].includes(file)?historical.folder:'../';
+    const dir=oldGraph&&graphFiles.has(file)?'../docs/recorded-v6-graph/':
+      historical&&['evidence.mjs','public-data.mjs'].includes(file)?historical.folder:'../';
     const archived = file === 'model-collaboration.mjs' && archivedAdapters.get(digest);
     const bytes = readFileSync(new URL(archived || dir + file, import.meta.url));
     if (createHash('sha256').update(bytes).digest('hex') !== digest) {
@@ -59,5 +68,6 @@ for (const filename of inputs) {
   console.log(filename, model.weightsSHA256.slice(0, 12), model.collaboration ? 'staged tools' : model.toolFirst ? 'tool-first' : 'unconstrained');
   const engine=historical?(await import(historical.folder+'evidence.mjs')).investigate:current;
   console.log(historical?.label??'Current engine');
+  console.log(oldGraph?'Archived pre-Dispatch graph · no Dispatch model result':'Current graph');
   console.table(trials.map(trial=>summarize(engine,trial)));
 }

@@ -1,0 +1,23 @@
+// Run with Node 22+ beside map.mjs, desk.csv and an offline install of Second Look.
+import {fromServiceExport} from './map.mjs';
+import {readFileSync} from 'node:fs';
+import {verifyClaim} from '@riskrca/second-look';
+import assert from 'node:assert/strict';
+const input=readFileSync(new URL('desk.csv',import.meta.url),'utf8');
+const check=packet=>packet.threshold!==4?{ok:false,blocked:'policy'}:verifyClaim(packet,{requireV2:true});
+const valid=fromServiceExport(input,{assigned:2});
+const wrong=fromServiceExport(input,{assigned:1});
+const conflict=fromServiceExport(input,{assigned:1,threshold:5});
+const failed=check(wrong);
+assert.equal(check(valid).ok,true);
+assert.equal(failed.ok,false);
+assert.equal(failed.arithmeticOK,true);
+assert.deepEqual(failed.checks.filter(c=>!c.pass).map(c=>c.id),['targets','statuses']);
+const repaired={...wrong,claim:failed.correction};
+assert.equal(check(repaired).ok,true);
+assert.deepEqual(repaired.claim.targets,[2]);
+assert.deepEqual(wrong.claim.targets,[1]);
+assert.equal(check(conflict).blocked,'policy');
+assert.throws(()=>fromServiceExport(input.replace('960','99999')));
+assert.equal(repaired.production_action_authorized,false);
+console.log('PASS | independent sender schema | accept 2 | reject 1 | correct copy | stop at policy mismatch | reject over-count');

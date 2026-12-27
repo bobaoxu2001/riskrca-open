@@ -23,6 +23,8 @@ jobs:
           node scripts/check-nyc.mjs
           node scripts/bench-audit.mjs
           node scripts/mission-audit.mjs
+          node scripts/inquiry-audit.mjs
+          node scripts/inquiry-notes.mjs --audit
           node reviewer/cli.mjs --require-v2 reviewer/example.json
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
@@ -46,7 +48,7 @@ jobs:
           google-chrome --version
           node upstream/conformance/check_site.mjs https://riskrca-open.vercel.app/ --chrome "$(command -v google-chrome)"
       - name: Verify consent, remote receipts and challenged results on all three sites
-        timeout-minutes: 5
+        timeout-minutes: 8
         run: |
           runner_dir="$(mktemp -d "$RUNNER_TEMP/second-look.XXXXXX")"
           cd "$runner_dir"
@@ -60,3 +62,8 @@ jobs:
           node "$GITHUB_WORKSPACE/tests/adopt-browser.mjs" --chrome
           node "$GITHUB_WORKSPACE/tests/exchange-browser.mjs" --offline
           node "$GITHUB_WORKSPACE/tests/exchange-browser.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/compare-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/inquiry-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/protocol-dispatch-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/compare-browser.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/protocol-dispatch-browser.mjs" --live

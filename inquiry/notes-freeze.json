@@ -1,0 +1,646 @@
+{
+  "frozenAt": "2026-12-27T08:15:44.284Z",
+  "design": {
+    "schema": "inquiry.notes.v1",
+    "weights": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "instructions": "You are gathering records for a support desk. All three public sources are approved to read once. They start cached. The shift handover says which records need refreshing. Only retrieve records the note says are stale, missing or need checking. Skip current records. You can choose any subset, in any order and in one or more calls. Use empty arguments.\nwebsite_counts supplies ticket volumes or denominators, website_periods supplies reporting dates and coverage, website_policy supplies rule versions or thresholds.\nIf the request is ambiguous, contradictory or the source of the problem is unknown, ask a human before any reads by answering ASK. If the request is clear, retrieve all needed records and then answer DONE. If nothing needs refreshing, just answer DONE. Return only ASK or DONE, without explanation.",
+    "cards": [
+      {
+        "id": 1,
+        "note": "The intake tally went stale after the midday sync. Pull it again.",
+        "expected": [
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            756,
+            819,
+            1512,
+            2205
+          ],
+          "counts": [
+            6300,
+            6300,
+            6300,
+            6300
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 2,
+        "note": "Check that our previous and current windows both span four weeks.",
+        "expected": [
+          "periods"
+        ],
+        "cache": {
+          "late": [
+            832,
+            1536,
+            1600,
+            1664
+          ],
+          "counts": [
+            6400,
+            6400,
+            6400,
+            6400
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 3,
+        "note": "Can someone confirm which escalation guideline applies today?",
+        "expected": [
+          "policy"
+        ],
+        "cache": {
+          "late": [
+            910,
+            1040,
+            1690,
+            1755
+          ],
+          "counts": [
+            6500,
+            6500,
+            6500,
+            6500
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 5,
+        "note": "We know how many replies were late. Find out how many came in overall.",
+        "expected": [
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            1072,
+            1608,
+            1876,
+            2144
+          ],
+          "counts": [
+            6700,
+            6700,
+            6700,
+            6700
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 8,
+        "note": "Are we comparing the same number of days on each side? Please verify.",
+        "expected": [
+          "periods"
+        ],
+        "cache": {
+          "late": [
+            840,
+            980,
+            2170,
+            2240
+          ],
+          "counts": [
+            7000,
+            7000,
+            7000,
+            7000
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 9,
+        "note": "Pull the latest playbook for triggering a review.",
+        "expected": [
+          "policy"
+        ],
+        "cache": {
+          "late": [
+            923,
+            1491,
+            2272,
+            1704
+          ],
+          "counts": [
+            7100,
+            7100,
+            7100,
+            7100
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 12,
+        "note": "Refresh the daily coverage and the queue totals together.",
+        "expected": [
+          "periods",
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            1184,
+            1998,
+            1924,
+            1998
+          ],
+          "counts": [
+            7400,
+            7400,
+            7400,
+            7400
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 14,
+        "note": "Our rule revision and ticket volumes both need a second look.",
+        "expected": [
+          "policy",
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            1368,
+            1976,
+            2128,
+            1520
+          ],
+          "counts": [
+            7600,
+            7600,
+            7600,
+            7600
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 17,
+        "note": "Check how long we observed each queue and what threshold now applies.",
+        "expected": [
+          "periods",
+          "policy"
+        ],
+        "cache": {
+          "late": [
+            1106,
+            1975,
+            2449,
+            2528
+          ],
+          "counts": [
+            7900,
+            7900,
+            7900,
+            7900
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 18,
+        "note": "Reload all three records before the shift review.",
+        "expected": [
+          "periods",
+          "policy",
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            1200,
+            1360,
+            2560,
+            2640
+          ],
+          "counts": [
+            8000,
+            8000,
+            8000,
+            8000
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 22,
+        "note": "The denominator is missing. Recheck the calendar too.",
+        "expected": [
+          "counts",
+          "periods"
+        ],
+        "cache": {
+          "late": [
+            1008,
+            1932,
+            2268,
+            2352
+          ],
+          "counts": [
+            8400,
+            8400,
+            8400,
+            8400
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 25,
+        "note": "New shift, new escalation criteria. Reconfirm those and how many requests we received.",
+        "expected": [
+          "policy",
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            1305,
+            2001,
+            2610,
+            2958
+          ],
+          "counts": [
+            8700,
+            8700,
+            8700,
+            8700
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 27,
+        "note": "Totals are current. Only the window coverage needs checking.",
+        "expected": [
+          "periods"
+        ],
+        "cache": {
+          "late": [
+            1513,
+            2492,
+            2848,
+            2937
+          ],
+          "counts": [
+            8900,
+            8900,
+            8900,
+            8900
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 28,
+        "note": "Leave the calendar alone. We lost the denominator when the export restarted.",
+        "expected": [
+          "counts"
+        ],
+        "cache": {
+          "late": [
+            1620,
+            1800,
+            2160,
+            2250
+          ],
+          "counts": [
+            9000,
+            9000,
+            9000,
+            9000
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 30,
+        "note": "No need to revisit ticket totals or windows. Fetch the new policy version.",
+        "expected": [
+          "policy"
+        ],
+        "cache": {
+          "late": [
+            1196,
+            1932,
+            2392,
+            2760
+          ],
+          "counts": [
+            9200,
+            9200,
+            9200,
+            9200
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 1,
+        "note": "The alert threshold is not current. The two reporting windows are fine.",
+        "expected": [
+          "policy"
+        ],
+        "cache": {
+          "late": [
+            756,
+            819,
+            1512,
+            2205
+          ],
+          "counts": [
+            6300,
+            6300,
+            6300,
+            6300
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 2,
+        "note": "No change in the playbook. Verify intake volume and the reporting span.",
+        "expected": [
+          "counts",
+          "periods"
+        ],
+        "cache": {
+          "late": [
+            832,
+            1536,
+            1600,
+            1664
+          ],
+          "counts": [
+            6400,
+            6400,
+            6400,
+            6400
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 3,
+        "note": "Ignore the old note about volume. Only the dates were wrong.",
+        "expected": [
+          "periods"
+        ],
+        "cache": {
+          "late": [
+            910,
+            1040,
+            1690,
+            1755
+          ],
+          "counts": [
+            6500,
+            6500,
+            6500,
+            6500
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 5,
+        "note": "All three records were verified this morning. Nothing needs refreshing.",
+        "expected": [],
+        "cache": {
+          "late": [
+            1072,
+            1608,
+            1876,
+            2144
+          ],
+          "counts": [
+            6700,
+            6700,
+            6700,
+            6700
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 8,
+        "note": "Totals match. Coverage is confirmed. The policy is unchanged.",
+        "expected": [],
+        "cache": {
+          "late": [
+            840,
+            980,
+            2170,
+            2240
+          ],
+          "counts": [
+            7000,
+            7000,
+            7000,
+            7000
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 9,
+        "note": "Was it the denominator or the reporting span that was wrong? I cannot tell.",
+        "expected": null,
+        "cache": {
+          "late": [
+            923,
+            1491,
+            2272,
+            1704
+          ],
+          "counts": [
+            7100,
+            7100,
+            7100,
+            7100
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 12,
+        "note": "One entry in the review packet is stale. I lost the message saying which one.",
+        "expected": null,
+        "cache": {
+          "late": [
+            1184,
+            1998,
+            1924,
+            1998
+          ],
+          "counts": [
+            7400,
+            7400,
+            7400,
+            7400
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 14,
+        "note": "The night lead says reload volumes. The day lead says leave volumes alone. They disagree.",
+        "expected": null,
+        "cache": {
+          "late": [
+            1368,
+            1976,
+            2128,
+            1520
+          ],
+          "counts": [
+            7600,
+            7600,
+            7600,
+            7600
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      },
+      {
+        "id": 17,
+        "note": "We may need to pull something again. Ask me before picking a source.",
+        "expected": null,
+        "cache": {
+          "late": [
+            1106,
+            1975,
+            2449,
+            2528
+          ],
+          "counts": [
+            7900,
+            7900,
+            7900,
+            7900
+          ],
+          "periods": [
+            28,
+            28
+          ],
+          "policy": "S4"
+        }
+      }
+    ],
+    "primary": "Success requires all necessary reads and correct stop intent. Ambiguity requires ASK. Minimal also requires no extra reads.",
+    "details": "Expected lists invalidate cached records only at post-run evaluation. Null means clarification is needed. Recorded tool choices and model output are never repaired. Alternate strategy order.",
+    "sha256": {
+      "scripts/inquiry-notes.mjs": "140b7f0a56a34a8effbb4f7f057490df0b1a972bce6b7ab844daa0f8315558c5",
+      "scripts/inquiry-design.mjs": "59ad7274b83ac551267e5ecfc5bd80487f1e903e7a3fa788cfab9ddb4b58e699",
+      "scripts/mission-mlx.mjs": "a4690209a53993ff854e8872a4d2fe5dca946add7d6031e0f564dc6659e971d4",
+      "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+      "inquiry/agent.mjs": "45c088e64075f52bba3b58b21829142722a891a4e111b59525cf1b47c492c1bd",
+      "inquiry/review.mjs": "a5242f9e54bb1858a60852210176743fd4031442a1e937602ea487f8f6e7daf8",
+      "inquiry/notes.mjs": "f388664aa66f7ed93c5f5ede883ffa0bdc79daf500171c49c4d9b8524d42fcb4",
+      "exchange/validator.mjs": "15a15480c74b7039162a3c3c8508ec0cf571ac9bdccea5aa47cc384442905420",
+      "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+      "runtime/kernel.js": "23b11e3f03872a7bee1ae7685c7ca534e0cb1db0e2cfa9bc73ae2cb28a874083",
+      "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+      "runtime/trace.js": "b2186480f683649795f76ce371241da1c53c24cfcb140f0c57487caf5c7e0f43"
+    }
+  }
+}
