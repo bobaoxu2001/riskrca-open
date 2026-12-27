@@ -22,7 +22,7 @@ A packet declares complete counts for the same two to eight disjoint groups in e
 ```
 
 - Each window has two integers. `n` ranges from 1 through 1 billion. `rejected` counts occurrences of your chosen event, from zero through `n`. Both windows must use the same event definition.
-- Use short, trimmed labels of up to 48 characters. Names must contain a letter or number and remain distinct after Unicode NFKC normalization and lowercasing. The schema lists allowed characters. The module also enforces label uniqueness, count relationships and the absence of duplicate JSON keys.
+- Use short, trimmed labels of up to 48 characters. Names must contain a letter or number and remain distinct after Unicode NFKC normalization and lowercasing. The schema checks length and excludes control characters. The verifier enforces the full Unicode rules, label uniqueness, count relationships and the absence of duplicate JSON keys. Labels may contain Unicode letters, combining marks and numbers, ordinary spaces, periods, parentheses, underscores, ampersands, apostrophes, slashes and hyphens.
 - Express `threshold` (0–10), `delta` (current minus baseline), `mix` (composition) and `within` (group rates) in percentage points. Keep full precision. Comparisons use an absolute tolerance below 1e−9 pp. The file format permits up to 1e−11 pp beyond ±100 for a contribution summed from rounded segment values.
 - Required `verdict` and optional `action` are closed codes. The read-only flag is mandatory and must be false. Extra fields are rejected.
 
@@ -35,6 +35,23 @@ A packet declares complete counts for the same two to eight disjoint groups in e
 | INSUFFICIENT | GATHER_DATA |
 
 The [method](./METHOD.md) compares the two paths through group weights and rates. Absolute contributions within 1e−10 pp of each other count as a tie for a material shift. A flagged group with no overall alert changes the action to `REVIEW_SEGMENTS`. In the example above both groups move 20 points in opposite directions, so the total is flat and both groups warrant review.
+
+## Validating the file structure
+
+The schema uses JSON Schema Draft 2020-12. For example, a Python project with `jsonschema` installed can check the file structure locally.
+
+```python
+import json
+from pathlib import Path
+from jsonschema import Draft202012Validator
+
+schema = json.loads(Path("claim.schema.json").read_text(encoding="utf-8"))
+Draft202012Validator.check_schema(schema)
+packet = json.loads(Path("example.json").read_text(encoding="utf-8-sig"))
+Draft202012Validator(schema).validate(packet)
+```
+
+A schema pass checks the structure only. Pass the original text to `parseClaim` and then use `verifyClaim` for the complete verification. The arithmetic check cannot authenticate a source or interpret free-text explanations.
 
 ## Offline API
 

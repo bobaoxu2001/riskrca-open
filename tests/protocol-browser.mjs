@@ -1,5 +1,6 @@
 // Run with a local server from agentify-website. See PROTOCOL.md.
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
@@ -10,6 +11,35 @@ const peer = new URL(base);
 peer.hostname = "localhost";
 const allowed = new Set([base.origin,peer.origin]);
 const experimental = process.argv.includes("--webmcp");
+const recorded = JSON.parse(readFileSync(new URL("../docs/model-4b.json",import.meta.url)));
+const trial = name => recorded.trials.find(t=>t.test===name);
+
+// Replay only the recorded model choices. The local runtime must run the actual
+// tools and emit fresh receipts for every assertion. No recorded prose or
+// receipt is injected into the trace.
+async function chatReads(page, run) {
+  return page.evaluate(async ({prompt,rounds})=>{
+    const {engine}=window.__nsweb;
+    const original=engine.top.llm;
+    const note=document.querySelector('#turnEvidence');
+    let seq=0;
+    try {
+      engine.top.llm={async chat({parentSpan}){
+        const agent=engine.trace.spans.get(parentSpan)?.agent;
+        const index=rounds.findIndex(r=>r.agent===agent);
+        if(index<0)throw new Error('Unexpected generation for '+agent);
+        const [round]=rounds.splice(index,1);
+        return {content:round.calls.length?'':'Read complete.',toolCalls:round.calls.map(c=>({
+          id:'replay-'+(++seq),type:'function',function:{name:c.name,arguments:JSON.stringify(c.arguments)},
+        }))};
+      }};
+      await engine.runTurn(prompt);
+      if(rounds.length)throw new Error('Missing agent calls from test replay');
+      return {text:note.textContent,caution:note.classList.contains('caution'),
+        base:engine.top.base, references:note.querySelectorAll('.recomputed').length};
+    } finally {engine.top.llm=original;}
+  },{prompt:run.prompt,rounds:run.rounds});
+}
 const browser = await chromium.launch(experimental ? {args:["--enable-experimental-web-platform-features"]} : {});
 try {
   const page = await browser.newPage();
@@ -126,6 +156,69 @@ try {
       assert.deepEqual(state,local.before);
     }
   }
+  const counts=await chatReads(page,trial('natural'));
+  assert.match(counts.text,/mix at 2 pp · counts only\. No evidence checks confirmed/);
+  assert.equal(counts.caution,true);
+  const check=page.locator('#turnEvidence .local-check');
+  const fresh=page.locator('#turnEvidence .local-check-result');
+  const savedState=()=>page.evaluate(()=>({
+    view:window.riskRCA.getState(),history:window.__nsweb.engine.history,
+    calls:window.__nsweb.engine.trace.events.length,
+    timeline:document.querySelector('#timeline').textContent,
+    decision:document.querySelector('#action').textContent,
+  }));
+  for(const [id,threshold,expected] of [
+    ['mix',2,/4 reads · MIX_SHIFT\. Check the change in traffic composition/],
+    ['partial',3.5,/3 reads · INSUFFICIENT\. Attribution skipped\. Complete collection/],
+    ['drift',5,/4 reads · MONITOR\. Review the flagged groups/],
+  ]){
+    if(id!=='mix')await chatReads(page,{
+      // Use only the tool receipt, even if the prompt and workspace disagree.
+      prompt:'Inspect mix at 2 pp.',
+      rounds:[{agent:'risk_lead',calls:[{name:'website_inspect_case',arguments:{id,threshold}}]},
+        {agent:'risk_lead',calls:[]}],
+    });
+    const key=id+' at '+threshold+' pp';
+    const before=await savedState();
+    assert.deepEqual(before.view,{id:'drift',threshold:4.5});
+    assert.equal(await check.textContent(),'Run rule-based check · '+key);
+    assert.equal(await fresh.count(),0);
+    await check.click({timeout:3000});
+    const result=await fresh.innerText({timeout:4000});
+    assert.ok(result.startsWith('Separate rule-based check · '+key));
+    assert.match(result,expected);
+    assert.match(await page.locator('#turnEvidence').textContent(),/counts only\. No evidence checks confirmed/);
+    assert.deepEqual(await savedState(),before);
+  }
+  const partial=await chatReads(page,trial('partial'));
+  assert.equal(await check.count(),0);
+  assert.equal(await fresh.count(),0);
+  assert.match(partial.text,/partial at 2 pp · counts, checks, attribution withheld, strategy/);
+  assert.match(partial.text,/Incomplete coverage\. Withhold attribution/);
+  assert.doesNotMatch(partial.text,/breakdown/);
+  assert.equal(partial.caution,true);
+  const unverified=await chatReads(page,{
+    prompt:'Inspect the change without verification.',
+    rounds:[
+      {agent:'risk_lead',calls:[{name:'website_inspect_case',arguments:{id:'mix',threshold:2}},
+        {name:'attribution',arguments:{request:'mix at 2 pp'}}]},
+      ...trial('mix').rounds.filter(r=>r.agent==='attribution'),
+      {agent:'risk_lead',calls:[]},
+    ],
+  });
+  assert.match(unverified.text,/counts, breakdown\. No evidence checks confirmed/);
+  assert.equal(unverified.caution,true);
+  const refused=await chatReads(page,{
+    prompt:'Review a valid and an invalid query together.',
+    rounds:[
+      {agent:'risk_lead',calls:[{name:'website_inspect_case',arguments:{id:'mix'}},
+        {name:'website_inspect_case',arguments:{id:'custom'}}]},
+      {agent:'risk_lead',calls:[]},
+    ],
+  });
+  assert.match(refused.text,/Some reads could not be confirmed/);
+  assert.equal(refused.references,1);
+  assert.equal(refused.caution,true);
   const markers=await page.evaluate(async()=>{
     const {engine}=window.__nsweb;
     const {GuidedPolicy}=await import('./protocol-guided.mjs');
@@ -135,23 +228,52 @@ try {
       engine.top.llm=new GuidedPolicy(engine.trace,'mix',2);
       await engine.runTurn('Check the mix example.');
       const withReads=note.textContent;
+      const completeCaution=note.classList.contains('caution');
+      engine.top.llm=new GuidedPolicy(engine.trace,'partial',2);
+      await engine.runTurn('Review partial coverage.');
+      const skipped=note.textContent;
+      const incompleteCaution=note.classList.contains('caution');
       engine.top.llm={chat:async()=>({content:'An answer without a tool call.',toolCalls:[]})};
       await engine.runTurn('Answer without using tools.');
       const withoutReads=note.textContent;
       document.querySelector('#ns-newchat').click();
-      return {withReads,withoutReads,cleared:note.hidden&&!note.textContent};
+      return {withReads,withoutReads,completeCaution,skipped,incompleteCaution,cleared:note.hidden&&!note.textContent};
     } finally {engine.top.llm=original;}
   });
   assert.match(markers.withReads,/mix at 2 pp · counts, checks, breakdown, strategy/);
   assert.match(markers.withReads,/Recomputed from public counts .*9% → 16%/);
+  assert.equal(markers.completeCaution,false);
+  assert.match(markers.skipped,/partial at 2 pp · counts, checks, strategy/);
+  assert.doesNotMatch(markers.skipped,/breakdown|attribution withheld/);
+  assert.equal(markers.incompleteCaution,true);
   assert.doesNotMatch(markers.withoutReads,/Recomputed/);
   assert.match(markers.withoutReads,/No confirmed case read/);
+  assert.equal(await check.count(),0);
   assert.ok(markers.cleared);
   await page.locator('#tips').click();
   await page.locator('[data-prompt]').filter({hasText:"drift at a 5 pp"}).click();
   assert.match(await page.locator('#ns-input').inputValue(),/drift/);
   assert.equal(await page.locator('#turnEvidence').isHidden(),true);
   console.log('PASS · Chat marks evidence per turn, flags a tool-free response and stages a question without sending');
+  console.log('PASS · Actual reads distinguish counts only, missing checks, refused reads, skipped and withheld attribution');
+  console.log('PASS · Fresh checks use only the confirmed pair and leave the chat and workspace unchanged');
+  // Serve the very same site at a nested path, preserving the browser URL.
+  // This exercises the actual manifest, action scope and chat overlay together.
+  const nested=new URL("demo/risk/",base);
+  await page.route(nested.href+"**",async route=>{
+    const relative=route.request().url().slice(nested.href.length);
+    const asset=new URL(relative || "index.html",base);
+    assert.equal(asset.origin,base.origin);
+    await route.fulfill({response:await route.fetch({url:asset.href})});
+  });
+  await page.goto(nested.href);
+  await page.waitForFunction(()=>window.__nsweb?.engine?.top?.network&&document.querySelector('#turnEvidence'));
+  const scoped=await chatReads(page,trial('mix'));
+  assert.equal(scoped.base,nested.href.slice(0,-1));
+  assert.match(scoped.text,/mix at 2 pp · counts, checks, breakdown, strategy/);
+  assert.equal(scoped.references,1);
+  assert.equal(scoped.caution,false);
+  console.log('PASS · A nested deployment recognizes the four reads from its own manifest folder');
   assert.deepEqual(errors,[]);
   console.log("PASS · Switch requires confirmation, both cancel paths preserve the old view and the selected case updates visibly");
 } finally {

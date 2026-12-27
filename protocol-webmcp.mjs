@@ -1,7 +1,7 @@
 // Experimental WebMCP integration. The browser sees the same isolated public
 // tools as a calling site, without access to the local page's action registry.
 import { validateData } from "./runtime/actions.js";
-import { registerPublicReads } from "./protocol-actions.mjs";
+import { publicIds, registerPublicReads } from "./protocol-actions.mjs";
 
 const jobs = new WeakMap();
 
@@ -20,7 +20,7 @@ export function registerWebMCP(context = globalThis.document?.modelContext) {
         try {
           validateData(action.inputSchema, input);
         } catch {
-          return {ok:false, reason:"Use only a public id (mix, drift, partial) and a numeric threshold from 0 to 10 pp."};
+          return {ok:false, reason:"Use only a public id (" + publicIds.join(", ") + ") and a numeric threshold from 0 to 10 pp."};
         }
         return action.execute(input);
       },

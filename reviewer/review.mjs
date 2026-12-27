@@ -7,21 +7,62 @@ const label = {risk_lead:'Risk lead', verifier:'Evidence verifier', attribution:
 const fmt = n => String(Number(n.toFixed(2)));
 const pct = n => fmt(n) + '%';
 const pp = n => (n > 0 ? '+' : n < 0 ? '−' : '') + fmt(Math.abs(n)) + ' pp';
-const options = new URLSearchParams(location.hash.slice(1));
+const descriptions = {
+  mix:'A spike in ad rejections can look like a policy problem. Check the explanation by rebuilding the numbers on a second site.',
+  drift:'Ad traffic stayed in the same proportions. Did rejection rates change inside the groups? Check both rates against the counts.',
+  partial:'The France sample has missing pages and 11 unknown outcomes. Check why the agents withheld an explanation.',
+  offset:'The overall rate stayed at 15%. Check whether two equally sized groups moved in opposite directions.',
+  public:'In two NYC boroughs, more heat and hot water complaints lacked a recorded same-day closure. Check whether request mix or changes within boroughs account for the rise in that share.',
+};
 const cases = $('case'), threshold = $('threshold');
 for (let i=0; i<=20; i++) threshold.add(new Option(i/2 + ' pp', i/2));
-function init(){
-  const id = options.get('case'), t = options.get('threshold');
-  if (['mix','drift','partial','offset','public'].includes(id)) cases.value=id;
-  threshold.value = [...threshold.options].some(x=>x.value===t) ? t : '2';
+let abort, record, activeHash;
+
+function selectThreshold(raw){
+  threshold.querySelector('[data-exact]')?.remove();
+  // Do not coerce an empty, hexadecimal, ambiguous or underflowing value to zero.
+  const numeric = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw);
+  const t = numeric ? Number(raw) : NaN;
+  if(!Number.isFinite(t) || t>10 || (t===0 && /[1-9]/.test(raw.split(/e/i)[0]))){
+    threshold.value='';
+    return;
+  }
+  const options=[...threshold.options];
+  if(!options.some(o=>o.value===String(t))){
+    const exact=new Option(t+' pp',String(t));
+    exact.dataset.exact='';
+    threshold.add(exact,options.find(o=>Number(o.value)>t)??null);
+  }
+  threshold.value=String(t);
 }
-let abort, record;
+
+function canConnect(){
+  return activeHash===location.hash && activeHash!=='#local' &&
+    Object.hasOwn(descriptions,cases.value) && threshold.value!=='';
+}
+
+function describeSelection(){
+  $('case-description').textContent=descriptions[cases.value] ||
+    'Choose a published case to check its counts, decision and recommended action.';
+  const partial=cases.value==='partial';
+  $('read-description').textContent=partial?'Request counts and three receipts. Attribution is withheld.':
+    'Request public counts and the four agents’ tool receipts.';
+  $('math-description').textContent=partial?'Check the known outcomes, exclusions and decision to stop.':
+    'Try a wrong explanation that still adds up to the right total.';
+  for(const field of [cases,threshold]) field.setAttribute('aria-invalid',String(field.value===''));
+  const issue=!cases.value?'Choose a valid public case. ':'';
+  status((issue+(!threshold.value?'Choose a valid threshold from 0 to 10 pp.':'')).trim());
+  $('status').classList.toggle('invalid',!canConnect());
+  $('public-link').href=activeHash || '#cases';
+  busy(false);
+}
 function status(message=''){
   $('status').hidden = !message;
   $('status').textContent = message;
 }
 function busy(running){
-  for(const el of [cases,threshold,$('connect')]) el.disabled = running;
+  cases.disabled=threshold.disabled=running;
+  $('connect').disabled=running || !canConnect();
   $('cancel').hidden = !running;
   $('connect').hidden = running;
 }
@@ -30,17 +71,19 @@ function reset(){
   document.body.classList.remove('result');
   $('outcome').hidden = true;
   $('outcome').removeAttribute('data-state');
-  for(const id of ['receipts','checks','analysis']) $(id).replaceChildren();
+  for(const id of ['receipts','checks','analysis','verdict','signal']) $(id).replaceChildren();
   status();
 }
 for(const field of [cases,threshold]) field.onchange=()=>{
   reset();
-  history.replaceState(null,'','#case='+cases.value+'&threshold='+threshold.value);
+  activeHash='#'+new URLSearchParams({case:cases.value,threshold:threshold.value});
+  history.replaceState(null,'',activeHash);
+  describeSelection();
 };
 $('cancel').onclick=()=>abort?.abort();
 $('consent').onsubmit=async e=>{
   e.preventDefault();
-  if(abort)return;
+  if(abort || !canConnect())return;
   reset();
   busy(true);
   const id=cases.value, t=Number(threshold.value);
@@ -52,20 +95,20 @@ $('consent').onsubmit=async e=>{
   try{
     const peer=await runPeer({id,threshold:t,signal:controller.signal,
       consent:scope=>scope.origin===PEER_ORIGIN && scope.network==='riskrca' && scope.id===id && scope.threshold===t,
-      onStep:step=>status(`${++count} · ${label[step.agent]} returned a public receipt.${step.agent==='strategist'?' Recomputing…':''}`)});
+      onStep:step=>{ if(abort===controller && !controller.signal.aborted) status(`${++count} · ${label[step.agent]} returned a public receipt.${step.agent==='strategist'?' Recomputing…':''}`); }});
     controller.signal.throwIfAborted();
     const review=verify(peer.steps,{id,threshold:t});
     record={schema:'riskrca.second-look.v1',checkedAt:new Date().toISOString(),peer,review,experiment:null,production_action_authorized:false};
     status();
     render(peer,review);
   }catch(error){
+    if(abort!==controller)return;
     reset();
     status(controller.signal.aborted?'Review cancelled. No result saved.':
       error.name==='TimeoutError'?'The public tools took too long. Try connecting again.':
       'Could not verify this run. Check connectivity and whether your browser allows the read-only RiskRCA frame. Retry to start a fresh review.');
   }finally{
-    busy(false);
-    abort=null;
+    if(abort===controller){ abort=null; busy(false); }
   }
 };
 function detail(parent,title,copy,pass,tool){
@@ -79,6 +122,21 @@ function detail(parent,title,copy,pass,tool){
   box.append(head,note);
   $(parent).append(box);
 }
+// A rounded label must stay on the same side of the threshold as the
+// independent computation, even for exact thresholds received in a link.
+function changeAt(value,limit){
+  const side=n=>Math.sign(Math.abs(n)-limit);
+  for(let precision=2;precision<=12;precision++){
+    const shown=Number(value.toFixed(precision));
+    if(side(value)===side(shown)&&Math.sign(value)===Math.sign(shown))
+      return (shown>0?'+':'')+shown+' pp';
+  }
+  return (value>0?'+':'')+value+' pp';
+}
+function maskedTitle(c,limit){
+  const groups=c.screen.filter(g=>g.flagged).map(g=>g.name+' ('+changeAt(g.delta,limit)+')');
+  return 'Overall '+changeAt(c.delta,limit)+' falls below '+limit+' pp. Review '+groups.join(' and ')+'.';
+}
 function render(peer,review){
   const {peerOK:ok,checks,computed:c}=review;
   document.body.classList.add('result');
@@ -87,7 +145,7 @@ function render(peer,review){
   $('signal').textContent=ok?'Cross-site check passed · '+peer.steps.length+' receipts':'Cross-site check failed';
   $('verdict').textContent=!ok?'The evidence disagrees.':!c.complete?'The data stop short of an answer.':
     peer.id==='offset'?'A flat total hides two opposing shifts.':
-    c.masked?'The total stays quiet. Check individual groups.':
+    c.masked?maskedTitle(c,peer.threshold):
     peer.id==='public' && c.material?'The share without a recorded same-day closure rose in both boroughs.':
     !c.material?'The change falls below the alert threshold.':c.verdict==='MIX_SHIFT'?'Traffic mix explains the rise.':'Rates rose within both groups.';
   $('quality').textContent=`Consistency checks · ${checks.filter(x=>x.pass).length}/${checks.length}`;
@@ -191,6 +249,26 @@ $('save').onclick=()=>{
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),5000);
 };
-init();
-busy(false);
-mountLocal(()=>{ abort?.abort(); reset(); });
+// A fragment selects inputs only. Any in-flight read belongs to the old
+// selection and must never populate or re-enable the new one.
+const showLocal=mountLocal();
+function navigate(){
+  activeHash=location.hash;
+  abort?.abort();
+  abort=null;
+  reset();
+  const local=activeHash==='#local';
+  showLocal(local);
+  if(local){
+    busy(false);
+    return;
+  }
+  const params=new URLSearchParams(activeHash.slice(1));
+  const ids=params.getAll('case'), values=params.getAll('threshold');
+  const requested=ids[0]??'mix';
+  cases.value=ids.length<=1 && Object.hasOwn(descriptions,requested) ? requested : '';
+  selectThreshold(values.length>1?'':values[0]??'2');
+  describeSelection();
+}
+addEventListener('hashchange',navigate);
+navigate();

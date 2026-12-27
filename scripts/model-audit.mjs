@@ -1,59 +1,57 @@
 // Inspect locally generated logs without installing an inference framework.
 // This tests recorded read coverage, not the truth of a model's prose.
+import {summarize} from '../model-score.mjs';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {investigate} from '../evidence.mjs';
+import {investigate as current} from '../evidence.mjs';
 
-const allowed = new Set([
+// This identifier refers to the engine in the published 51e8d88 release.
+// Never execute a path supplied by a log.
+const v3digest='1b0bc0af1fdbf1a6c111a4ab14802c92bcb983a76699c9490b82934023f0dff9';
+
+// The first three experiments predate the separate public-data digest.
+// Pin their exact recorded files instead of treating the digest as optional.
+const earlyLogs=new Set([
+  '086ce28c5964ac112e6cdf7a8acd2d283516fb28c0a0575fc995be61df60f4b4',
+  '34c2f4aaa3b0ecb13f0c6743ec2bef226fb0676b9cc5c5628f2e2e1b08532f46',
+  'd472143430e26d709d04ac65210835c79df5c109c1615649f5632daa5ef8eba7'
+]);
+const archivedAdapters=new Map([
+  ['a418a286bda605e67e551c987be741156204248b0939e781dfb612536c61666c','../docs/model-one-choice.txt'],
+  ['02fb6389422e24f272972140f0b05aa168c5e40bd05ae3392129eaaf364ebb80','../docs/model-four-choice.txt'],
+  ['4a407bd9c9713bf4659eec9bf5b7f2f75756c1cdf80dcb767bb013d93a01fd12','../docs/model-first-staged.txt'],
+]);
+const sources = new Set([
   'agent-manifest.json', './riskrca.network.json', 'evidence.mjs', 'public-data.mjs',
   'protocol-actions.mjs', 'site-actions.js', 'runtime/runner.js',
 ]);
-const roles = [
-  ['risk_lead', 'website_inspect_case'],
-  ['verifier', 'website_verify_evidence'],
-  ['attribution', 'website_attribute_change'],
-  ['strategist', 'website_review_strategy'],
-];
-
-function summarize({test, id, threshold, rounds, receipts, answer, error}) {
-  const expected = investigate(id, {threshold});
-  const required = roles.filter(([role]) => expected.complete || role !== 'attribution');
-  const matches = required.filter(([agent, tool]) => receipts.some(r =>
-    r.agent === agent && r.tool === tool && r.id === id && r.threshold === threshold &&
-    r.ok === true && r.status === 'succeeded' && r.production_action_authorized === false &&
-    (agent === 'risk_lead' || r.complete === expected.complete) &&
-    (agent !== 'attribution' || (r.mix === expected.mix && r.within === expected.within)) &&
-    (!['verifier', 'strategist'].includes(agent) || r.verdict === expected.verdict)
-  ));
-  const calls = rounds.flatMap(r => r.calls ?? []);
-  const wanted = required.flatMap(([agent, tool]) => agent === 'risk_lead' ? [tool] : [agent, tool]);
-  const exact = !error && !!answer && matches.length === required.length &&
-    receipts.length === required.length && rounds.every(r => !r.error && r.finish === 'stop') &&
-    calls.length === wanted.length && wanted.every(name => calls.some(c => c.name === name));
-  const lead = rounds.filter(r => r.agent === 'risk_lead');
-  const when = tool => lead.findIndex(r => r.calls?.some(c => c.name === tool));
-  // If two delegations occur in one model message the second cannot depend on the first.
-  const ordered = exact && when('website_inspect_case') === 0 && when('verifier') > 0 &&
-    (expected.complete
-      ? when('attribution') > when('verifier') && when('strategist') > when('attribution')
-      : when('strategist') > when('verifier'));
-  return {test, case:id, pp:threshold, matches:matches.length + '/' + required.length,
-    exactReads:exact, ordered, attributionRequested:when('attribution') >= 0,
-    result:receipts.find(r => r.agent === 'strategist')?.verdict ?? '–'};
-}
-
 const inputs = process.argv.slice(2);
 if (!inputs.length) throw new Error('Pass one or more JSON logs produced by model-run.mjs.');
 for (const filename of inputs) {
-  const {sha256, model, trials} = JSON.parse(readFileSync(filename));
+  const bytesLog=readFileSync(filename);
+  const {sha256, model, trials} = JSON.parse(bytesLog);
+  const allowed = new Set(sources);
+  if (model.collaboration === true) allowed.add('model-collaboration.mjs');
+  const early=earlyLogs.has(createHash('sha256').update(bytesLog).digest('hex'));
+  if(early) console.log('Early trial: checking public-data against the archived release, no trial-time digest.');
   if (!Object.hasOwn(sha256, './riskrca.network.json')) throw new Error('Missing graph identity');
+  if([...allowed].some(file=>!Object.hasOwn(sha256,file)&&!(early&&file==='public-data.mjs'))) throw new Error('Missing source identity');
+  const historical=sha256['evidence.mjs']===v3digest;
+  if(early){
+    const archived=readFileSync(new URL('../docs/recorded-v3/public-data.mjs',import.meta.url));
+    if(createHash('sha256').update(archived).digest('hex')!=='d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de')throw new Error('Archived input changed');
+  }
   for (const [file, digest] of Object.entries(sha256)) {
     if (!allowed.has(file)) throw new Error('Unexpected source name');
-    const bytes = readFileSync(new URL('../' + file, import.meta.url));
+    const dir=historical&&['evidence.mjs','public-data.mjs'].includes(file)?'../docs/recorded-v3/':'../';
+    const archived = file === 'model-collaboration.mjs' && archivedAdapters.get(digest);
+    const bytes = readFileSync(new URL(archived || dir + file, import.meta.url));
     if (createHash('sha256').update(bytes).digest('hex') !== digest) {
       throw new Error('Source changed since this run: ' + file);
     }
   }
-  console.log(filename, model.weightsSHA256.slice(0, 12), model.toolFirst ? 'tool-first' : 'unconstrained');
-  console.table(trials.map(summarize));
+  console.log(filename, model.weightsSHA256.slice(0, 12), model.collaboration ? 'staged tools' : model.toolFirst ? 'tool-first' : 'unconstrained');
+  const engine=historical?(await import('../docs/recorded-v3/evidence.mjs')).investigate:current;
+  console.log(historical?'Recorded engine 51e8d88':'Current engine');
+  console.table(trials.map(trial=>summarize(engine,trial)));
 }

@@ -2,6 +2,7 @@
 // Keep the investigation usable if a module or discovery file is unavailable.
 import { isPublicQuery } from "./protocol-actions.mjs";
 import { observeChat } from "./chat-evidence.mjs";
+import { mountModelReview } from "./model-panel.mjs";
 import { cases } from "./evidence.mjs";
 
 export async function confirmView(items) {
@@ -57,6 +58,7 @@ async function mount() {
     });
     engine.onActionConfirm = confirmView;
     observeChat(engine);
+    mountModelReview(engine,status);
     engine.onConsent = async () => "decline"; // No outbound agent sites or MCP servers.
     if (!engine.byokKey || engine.byokKey === "demo") {
       status.textContent = "Choose a tool-capable model in AI model settings. Saved keys stay in browser storage.";

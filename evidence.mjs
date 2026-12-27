@@ -45,10 +45,22 @@ const adjustedZ = [null, Z, 2.2414027276049464, 2.3939797998185104, 2.4977054744
   2.5758293035489, 2.638257273476751, 2.690109527158866, 2.734368786533176];
 const EPS = 1e-10;
 const rounded = value => Math.round(value * 1e12) / 1e12 || 0;
-const signed = value => (value > 0 ? '+' : '') + value.toFixed(2) + ' pp';
+const signed = (value, threshold = 0) => (value > 0 ? '+' : '') + decisionNumber(value, threshold) + ' pp';
 const number = value => value.toLocaleString('en-US');
 const rate = ({ n, rejected }) => 100 * rejected / n;
 const sum = (rows, project) => rows.reduce((acc, row) => acc + project(row), 0);
+
+// Retain the sign and the exact comparison with the evidence threshold.
+// Formatting never feeds back into an alert or interval calculation.
+export function decisionNumber(value, threshold = 0) {
+  const side = n => Math.sign(Math.abs(n) - threshold);
+  for (let places = 2; places <= 12; places++) {
+    const label = value.toFixed(places);
+    const shown = Number(label);
+    if (Math.sign(shown) === Math.sign(value) && side(shown) === side(value)) return label;
+  }
+  return String(value);
+}
 
 function validateRows(rows) {
   if (!Array.isArray(rows) || rows.length < 2 || rows.length > 8)
@@ -147,7 +159,12 @@ function interval(b, c, sparse, z = Z) {
 const smallCell = w => Math.min(w.rejected, w.n - w.rejected) < 10;
 const excludesZero = ci => ci[0] > 0 || ci[1] < 0;
 
-function screenSegments(segments, threshold, complete, sufficient, material) {
+function cityAction(groups) {
+  const place = groups.length === 1 ? groups[0].name : 'both boroughs';
+  return `Compare closure timestamps and request volumes in ${place} before changing staffing.`;
+}
+
+function screenSegments({ id, segments, threshold, complete, sufficient, material }) {
   // Count the full prespecified family, even if a small group is later held.
   const comparisons = segments.length;
   const items = segments.map(({ name, baseline, current, delta }) => {
@@ -157,18 +174,33 @@ function screenSegments(segments, threshold, complete, sufficient, material) {
     const flagged = complete && sufficient && eligible && excludesZero(ci) && Math.abs(delta) >= threshold;
     return { name, delta, ci, sufficient: eligible, flagged };
   });
-  const flagged = items.some(s => s.flagged);
+  const alerts = items.filter(s => s.flagged);
+  const flagged = alerts.length > 0;
   const held = !complete || !sufficient || !comparisons || items.some(s => !s.sufficient);
   return {
     status: flagged ? 'REVIEW' : held ? 'HELD' : 'CLEAR',
     flagged, masked: flagged && !material,
     method: 'Bonferroni', alpha: 0.05, comparisons, items,
-    action: flagged ? 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.'
+    action: flagged && id === 'public' ? cityAction(alerts)
+      : flagged ? 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.'
       : held ? 'Resolve coverage and sample gaps before comparing groups.' : 'No separate group review triggered.',
   };
 }
 
-function assess({ id, coverage, sufficient, precise, large, delta, threshold, mix, within, segments }) {
+// A large contribution describes arithmetic impact. A named review additionally
+// needs independent group evidence in the same direction as the total.
+function rateAction(id, segments, segmentReview, delta) {
+  const candidates = segments.filter((s, i) => segmentReview.items[i].flagged && s.within * delta > 0);
+  if (id === 'public') return candidates.length ? cityAction(candidates)
+    : 'Review overall closure timestamps and request volumes before prioritizing a borough.';
+  if (!candidates.length)
+    return 'Review the overall rate change and gather more evidence before prioritizing any group.';
+  const leading = candidates.reduce((a,b) => Math.abs(b.within) > Math.abs(a.within) ||
+    (Math.abs(b.within) === Math.abs(a.within) && b.name < a.name) ? b : a);
+  return `Review matched examples from ${leading.name} first. Check labels and policy history before proposing a change.`;
+}
+
+function assess({ id, coverage, sufficient, precise, large, delta, threshold, mix, within, segments, segmentReview }) {
   if (id === 'partial') return {
     verdict: 'INSUFFICIENT', headline: 'Attribution is blocked',
     summary: 'Collection stopped early and 11 outcomes were unknown. The observed change cannot establish a market trend.',
@@ -201,9 +233,10 @@ function assess({ id, coverage, sufficient, precise, large, delta, threshold, mi
   const totals = id === 'public'
     ? `Request mix contributed ${signed(mix)} and changes within boroughs contributed ${signed(within)}. Figures are rounded separately.`
     : `Traffic mix contributed ${signed(mix)} and within-segment changes contributed ${signed(within)}.`;
+  const rateReview = rateAction(id, segments, segmentReview, delta);
   if (Math.abs(Math.abs(mix) - Math.abs(within)) <= EPS) return {
     verdict: 'MIXED_SHIFT', headline: 'Both factors contributed equally',
-    summary: totals, action: 'Check traffic allocation and review matched examples from each segment.',
+    summary: totals, action: 'Check traffic allocation. ' + rateReview,
   };
   if (Math.abs(mix) > Math.abs(within)) return {
     verdict: 'MIX_SHIFT', headline: 'Traffic mix explains most of the change',
@@ -217,13 +250,12 @@ function assess({ id, coverage, sufficient, precise, large, delta, threshold, mi
       ? 'The share with no recorded same-day closure rose in both boroughs'
       : 'The share with no recorded same-day closure changed within boroughs',
     summary: totals,
-    action: 'Compare closure timestamps and request volumes in both boroughs before changing staffing.',
+    action: rateReview,
   };
-  const leading = segments.reduce((a, b) => b.within * delta > a.within * delta ? b : a);
   return {
     verdict: 'RATE_SHIFT', headline: 'Rates shifted within segments',
     summary: differentDirections ? `Segment rates moved in opposite directions. ${totals}` : totals,
-    action: `Review matched examples from ${leading.name} first. Check labels and policy history before proposing a change.`,
+    action: rateReview,
   };
 }
 
@@ -268,21 +300,21 @@ export function investigate(id = 'mix', { threshold = 2, rows, coverage: declare
       ? `${number(baseline.n)} and ${number(current.n)} classified observations meet the minimum counts.`
       : 'Each window needs 100 observations, at least 10 of each outcome and 30 observations per segment.' },
     { label: '95% interval', pass: precise,
-      detail: `[${ci[0].toFixed(2)}, ${ci[1].toFixed(2)}] pp ${precise ? 'excludes' : 'includes'} zero.` },
+      detail: `[${decisionNumber(ci[0])}, ${decisionNumber(ci[1])}] pp ${precise ? 'excludes' : 'includes'} zero.` },
     { label: 'Threshold', pass: large,
-      detail: `Absolute change of ${Math.abs(delta).toFixed(2)} pp ${large ? 'meets' : 'falls below'} the ${threshold} pp threshold.` },
+      detail: `Absolute change of ${decisionNumber(Math.abs(delta), threshold)} pp ${large ? 'meets' : 'falls below'} the ${threshold} pp threshold.` },
     { label: 'Reconciliation', pass: reconciled, detail: reconciled
-      ? `Mix (${signed(mix)}) and rates (${signed(within)}) sum to ${signed(delta)} before rounding.`
+      ? `Mix (${signed(mix)}) and rates (${signed(within)}) sum to ${signed(delta, threshold)} before rounding.`
       : 'No complete segment breakdown is available.' },
   ];
   const material = checks.every(check => check.pass);
-  const segmentReview = screenSegments(segments, threshold, complete, sufficient, material);
-  const assessment = assess({ id, coverage, sufficient, precise, large, delta, threshold, mix, within, segments });
+  const segmentReview = screenSegments({ id, segments, threshold, complete, sufficient, material });
+  const assessment = assess({ id, coverage, sufficient, precise, large, delta, threshold, mix, within, segments, segmentReview });
   if (segmentReview.masked) {
     assessment.headline = id === 'offset' ? 'A flat total hides two opposing shifts' :
       'The total did not trigger an alert. Check individual groups.';
     assessment.summary = 'After adjusting for multiple comparisons, review ' +
-      segmentReview.items.filter(s => s.flagged).map(s => s.name + ' (' + signed(s.delta) + ')').join(', ') + '.';
+      segmentReview.items.filter(s => s.flagged).map(s => s.name + ' (' + signed(s.delta, threshold) + ')').join(', ') + '.';
     assessment.action = segmentReview.action;
   }
   return {

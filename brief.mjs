@@ -24,11 +24,11 @@ export function brief(d, report, decision) {
     <h1>${esc(d.headline)}</h1><p>${esc(d.summary)}</p>
     <div class="memo-numbers">
     <div>Baseline<b>${pct(d.baseline.rate)}</b></div><div>Current<b>${pct(d.current.rate)}</b></div>
-    <div>Change<b>${signed(d.delta)} pp</b></div><div>Alert threshold<b>${d.threshold} pp</b></div></div>
+    <div>Change<b>${signed(d.delta,d.threshold)} pp</b></div><div>Alert threshold<b>${d.threshold} pp</b></div></div>
     <h2>${d.complete?'What changed':'Coverage limits'}</h2>
     ${d.complete?split:incomplete()}
     <h2>Evidence checks</h2><div class="memo-checks">${d.checks.map(check=>`<div><b>${check.pass?'Pass':'Hold'} · ${esc(check.label)}</b><span>${esc(check.detail)}</span></div>`).join('')}</div>
-    ${d.segmentReview?.flagged?`<p><strong>Review separately</strong> · ${d.segmentReview.items.filter(s=>s.flagged).map(s=>esc(s.name)+' '+signed(s.delta)+' pp').join(' · ')}</p>`:''}
+    ${d.segmentReview?.flagged?`<p><strong>Review separately</strong> · ${d.segmentReview.items.filter(s=>s.flagged).map(s=>esc(s.name)+' '+signed(s.delta,d.threshold)+' pp').join(' · ')}</p>`:''}
     <h2>Recommended next step</h2><p>${esc(d.action)}</p>
     <h2>Human decision</h2>${note}
     <div class="memo-end"><p>${provenance} The 95% interval assumes independent observations. Percentage point contributions are descriptive and may differ by rounding.</p>

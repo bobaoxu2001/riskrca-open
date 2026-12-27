@@ -71,20 +71,33 @@ function sameSegment(row, rebuilt) {
     ['delta','mix','within'].every(k => near(row[k],rebuilt[k]));
 }
 
+// Use only the count-derived screen and effects from the two independent
+// standardization paths. The original three-example policy had no group gate.
+function ratePlan(id, {screen,segments,delta}, legacy) {
+  const eligible = new Set(screen.filter(group => group.flagged).map(group => group.name));
+  const ranked = segments.filter(row => (legacy || eligible.has(row.name)) &&
+    Math.sign(row.within) === Math.sign(delta)).sort((a,b) =>
+      Math.abs(b.within) - Math.abs(a.within) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  if (id === 'public') {
+    if (!ranked.length) return 'Review overall closure timestamps and request volumes before prioritizing a borough.';
+    const where = ranked.length > 1 ? 'both boroughs' : ranked[0].name;
+    return `Compare closure timestamps and request volumes in ${where} before changing staffing.`;
+  }
+  if (!ranked.length) return 'Review the overall rate change and gather more evidence before prioritizing any group.';
+  return `Review matched examples from ${ranked[0].name} first. Check labels and policy history before proposing a change.`;
+}
+
 // The public tools currently return a sentence rather than an action code.
 // Bind the exact recommendation to the independently calculated policy.
-function recommendation(code,id,recomputed) {
+function recommendation(code,id,recomputed,legacy) {
   switch (code) {
     case 'GATHER_DATA': return 'Complete collection and resolve unknown outcomes before comparing the two windows.';
     case 'MONITOR': return 'Keep monitoring and repeat the comparison on the next matched window.';
-    case 'REVIEW_SEGMENTS': return 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.';
+    case 'REVIEW_SEGMENTS': return id === 'public' ? ratePlan(id,recomputed,legacy)
+      : 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.';
     case 'CHECK_MIX': return 'Check the change in traffic composition and track rates at fixed segment weights before adjusting policy.';
-    case 'REVIEW_RATES': {
-      if (id==='public') return 'Compare closure timestamps and request volumes in both boroughs before changing staffing.';
-      const {segments,delta} = recomputed;
-      const [leader] = [...segments].sort((a,b) => (b.within-a.within)*delta);
-      return `Review matched examples from ${leader.name} first. Check labels and policy history before proposing a change.`;
-    }
+    case 'REVIEW_RATES': return ratePlan(id,recomputed,legacy);
+    case 'REVIEW_BOTH': return 'Check traffic allocation. ' + ratePlan(id,recomputed,legacy);
     default: throw new TypeError('Unexpected public review policy.');
   }
 }
@@ -172,7 +185,7 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
   const verdict = rebuilt?.verdict ?? 'INSUFFICIENT';
   // Older three-case receipts predate the adjusted per-group screen.
   const action = legacy && masked ? 'MONITOR' : rebuilt?.action ?? 'GATHER_DATA';
-  const expected = recommendation(action,id,rebuilt);
+  const expected = recommendation(action,id,rebuilt,legacy);
   const decisionOK = [evidence, strategy].every(r =>
     r.complete === complete && r.material === material && r.verdict === verdict) &&
     Array.isArray(evidence.checks) && evidence.checks.length === labels.length &&

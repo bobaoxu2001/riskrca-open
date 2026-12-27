@@ -1,0 +1,1078 @@
+{
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512,
+    "collaboration": true
+  },
+  "node": "v22.22.0",
+  "sha256": {
+    "agent-manifest.json": "c66db64c4853721a7e63b62d3a7d342ddb83be8648855bb12a1f35ed9a8399fa",
+    "./riskrca.network.json": "0956775e5d92d0f531d1f2883629afa43c8af83f1a3c81243cb83021c6d91f21",
+    "evidence.mjs": "e0c6f01ca924bcf5ca64093f8d68922a4bf39d51c5a6d94b4e738453a387bfd2",
+    "public-data.mjs": "d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de",
+    "protocol-actions.mjs": "11d2cc97f016b7f3041c2f1cc0256561391d5ed3e09953be626badb22e29dd9e",
+    "site-actions.js": "03ac1071ab4363d28f3f973ef41174646b07706b759e8989988d597f1786ed98",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+    "model-collaboration.mjs": "ec9921b6f6c74178326a3bc5e1bbb978bf3df0b14b225fb78f5135ba5a814cef"
+  },
+  "trials": [
+    {
+      "test": "sequenceMix",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Investigate case mix at 2 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for mix at 2 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1662,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1967,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "mix, 2, coverage"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1101,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_verify_evidence"
+          ],
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1231,
+          "outputTokens": 41,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2086,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "mix, 2, weighted contributions"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1098,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_attribute_change"
+          ],
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1161,
+          "outputTokens": 42,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2207,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "mix, 2, recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1093,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_review_strategy"
+          ],
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1044,
+          "outputTokens": 35,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1885,
+          "outputTokens": 78,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "mix": 8,
+          "within": -1,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MIX_SHIFT",
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Verdict: MIX_SHIFT  \nFinding: The overall rejection share increased by 7 pp despite all individual segment rates falling, driven by a +8.00 pp shift in traffic mix that was partially offset by -1.00 pp from declining within-segment rates.\n\nRecommended human next step: Check the change in traffic composition and track rates at fixed segment weights before adjusting policy."
+    },
+    {
+      "test": "sequencePartial",
+      "id": "partial",
+      "threshold": 2,
+      "prompt": "Investigate case partial at 2 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for partial at 2 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1662,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2030,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "partial, 2, coverage"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1101,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_verify_evidence"
+          ],
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1275,
+          "outputTokens": 29,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2132,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "partial, 2, next step"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1094,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_review_strategy"
+          ],
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1036,
+          "outputTokens": 32,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1793,
+          "outputTokens": 61,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "complete": false,
+          "verdict": "INSUFFICIENT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "complete": false,
+          "verdict": "INSUFFICIENT",
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Verdict: INSUFFICIENT  \nThe France sample shows a 0.74 pp decline in rejection rate, but coverage is incomplete due to 11 unknown outcomes, preventing any valid attribution or market trend inference.\n\nHuman next step: Complete collection and resolve unknown outcomes before comparing the two windows."
+    },
+    {
+      "test": "sequenceDrift",
+      "id": "drift",
+      "threshold": 4,
+      "prompt": "Investigate case drift at 4 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for drift at 4 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1662,
+          "outputTokens": 29,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "drift",
+                "threshold": 4
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1965,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "drift,4,coverage"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1101,
+          "outputTokens": 29,
+          "finish": "stop",
+          "available": [
+            "website_verify_evidence"
+          ],
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "drift",
+                "threshold": 4
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1231,
+          "outputTokens": 44,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2087,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "drift,4,group_vs_weighted"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1100,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_attribute_change"
+          ],
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "drift",
+                "threshold": 4
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1150,
+          "outputTokens": 40,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2209,
+          "outputTokens": 26,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "drift,4,what_next"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1094,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_review_strategy"
+          ],
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "drift",
+                "threshold": 4
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1031,
+          "outputTokens": 32,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1873,
+          "outputTokens": 54,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 4,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 4,
+          "complete": true,
+          "verdict": "RATE_SHIFT",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 4,
+          "complete": true,
+          "mix": 0,
+          "within": 4,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 4,
+          "complete": true,
+          "verdict": "RATE_SHIFT",
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Verdict: RATE_SHIFT  \nFinding: A 4 pp rate increase is driven entirely by within-segment changes, with no contribution from traffic mix.  \n\nRecommended human next step: Review matched examples from New first. Check labels and policy history before proposing a change."
+    },
+    {
+      "test": "sequenceOffset",
+      "id": "offset",
+      "threshold": 2,
+      "prompt": "Investigate case offset at 2 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for offset at 2 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1662,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "offset",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1975,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "offset, 2, coverage"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1101,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_verify_evidence"
+          ],
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "offset",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1224,
+          "outputTokens": 43,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2097,
+          "outputTokens": 24,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "offset, 2, decomposition"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1097,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_attribute_change"
+          ],
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "offset",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1145,
+          "outputTokens": 42,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2218,
+          "outputTokens": 25,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "offset, 2, recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1093,
+          "outputTokens": 27,
+          "finish": "stop",
+          "available": [
+            "website_review_strategy"
+          ],
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "offset",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1034,
+          "outputTokens": 29,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1880,
+          "outputTokens": 76,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "offset",
+          "threshold": 2,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "offset",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MONITOR",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "offset",
+          "threshold": 2,
+          "complete": true,
+          "mix": 0,
+          "within": 0,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "offset",
+          "threshold": 2,
+          "complete": true,
+          "verdict": "MONITOR",
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Verdict: MONITOR  \nFinding: At 2 pp threshold, offset shows a 20 pp increase in segment A and a 20 pp decrease in segment B, with no net change, and the shift is detectable but not statistically significant beyond synthetic limits.\n\nHuman next step: Review the flagged groups separately. Check labels and compare matched examples before changing policy."
+    },
+    {
+      "test": "sequencePublic",
+      "id": "public",
+      "threshold": 3.75,
+      "prompt": "Investigate case public at 3.75 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for public at 3.75 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 1671,
+          "outputTokens": 31,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "public",
+                "threshold": 3.75
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2092,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "verifier",
+              "arguments": {
+                "request": "public, 3.75, coverage"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1107,
+          "outputTokens": 31,
+          "finish": "stop",
+          "available": [
+            "website_verify_evidence"
+          ],
+          "calls": [
+            {
+              "name": "website_verify_evidence",
+              "arguments": {
+                "id": "public",
+                "threshold": 3.75
+              }
+            }
+          ]
+        },
+        {
+          "agent": "verifier",
+          "inputTokens": 1290,
+          "outputTokens": 57,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2231,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "attribution",
+              "arguments": {
+                "request": "public, 3.75, decomposition"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1103,
+          "outputTokens": 30,
+          "finish": "stop",
+          "available": [
+            "website_attribute_change"
+          ],
+          "calls": [
+            {
+              "name": "website_attribute_change",
+              "arguments": {
+                "id": "public",
+                "threshold": 3.75
+              }
+            }
+          ]
+        },
+        {
+          "agent": "attribution",
+          "inputTokens": 1392,
+          "outputTokens": 36,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2349,
+          "outputTokens": 28,
+          "finish": "stop",
+          "available": [
+            "website_inspect_case",
+            "verifier",
+            "attribution",
+            "strategist"
+          ],
+          "calls": [
+            {
+              "name": "strategist",
+              "arguments": {
+                "request": "public, 3.75, recommendation"
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1099,
+          "outputTokens": 30,
+          "finish": "stop",
+          "available": [
+            "website_review_strategy"
+          ],
+          "calls": [
+            {
+              "name": "website_review_strategy",
+              "arguments": {
+                "id": "public",
+                "threshold": 3.75
+              }
+            }
+          ]
+        },
+        {
+          "agent": "strategist",
+          "inputTokens": 1055,
+          "outputTokens": 38,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2009,
+          "outputTokens": 75,
+          "finish": "stop",
+          "available": [],
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "public",
+          "threshold": 3.75,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "verifier",
+          "tool": "website_verify_evidence",
+          "status": "succeeded",
+          "ok": true,
+          "id": "public",
+          "threshold": 3.75,
+          "complete": true,
+          "verdict": "MONITOR",
+          "production_action_authorized": false
+        },
+        {
+          "agent": "attribution",
+          "tool": "website_attribute_change",
+          "status": "succeeded",
+          "ok": true,
+          "id": "public",
+          "threshold": 3.75,
+          "complete": true,
+          "mix": 0.137367129292,
+          "within": 3.376052229059,
+          "production_action_authorized": false
+        },
+        {
+          "agent": "strategist",
+          "tool": "website_review_strategy",
+          "status": "succeeded",
+          "ok": true,
+          "id": "public",
+          "threshold": 3.75,
+          "complete": true,
+          "verdict": "MONITOR",
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "Verdict: MONITOR  \nThe observed rate increased by 3.51 pp in NYC 311, primarily driven by a 4.34 pp rise in Brooklyn, below the 3.75 pp threshold but warranting attention due to segment-level divergence.\n\nRecommended human next step: Compare closure timestamps and request volumes in Brooklyn before changing staffing."
+    }
+  ]
+}

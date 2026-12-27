@@ -16,7 +16,7 @@ Counts are **events / classified observations**. Changes, contributions and inte
 
 **Traffic mix.** Established advertisers went from 400/8,000 to 160/4,000. New advertisers went from 500/2,000 to 1,440/6,000. The observed rate fell one point in both segments. The higher-rate segment grew from 20% to 60% of traffic. That shift lifted the aggregate from 9% to 16%. At the original weights the current rate would be 8%. The adjusted interval for new advertisers includes zero. A one-point decline in that sample alone cannot establish an underlying improvement.
 
-**Rate drift.** Using the same baseline and unchanged weights, the second window has 640/8,000 and 660/2,000. The larger segment contributes 2.4 points, the smaller 1.6. A reviewer prioritizing total impact starts with the larger segment. At a 5 pp threshold the aggregate returns `MONITOR`, but the smaller group's 8 pp change still warrants review.
+**Rate drift.** Using the same baseline and unchanged weights, the second window has 640/8,000 and 660/2,000. The larger segment contributes 2.4 points, the smaller 1.6. At the default 2 pp threshold both groups pass their screens, so the reviewer starts with Established. At 4 pp, the aggregate still meets the threshold, but Established changed by only 3 pp. New changed by 8 pp and becomes the first group to review. At 5 pp the aggregate returns `MONITOR` and New still warrants a separate review.
 
 **France sample.** The source is RiskRCA's frozen aggregate of the TikTok Commercial Content API under the matched Monday sampling plan `matched-monday-fr.v1`. The two windows are July 27 and August 3, 2026. The denominator excludes 8 of 642 and 3 of 200 selected ads with unknown classification. The numerator counts classified ads with a nonempty applicable rejection reason. A quota interrupted pagination. The sample cannot support a market-wide estimate or a segment breakdown.
 
@@ -51,6 +51,8 @@ Their sum is exactly 100 × (w₁r₁ − w₀r₀). Summing over segments recov
 4. The absolute point estimate must reach the chosen threshold, initially 2 pp and adjustable from 0 to 10. Crossing it does not show that the entire interval exceeds that threshold. The earlier release used a fixed 5 pp threshold. The archive remains unchanged.
 5. The contributions must reconcile. The larger absolute contribution determines the primary factor. Equal magnitudes on a material change yield a joint finding. Incomplete, unverified or sparse evidence returns `INSUFFICIENT`. An imprecise or below-threshold change with sufficient data returns `MONITOR`.
 
+Checks use the calculated values before display rounding. Rate changes are normalized to 12 decimal places for comparisons. Check details usually show two decimals and retain extra digits if rounding would hide a nonzero interval endpoint or change how a value compares with the threshold. For example, a 1.999 pp change falls below a 2 pp threshold.
+
 ## Review individual groups
 
 Inspect `segmentReview` even when the net change is zero. The screen tests changes **in group rates**. A small segment can have a large rate change and a small weighted contribution to the total.
@@ -59,6 +61,10 @@ Inspect `segmentReview` even when the net change is zero. The screen tests chang
 - The comparison needs complete coverage and adequate aggregate sample size. A group needs 100 observations per window and at least 10 of each outcome per window. The same interval formulas apply with the adjusted quantile. The adjusted interval must exclude zero and the absolute observed group change must reach the chosen threshold. The screen does not require an aggregate alert.
 - In the offset case, group A changes by +20 pp with an adjusted interval of [+16.56, +23.44]. B changes by −20 pp with [−23.44, −16.56]. Both pass the default 2 pp screen.
 - `REVIEW` means at least one eligible group triggered. Review each flagged group separately. If none triggered, `HELD` indicates incomplete coverage, missing groups or inadequate counts, and `CLEAR` indicates all groups were screened with no trigger. `masked` means a group triggered while the aggregate alert did not. A trigger never authorizes enforcement.
+
+For a rate-driven or joint finding, the first group to review must pass its own screen and move in the direction of the overall change. Among those groups, the largest absolute weighted rate contribution gets priority. Equal contributions use group name order as a deterministic tie-break only. If no group qualifies, investigate the aggregate and collect more evidence before naming a priority. Joint findings also call for a traffic allocation check. Opposing flags remain visible for separate review.
+
+For NYC 311, compare closure timestamps and request volumes in the boroughs that passed the screen. At 3 pp the aggregate triggers and only Brooklyn passes the borough screen. At 4 pp the aggregate stays below threshold and Brooklyn still warrants a check. Neither result establishes a change in repair time.
 
 These are approximate descriptive intervals under independent-binomial assumptions. The adjustment covers the prespecified group family for one comparison. It does not correct for repeated explorations, clustering by advertiser or address, correlated windows, missing pages or selection bias. It does not quantify uncertainty in the mix or within contributions. For complete administrative extracts, the observed shares describe the extract exactly. Intervals are a model-based sensitivity check only.
 

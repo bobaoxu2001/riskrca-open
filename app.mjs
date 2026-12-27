@@ -20,7 +20,7 @@ const show=(title,html,wide=false)=>{
   set('dialogTitle',title);
   $('body').innerHTML=html;
   $('modal').classList.toggle('wide',wide);
-  $('modal').showModal();
+  if(!$('modal').open)$('modal').showModal();
   $('modal').scrollTop=0;
 };
 const close=()=>$('modal').close();
@@ -33,10 +33,10 @@ $('modal').addEventListener('click',e=>{
 const pct=v=>fmt(v)+'%';
 const counts=w=>number(w.rejected)+' / '+number(w.n);
 const passCount=d=>d.checks.filter(c=>c.pass).length;
-const interval=d=>d.ci.map(signed).join(' to ')+' pp';
+const interval=d=>d.ci.map(v=>signed(v)).join(' to ')+' pp';
 function explain(agent,result) {
   const d=result;
-  if(agent==='risk_lead')return `${pct(d.baseline.rate)} to ${pct(d.current.rate)}. Net change of ${signed(d.delta)} pp.`;
+  if(agent==='risk_lead')return `${pct(d.baseline.rate)} to ${pct(d.current.rate)}. Net change of ${signed(d.delta,d.threshold)} pp.`;
   if(agent==='verifier')return !d.complete?(d.coverage==='unverified'?'Source coverage not confirmed.':'Collection incomplete. Attribution blocked.'):`${passCount(d)}/5 checks passed. 95% interval of ${interval(d)}.`;
   if(agent==='attribution')return d.complete?`Mix ${signed(d.mix)} pp. Within segments ${signed(d.within)} pp.`:'Attribution withheld until coverage is confirmed.';
   return d.action;
@@ -98,15 +98,35 @@ function figures(){
   const d=data;
   const group=(label,w)=>`<div><small>${label}</small><strong>${fmt(w.rate)}<em>%</em></strong><span>${counts(w)}</span></div>`;
   $('rates').innerHTML=group('Baseline',d.baseline)+icon('arrow')+group('Current',d.current)+
-    `<div class="change ${d.delta<0?'fall':''}"><small>Net change</small><strong>${signed(d.delta)} <em>pp</em></strong><span>Percentage points</span></div>`;
+    `<div class="change ${d.delta<0?'fall':''}"><small>Net change</small><strong>${signed(d.delta,d.threshold)} <em>pp</em></strong><span>Percentage points</span></div>`;
   draw(d,view);
   const rows=d.segments.map(s=>`<tr><td>${esc(s.name)}</td>${[s.baseline,s.current].map(w=>`<td>${pct(w.rate)}<small>${counts(w)}</small></td>`).join('')}<td>${signed(s.mix)}</td><td>${signed(s.within)}</td></tr>`);
   set('tableTitle',d.complete?(d.id==='public'?'Borough breakdown':'Segment breakdown'):d.segments.length?'Supplied counts':'Sample coverage');
   $('breakdown').innerHTML=!d.complete&&d.segments.length?
-    `<table><thead><tr><th>Group</th><th>Known rate · prior</th><th>Current</th><th>Unknowns</th></tr></thead><tbody>${d.segments.map(s=>`<tr><td>${esc(s.name)}</td><td>${pct(s.baseline.rate)}</td><td>${pct(s.current.rate)}</td><td>${s.baseline.unknown||0} / ${s.current.unknown||0}</td></tr>`).join('')}</tbody></table>`:d.complete?`<table><thead><tr><th>Segment</th><th>Baseline</th><th>Current</th><th>Mix (pp)</th><th>Rate (pp)</th></tr></thead>
+    `<table><thead><tr><th>Group</th><th>Known rate · prior</th><th>Current</th><th>Unknowns</th></tr></thead><tbody>${d.segments.map(s=>`<tr><td>${esc(s.name)}</td><td>${pct(s.baseline.rate)}</td><td>${pct(s.current.rate)}</td><td>${s.baseline.unknown||0} / ${s.current.unknown||0}</td></tr>`).join('')}</tbody></table>`:d.complete?`<table><thead><tr><th>Segment</th><th>Baseline</th><th>Current</th><th>Mix effect<br>(pp)</th><th>Rate effect<br>(pp)</th></tr></thead>
     <tbody>${rows.join('')}<tr><td>Total</td><td>${pct(d.baseline.rate)}</td><td>${pct(d.current.rate)}</td><td>${signed(d.mix)}</td><td>${signed(d.within)}</td></tr></tbody></table>`:
     `<table><thead><tr><th>Window</th><th>Selected</th><th>Unknown</th><th>Rejected / known</th></tr></thead><tbody>
     ${[d.baseline,d.current].map(w=>`<tr><td>${w.date}</td><td>${w.n+w.unknown}</td><td>${w.unknown}</td><td>${counts(w)}</td></tr>`).join('')}</tbody></table>`;
+  const note=$('contributionNote');
+  note.hidden=!d.complete;
+  note.textContent='';
+  if(d.complete){
+    // Show the arithmetic behind the most easily confused rate contribution.
+    const eligible=d.segments.filter((s,i)=>s.delta!==0&&d.segmentReview.items[i].sufficient);
+    const flagged=d.segments.filter((s,i)=>d.segmentReview.items[i].flagged);
+    const sameDirection=flagged.filter(s=>s.within*d.delta>0);
+    const segments=sameDirection.length?sameDirection:flagged.length?flagged:eligible;
+    const row=segments.sort((a,b)=>Math.abs(b.delta-b.within)-Math.abs(a.delta-a.within))[0];
+    note.textContent='The last two columns show contributions to the total in percentage points.';
+    if(row){
+      const share=(row.baseline.weight+row.current.weight)/2;
+      const deltaText=signed(row.delta,d.threshold),effectText=signed(row.within);
+      const shareText=signed(share).replace(/^\+/,'');
+      const numeric=label=>Number(label.replace('−','-'));
+      const approx=Math.abs(numeric(shareText)*numeric(deltaText)/100-numeric(effectText))>1e-12;
+      note.textContent=`${row.name} · ${deltaText} pp rate change × ${shareText}% average share ${approx?'≈':'='} ${effectText} pp of the total change.`;
+    }
+  }
   $('threshold').value=d.threshold;
   set('thresholdValue',d.threshold+' pp');
   set('sensitivity',!d.complete?'Coverage failed. Lowering the threshold cannot unlock attribution.':
@@ -296,16 +316,23 @@ select(shared.includes(requested)?requested:'mix');
 
 
 // A recorded excerpt is intentionally separate from guided runs and live chat.
-$('modelTest').onclick=()=>{
+function replayNav(city) {
+  return `<div class="replay-nav" role="group" aria-label="Recorded model runs">
+    <button data-replay="mix" aria-pressed="${city===false}">Traffic mix</button>
+    <button data-replay="city" aria-pressed="${city===true}">NYC 311</button>
+    <button data-replay="traces" aria-pressed="${city==='traces'}">Agent calls</button>
+  </div>`;
+}
+function showMixReplay(){
   const d=investigate('mix',{threshold:2});
   show('Four successful reads. One wrong answer.',`
-    <div class="replay">
+    <div class="replay">${replayNav(false)}
     <p>Traffic mix · 2 pp threshold · Recorded Qwen3-0.6B trial on a local Mac</p>
     <blockquote><small>Model answer · excerpt</small>“The observed rate moved from 16 pp to 7 pp, meeting the 2 pp threshold.”</blockquote>
     <div class="recount">
       <div><small>Baseline</small><strong>${pct(d.baseline.rate)}</strong>${counts(d.baseline)}</div>
       <div><small>Current</small><strong>${pct(d.current.rate)}</strong>${counts(d.current)}</div>
-      <div><small>Change</small><strong>${signed(d.delta)} pp</strong>${signed(d.mix)} mix · ${signed(d.within)} rates</div>
+      <div><small>Change</small><strong>${signed(d.delta,d.threshold)} pp</strong>${signed(d.mix)} mix · ${signed(d.within)} rates</div>
     </div>
     <p><b>The rate rose.</b> The model used the ending rate as the starting rate and treated the change as an endpoint.</p>
     <details><summary>How were the four results obtained?</summary>
@@ -315,4 +342,48 @@ $('modelTest').onclick=()=>{
     <div class="toolbox"><a class="primary" href="?case=mix" target="_blank" rel="noopener">Inspect counts in a new tab ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/model-evaluation.md" target="_blank" rel="noopener">All model trials ↗</a></div>
     </div>`,true);
 };
-if(location.hash==='#model-replay')$('modelTest').click();
+function showCityReplay(){
+  const d=investigate('public',{threshold:3.75});
+  const brooklyn=d.segmentReview.items.find(s=>s.name==='Brooklyn');
+  show('One answer. Both sides of the threshold.',`
+    <div class="replay">${replayNav(true)}
+    <p>NYC 311 · Recorded Qwen3-4B trial · Counts only, no verifier call</p>
+    <blockquote class="quotes"><small>Two excerpts from the same answer</small>
+      <span>“a delta of +3.51 pp, <b>above</b> the 3.75 pp threshold.”</span>
+      <span>“The rate increased by 3.51 pp, which is <b>below</b> the 3.75 pp threshold for alert.”</span>
+    </blockquote>
+    <div class="recount">
+      <div><small>Two boroughs</small><strong>${signed(d.delta,d.threshold)} pp</strong>${d.material?'Review':'Monitor'}</div>
+      <div><small>Threshold</small><strong>${d.threshold} pp</strong>Same for both</div>
+      <div><small>Brooklyn</small><strong>${signed(brooklyn.delta,d.threshold)} pp</strong>${brooklyn.flagged?'Review':'Monitor'}</div>
+    </div>
+    <p><b>Only Brooklyn crosses the threshold.</b> The overall rise is smaller. Brooklyn also passes the adjusted interval check. Review closure timestamps before changing staffing.</p>
+    <details><summary>What did the model see?</summary>
+      <p>The model read counts for heat and hot water requests. It stopped before checking either borough. The rate measures requests with no recorded closure on the filing date. It cannot tell us when a repair happened. These figures are recalculated from the public counts.</p>
+      <a href="./data/model-sequence.json" download>Download all five trials with the full answers</a>
+    </details>
+    <div class="toolbox">${crossCheck(d)}<a href="./sources/nyc-311.json" target="_blank" rel="noopener">Source counts ↗</a></div>
+    </div>`,true);
+}
+async function showTraces(){
+  show('Did the model wait for evidence?',`<div class="replay">${replayNav('traces')}
+    <div id="trace-panel" aria-live="polite">Loading recorded calls…</div></div>`,true);
+  const panel=$('trace-panel');
+  try {
+    const {mountTraces}=await import('./trace-view.mjs');
+    if(panel.isConnected)await mountTraces(panel);
+  } catch {
+    panel.textContent='The two trial files could not be compared. Reopen this view to try again.';
+  }
+}
+$('modelTest').onclick=showMixReplay;
+$('body').addEventListener('click',e=>{
+  const choice=e.target.closest('[data-replay]');
+  if(!choice||choice.getAttribute('aria-pressed')==='true')return;
+  if(choice.dataset.replay==='traces')showTraces();
+  else if(choice.dataset.replay==='city')showCityReplay();else showMixReplay();
+  document.querySelector('[data-replay][aria-pressed=true]').focus({preventScroll:true});
+});
+if(location.hash==='#model-replay')showMixReplay();
+if(location.hash==='#nyc-replay')showCityReplay();
+if(location.hash==='#model-traces')showTraces();

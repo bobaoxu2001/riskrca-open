@@ -24,6 +24,7 @@ const actions = [
 const runs = [
   ["mix",2,"MIX_SHIFT","CHECK_MIX"],
   ["drift",2,"RATE_SHIFT","REVIEW_RATES"],
+  ["drift",4,"RATE_SHIFT","REVIEW_RATES"],
   ["partial",2,"INSUFFICIENT","GATHER_DATA"],
   ["offset",2,"MONITOR","REVIEW_SEGMENTS"],
   ["public",2,"RATE_SHIFT","REVIEW_RATES"],

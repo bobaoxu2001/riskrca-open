@@ -12,12 +12,16 @@ In the first case, the rejection rate **falls one percentage point in each group
 
 [Replay a recorded model error](https://riskrca-open.vercel.app/#model-replay). In one local trial Qwen3-0.6B obtained four matching reads and still described a move from 16 pp to 7 pp. The counts were 900 / 10,000 and 1,600 / 10,000. Seven points was the change. The prompt named the tools and the first call format was constrained. The model requested the calls together. [Inspect the calls, other attempts, failures and limitations](docs/model-evaluation.md).
 
-The live chat panel lists confirmed reads by case and threshold, then recalculates the numbers next to the answer. A second site goes further by checking the operations with its own arithmetic.
+[Try a second recorded error with 20,839 NYC 311 requests](https://riskrca-open.vercel.app/#nyc-replay). In a [new 4B run](data/model-sequence.json), a single answer says +3.51 pp is both above and below a 3.75 pp threshold. Open the second site at that exact threshold. The overall result calls for monitoring, while Brooklyn (+4.34 pp) warrants review.
+
+The live chat panel lists confirmed reads by case and threshold, then recalculates the numbers next to the answer. If a turn reads counts but skips the evidence check, use **Run rule-based check**. It performs fresh reads for that exact example and threshold without changing the conversation. A second site checks the operations with its own arithmetic.
+
+[Compare the recorded calls](https://riskrca-open.vercel.app/#model-traces). With the same five initial questions and model weights, ordered completions went from **0/5 to 5/5**. The lead saw four choices and received a reminder at each step. The runtime blocked calls that violated the sequence. These results measure tool use. For instance, the NYC response still leaves the comparison ambiguous even though only Brooklyn crosses the shared threshold. Expand any of the five paired examples to see the original question, the tools the model selected and both responses. These are recorded MLX experiments. To test your own provider, use **Agent chat** and open the model investigation. The separate **Run agents** button always uses the local rule-based policy.
 
 ## Reproduce a decision
 
 1. Open **Traffic mix**, select **Rates**, then **What if**. Slide between the original weights and the current ones to see the rate move from 8% to 16%. Select **Run agents**. The four browser agents perform real tool calls under a local, deterministic policy. This path needs no account, key or paid inference. The mix contribution is +8 pp. Within-group changes contribute −1 pp. Open a tool result to inspect the counts, threshold and outcome.
-2. Choose **Rate drift**. The same baseline now moves by 4 pp entirely within groups. Under **Evidence**, move the threshold to 5 pp. The recommendation changes to monitoring and the previous run and review are cleared.
+2. Choose **Rate drift**. The same baseline now moves by 4 pp entirely within groups. Under **Evidence**, move the threshold to 5 pp. The aggregate moves to monitoring, but the New group still needs review. At 4 pp, New is the only group flagged and the recommended first review. Changing the threshold clears the previous run and review.
 3. Choose **France sample** and run again. The verifier finds incomplete collection and 11 unknown outcomes. The lead skips attribution. Try both extremes in **What if**. The 11 unresolved outcomes alone can change the sign of the selected-sample difference, even before considering missing pages.
 4. Open [Offsetting shifts](https://riskrca-open.vercel.app/?case=offset). The total stays at 15%. One group rises from 5% to 25% while another falls by 20 points. Inspect **Evidence** for separate alerts that can change the review action even when the total gives no alert.
 5. Open [NYC 311](https://riskrca-open.vercel.app/?case=public). Examine 20,839 public heat and hot water requests in the Bronx and Brooklyn. The share without a closure recorded on the filing date rises from 86.11% to 89.63%. The larger contribution comes from changes inside boroughs. This measure describes timestamps. It cannot tell us when a repair happened. [Open the queries and aggregate counts](sources/nyc-311.json). Run `node scripts/check-nyc.mjs --live` to compare the snapshot against two counting methods on NYC Open Data.
@@ -74,7 +78,7 @@ Use Node.js 22 or newer. No application dependencies need to be installed.
 
 ```sh
 node --test --test-concurrency=1 'tests/*.test.mjs'
-node scripts/model-audit.mjs docs/model-*.json
+node scripts/model-audit.mjs docs/model-*.json data/model-*.json
 node scripts/check-nyc.mjs
 git clone https://github.com/cognizant-ai-labs/agentic-web.git ../agentic-web
 git -C ../agentic-web checkout 3655714f0182f834c561b78ba012a9c604b569c1
@@ -87,6 +91,7 @@ From another terminal in this folder, open http://127.0.0.1:8080/ or run the opt
 
 ```sh
 node tests/workspace-browser.mjs http://127.0.0.1:8080/
+node tests/decision-browser.mjs http://127.0.0.1:8080/
 node tests/protocol-browser.mjs http://127.0.0.1:8080/
 node tests/what-if-browser.mjs http://127.0.0.1:8080/
 node tests/brief-browser.mjs http://127.0.0.1:8080/

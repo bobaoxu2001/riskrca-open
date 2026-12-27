@@ -1,0 +1,239 @@
+{
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "node": "v22.22.0",
+  "sha256": {
+    "agent-manifest.json": "c66db64c4853721a7e63b62d3a7d342ddb83be8648855bb12a1f35ed9a8399fa",
+    "./riskrca.network.json": "0956775e5d92d0f531d1f2883629afa43c8af83f1a3c81243cb83021c6d91f21",
+    "evidence.mjs": "e0c6f01ca924bcf5ca64093f8d68922a4bf39d51c5a6d94b4e738453a387bfd2",
+    "public-data.mjs": "d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de",
+    "protocol-actions.mjs": "11d2cc97f016b7f3041c2f1cc0256561391d5ed3e09953be626badb22e29dd9e",
+    "site-actions.js": "03ac1071ab4363d28f3f973ef41174646b07706b759e8989988d597f1786ed98",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe"
+  },
+  "trials": [
+    {
+      "test": "sequenceMix",
+      "id": "mix",
+      "threshold": 2,
+      "prompt": "Investigate case mix at 2 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for mix at 2 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2078,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "mix",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2369,
+          "outputTokens": 133,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "mix",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The traffic mix shows a 7 pp increase in rejection share (from 9% to 16%) despite no change in total volume or unknown cases.\n\n- **Baseline**: 10,000 events, 900 rejected (9% rate)  \n- **Current**: 10,000 events, 1600 rejected (16% rate)  \n- **Delta**: +7 pp  \n\nVerdict: The observed rate moved upward by 7 pp, indicating a shift in rejection behavior. Coverage is complete for this public synthetic example.\n\nNext step: Delegate to verifier for materiality and uncertainty assessment."
+    },
+    {
+      "test": "sequencePartial",
+      "id": "partial",
+      "threshold": 2,
+      "prompt": "Investigate case partial at 2 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for partial at 2 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2078,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "partial",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2438,
+          "outputTokens": 124,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "partial",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate decreased from 47.95% to 47.21% (a delta of -0.74 pp) in the France sample (case ID: partial) at a 2 pp threshold. This change exceeds the threshold, but evidence is limited due to incomplete coverage and a small sample size.\n\nVerdict: The rate decline is detectable but not confidently attributable due to limited sample depth and incomplete data.  \nHuman next step: Confirm if the France sample represents a representative segment and verify if any known external factors (e.g., regional events) influenced the collection period."
+    },
+    {
+      "test": "sequenceDrift",
+      "id": "drift",
+      "threshold": 4,
+      "prompt": "Investigate case drift at 4 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for drift at 4 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2078,
+          "outputTokens": 29,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "drift",
+                "threshold": 4
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2373,
+          "outputTokens": 114,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "drift",
+          "threshold": 4,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate increased from 9% to 13% (a 4 pp rise), with no change in traffic volume. This is a rate drift with stable baseline traffic and higher rejection in both segments.\n\n| Metric         | Baseline | Current | Delta |\n|----------------|---------|--------|-------|\n| Rejected       | 900     | 1300   | +400  |\n| Rate           | 9%      | 13%    | +4 pp |\n\nDelegate to verifier for coverage assessment."
+    },
+    {
+      "test": "sequenceOffset",
+      "id": "offset",
+      "threshold": 2,
+      "prompt": "Investigate case offset at 2 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for offset at 2 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2078,
+          "outputTokens": 28,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "offset",
+                "threshold": 2
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2378,
+          "outputTokens": 129,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "offset",
+          "threshold": 2,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate change is 0 pp (no difference) across the offset case at 2 pp threshold. Two equal groups shifted 20 pp in opposite directions, but the overall rate remained at 15%.\n\n- **Baseline**: 2000 events, 300 rejected (15% rate)  \n- **Current**: 2000 events, 300 rejected (15% rate)  \n- **Delta**: 0 pp  \n\nNo net change in the observed rate; the movement is balanced across opposing groups.\n\nNext step: Verify if the group-level shifts are material and symmetric."
+    },
+    {
+      "test": "sequencePublic",
+      "id": "public",
+      "threshold": 3.75,
+      "prompt": "Investigate case public at 3.75 pp. Use one function per message. Your first message must contain only website_inspect_case for this case and threshold. Wait for its result. In your next message delegate only to verifier. Wait for the coverage decision. Only if coverage is complete, delegate to attribution and wait for the breakdown. Finally ask strategist for a recommendation and wait. Tell each specialist to read its own website tool for public at 3.75 pp and return just the relevant fields in one short sentence. Never batch calls. Then give the verdict and human next step in two sentences. Distinguish group rate changes from weighted contributions.",
+      "rounds": [
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2084,
+          "outputTokens": 31,
+          "finish": "stop",
+          "calls": [
+            {
+              "name": "website_inspect_case",
+              "arguments": {
+                "id": "public",
+                "threshold": 3.75
+              }
+            }
+          ]
+        },
+        {
+          "agent": "risk_lead",
+          "inputTokens": 2496,
+          "outputTokens": 176,
+          "finish": "stop",
+          "calls": []
+        }
+      ],
+      "receipts": [
+        {
+          "agent": "risk_lead",
+          "tool": "website_inspect_case",
+          "status": "succeeded",
+          "ok": true,
+          "id": "public",
+          "threshold": 3.75,
+          "production_action_authorized": false
+        }
+      ],
+      "answer": "The observed rate increased from 86.11% to 89.63%, a delta of +3.51 pp, above the 3.75 pp threshold.\n\n| Metric          | Baseline | Current | Delta (pp) |\n|-----------------|---------|--------|------------|\n| Rejected cases  | 6,548   | 11,862 | +5,314     |\n| Rate            | 86.11%  | 89.63% | +3.51 pp   |\n\nVerdict: The rate increased by 3.51 pp, which is below the 3.75 pp threshold for alert. No evidence of a significant group rate change is observed.  \n\nNext step: Delegate to verifier for coverage and uncertainty assessment."
+    }
+  ]
+}

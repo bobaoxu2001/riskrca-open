@@ -51,7 +51,7 @@ export function surface(d, show){
     <div class="row"><h3>${r.masked?'What the total missed':isCity?'Borough checks':'Group checks'}</h3>
     <span class="tag ${r.flagged?'warn':''}">${r.flagged?'Review '+r.items.filter(s=>s.flagged).length+' of '+r.comparisons:r.status==='HELD'?'On hold':'No group alert'}</span></div>
     <div class="groupRows">${r.items.map(s=>`<div class="groupItem">
-      <b>${esc(s.name)}</b><strong>${signed(s.delta)} pp</strong>
+      <b>${esc(s.name)}</b><strong>${signed(s.delta,d.threshold)} pp</strong>
       <span>${signed(s.ci[0])} to ${signed(s.ci[1])}</span>
       <em class="${s.flagged?'flag':''}">${s.flagged?'Review':!s.sufficient||!d.complete?'Hold':'Monitor'}</em></div>`).join('')}</div>
     <details><summary>Why check groups separately?</summary>

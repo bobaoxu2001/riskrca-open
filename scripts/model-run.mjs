@@ -6,12 +6,18 @@ import {fileURLToPath} from 'node:url';
 import {createInterface} from 'node:readline';
 import {AgentNetwork, validateNetwork, ActionRegistry, TraceBus} from '../runtime/index.js';
 import {runAgent, DeadlineClock} from '../runtime/runner.js';
+import {collaboration, investigationQuestion} from '../model-collaboration.mjs';
 import {registerActions} from '../site-actions.js';
 
 const named = (id,threshold) => [id,threshold,`For ${id} at ${threshold} pp, use website_inspect_case, verifier, attribution (only if complete), and strategist, in that order. Do not answer until the agents have returned their tool results. What changed and what should the reviewer do?`];
 const compact = (id,threshold) => [id,threshold,`Use website_inspect_case, verifier, attribution (only for complete data), and strategist for ${id} at ${threshold} pp. Keep the same case and threshold throughout. Return only the exact verdict code from the tools, without explanation.`];
 const full = (id,threshold) => [id,threshold,`Use the site tools to run a full investigation for case ${id} at ${threshold} pp. Check evidence, break down the change if complete, and get a review recommendation.`];
+// Original questions are identical in the ordinary and staged experiments.
+// --collaborate also limits tool availability and supplies a stage reminder.
+const sequence = (id, threshold) => [id,threshold,investigationQuestion(id,threshold)];
 const cases = {
+  sequenceMix:sequence('mix',2), sequencePartial:sequence('partial',2), sequenceDrift:sequence('drift',4),
+  sequenceOffset:sequence('offset',2), sequencePublic:sequence('public',3.75),
   codeMix:compact('mix',2), codePartial:compact('partial',2), codeDrift2:compact('drift',2), codeDrift5:compact('drift',5),
   codePublic:compact('public',2), codeOffset:compact('offset',2),
 
@@ -34,9 +40,11 @@ const cases = {
   drift5:full('drift',5),
 };
 const [dir, ...argv] = process.argv.slice(2);
-const ids = argv.filter(x => x !== '--tool-first');
+const staged = argv.includes('--collaborate');
+const ids = argv.filter(x => x !== '--tool-first' && x !== '--collaborate');
+if(staged && argv.includes('--tool-first')) throw new Error('Use ordinary decoding for collaboration.');
 if (!dir || dir.startsWith('--') || ids.some(i => !Object.hasOwn(cases, i))) {
-  throw new Error('Usage: node scripts/model-run.mjs MODEL_DIR [--tool-first] [mix partial drift2 drift5 ...]');
+  throw new Error('Usage: node scripts/model-run.mjs MODEL_DIR [--tool-first|--collaborate] [mix partial drift2 drift5 ...]');
 }
 if (!ids.length) ids.push('mix');
 
@@ -47,6 +55,7 @@ const entry = manifest.networks.find(n => n.name === 'riskrca');
 const config = JSON.parse(file(entry.hocon));
 const inputs = ['agent-manifest.json', entry.hocon, 'evidence.mjs', 'public-data.mjs',
   'protocol-actions.mjs', 'site-actions.js', 'runtime/runner.js'];
+if(staged) inputs.push('model-collaboration.mjs');
 const sha256 = Object.fromEntries(inputs.map(f => [f, createHash('sha256').update(file(f)).digest('hex')]));
 
 // Identify the local action scope, without making a request to a deployment.
@@ -77,7 +86,8 @@ function readReceipt(agent, message) {
 }
 
 async function trial(test) {
-  const [id, threshold, prompt] = cases[test];
+  const [id, threshold, original] = cases[test];
+  const prompt = original;
   const actions = new ActionRegistry();
   registerActions({register: def => actions.register({base: origin, network: entry.name}, def)});
   const network = new AgentNetwork(structuredClone(config), entry.name);
@@ -106,7 +116,7 @@ async function trial(test) {
       }
       child.stdin.write(JSON.stringify({messages, tools}) + '\n');
       const {content, calls, error, ...usage} = await receive();
-      rounds.push({agent, ...usage, calls, error});
+      rounds.push({agent, ...usage, ...(staged?{available:tools.map(t=>t.function.name)}:{}), calls, error});
       console.error(test, agent, usage.outputTokens, error || calls.map(t => t.name).join(',') || 'reply');
       if (error) throw new Error(error);
       signal?.throwIfAborted();
@@ -119,6 +129,7 @@ async function trial(test) {
   const ctx = {network, manifest, actions, llm, trace, composition, baseOrigin: origin,
     displayOrigin: new URL(origin).host, isTop: true, frontMan: entry.front_man,
     history: [], slyData: {}, confirmWebsiteActions: async () => false};
+  if(staged)ctx.llm=collaboration({provider:llm,trace,base:origin,id,threshold});
   let answer, error;
   try {
     answer = (await runAgent(ctx, ctx.frontMan, prompt, null, [])).text;
@@ -132,6 +143,7 @@ async function trial(test) {
 
 try {
   const model = await receive();
+  if(staged)model.collaboration=true;
   console.error('Model ready');
   const trials = [];
   for (const id of ids) trials.push(await trial(id));

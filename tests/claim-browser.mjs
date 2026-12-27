@@ -25,7 +25,7 @@ try{
   const page=await context.newPage();
   page.setDefaultTimeout(12000);
   page.on('pageerror',error=>errors.push(error.message));
-  let approve=false;
+  let approve=false, holdManifest;
   await context.route('**/*',async route=>{
     const req=route.request(), url=new URL(req.url()), peer=url.origin===publisher;
     const file=url.pathname.slice(1)||'index.html';
@@ -38,6 +38,7 @@ try{
     const contentType=/\.m?js$/.test(file)?'text/javascript':undefined;
     const headers=peer?{'Access-Control-Allow-Origin':'*'}:csp;
     if(file==='favicon.ico') return route.fulfill({status:204});
+    if(peer && file==='agent-manifest.json' && holdManifest) await holdManifest;
     await route.fulfill({path:join(peer?root:stage,file),contentType,headers});
   });
   const loc=s=>page.locator(s);
@@ -55,7 +56,42 @@ try{
     });
     assert.deepEqual(overflow,[],mode+' width '+width+' '+JSON.stringify(overflow));
   };
-  await page.goto(caller+'/#local',{waitUntil:'networkidle'});
+  // Wait until the page has handled same-document navigation, including
+  // cleanup. A hash change alone must not make a public request.
+  const navigate=hash=>page.evaluate(hash=>new Promise(resolve=>{
+    if(location.hash===hash)return resolve();
+    addEventListener('hashchange',()=>resolve(),{once:true});
+    location.hash=hash;
+  }),hash);
+  const selection=async(id,value)=>{
+    assert.equal(await loc('#case').inputValue(),id);
+    assert.equal(await loc('#threshold').inputValue(),value);
+    assert.equal(await loc('#connect').isDisabled(),!id||!value);
+  };
+  await page.goto(caller+'/#case=public&threshold=3.75',{waitUntil:'networkidle'});
+  await selection('public','3.75');
+  assert.match(await content('#case-description'),/NYC/);
+  assert.doesNotMatch(await content('#intro'),/ad rejection/i);
+  await navigate('#case=offset&threshold=0');
+  await selection('offset','0');
+  assert.match(await content('#case-description'),/opposite/);
+  assert.equal(await loc('#threshold option[data-exact]').count(),0);
+  await navigate('#case=drift&threshold=4.50');
+  await selection('drift','4.5');
+  for(const raw of ['', '%20', '0x2', '-1', '10.01', 'NaN', 'Infinity', '1e-9999', '2&threshold=3']){
+    await navigate('#case=public&threshold='+raw);
+    await selection('public','');
+    assert.match(await content('#status'),/valid threshold/);
+    await loc('#consent').evaluate(form=>form.requestSubmit());
+    assert.equal(await loc('#outcome').isVisible(),false);
+  }
+  await navigate('#case=unknown&threshold=3.75');
+  await selection('','3.75');
+  await loc('#case').selectOption('public');
+  await selection('public','3.75');
+  assert.equal(await loc('#status').isVisible(),false);
+  await click('#local-link');
+  await loc('#local').waitFor();
   await page.evaluate(()=>document.fonts.ready);
   assert.equal(await loc('#local').isVisible(),true);
   assert.equal(await loc('#connect').isVisible(),false);
@@ -67,6 +103,7 @@ try{
   assert.equal(await content('#local-title'),'Right total. Wrong explanation.');
   assert.equal(await loc('#local-table .mismatch').count(),4);
   assert.match(await content('#local-source'),/unverified/);
+  assert.match(await content('#download-claim'),/original/i);
   await capture('file-wrong');
   await click('#apply-fix');
   assert.equal(await loc('#local-result').getAttribute('data-state'),'matched');
@@ -85,7 +122,15 @@ try{
   await upload(original);
   await loc('#local-result[data-state=rejected]').waitFor();
   const valid=await data('example.json');
-  for (const bytes of ['{"secret":"hidden"}', Buffer.of(0xff), ' '.repeat(32769)]){
+  const schema=JSON.parse(await data('claim.schema.json'));
+  const control=new RegExp(schema.$defs.row.properties.name.not.pattern);
+  assert.ok(control.test('A\nB')&&!control.test('纽约'));
+  const unicode=valid.replace('Established','纽约');
+  await upload(unicode);
+  await loc('#local-result[data-state=matched]').waitFor();
+  assert.match(await content('#local-rows'),/纽约/);
+  for (const bytes of ['{"secret":"hidden"}', Buffer.of(0xff), ' '.repeat(32769),
+    valid.replace('Established','ＮＥＷ'),valid.replace('Established','<invalid>')]){
     await upload(bytes);
     await loc('#local-status.error').waitFor();
     assert.equal(await loc('#local-result').isVisible(),false);
@@ -101,22 +146,71 @@ try{
   await loc('#local-result[data-state=rejected]').waitFor();
   await click('.local-rows summary');
   assert.equal(await loc('#local-rows tr').count(),8);
-  for(const width of [320,375,412,500,600,780,781,900,980,1024,1400]) await dimensions(width,'local');
+  for(const width of [320,375,412,500,600,700,701,780,781,900,980,1024,1400]){
+    await dimensions(width,'local');
+    const count=await loc('#local-rows tr:first-child td:nth-child(3)').evaluate(cell=>{
+      const range=document.createRange();
+      range.selectNodeContents(cell);
+      return {lines:range.getClientRects().length, text:cell.textContent};
+    });
+    assert.equal(count.text,'1,000,000,000 / 1,000,000,000');
+    assert.equal(count.lines,1,'Do not split a count across lines at '+width+'px');
+    if(width===320) await capture('counts-mobile');
+  }
   await click('#clear-local');
   assert.equal(await loc('#local-rows tr').count(),0);
-  await dimensions(390,'file guide');
+  await page.setViewportSize({width:320,height:624});
   await click('#try-wrong');
+  const fix=await loc('#apply-fix').boundingBox();
+  assert.ok(fix.y < (await loc('#local-paths').boundingBox()).y,'Correction before the paths on mobile');
+  assert.ok(fix.y < 624,'Correction in the first mobile screen');
   await capture('file-mobile');
   assert.deepEqual(requests.slice(before),[], 'File verification must remain offline');
   await click('#public-link');
   await loc('#connect').waitFor();
   assert.equal(await loc('#local-rows tr').count(),0);
+  await selection('public','3.75');
+  await navigate('#local');
+  assert.equal(await loc('#local-result').isVisible(),false);
+  assert.equal(await loc('#claim-file').inputValue(),'');
+  await navigate('#case=public&threshold=3.75');
   // Some Chrome versions refresh the same-origin favicon on hash navigation.
   // Continue rejecting queries, uploads and every other request on mode exit.
   assert.deepEqual(requests.slice(before).filter(url=>url!==caller+'/lens.svg'),[]);
   assert.equal(requests.some(url=>url.startsWith(publisher)),false);
   console.log('PASS · Offline import, balanced error, correction, download, malformed resets and mobile layout');
   await context.setOffline(false);
+  await dimensions(1400,'deep link');
+  approve=true;
+  await click('#connect');
+  await loc('#outcome[data-state=verified]').waitFor();
+  approve=false;
+  const strategy=JSON.parse(await content('details[data-tool=website_review_strategy] pre')).result;
+  assert.deepEqual([strategy.id,strategy.threshold,strategy.verdict],['public',3.75,'MONITOR']);
+  assert.match(await content('#verdict'),/Overall \+3\.51 pp falls below 3\.75 pp\. Review Brooklyn \(\+4\.34 pp\)/);
+  await capture('exact-375');
+  assert.match(await content('.review-scope'),/Free-text.+unverified/);
+  await navigate('#case=offset&threshold=0');
+  await selection('offset','0');
+  assert.equal(await loc('#outcome').isVisible(),false);
+  assert.equal(await loc('#receipts details').count(),0);
+  // An interrupted read cannot publish stale receipts over a different case.
+  let release;
+  holdManifest=new Promise(resolve=>{ release=resolve; });
+  approve=true;
+  const pending=page.waitForRequest(publisher+'/agent-manifest.json');
+  await click('#connect');
+  await pending;
+  await navigate('#case=drift&threshold=bad');
+  release();
+  holdManifest=null;
+  approve=false;
+  await selection('drift','');
+  assert.match(await content('#status'),/valid threshold/);
+  assert.equal(await loc('#outcome').isVisible(),false);
+  await loc('#threshold').selectOption('2');
+  await selection('drift','2');
+  console.log('PASS · Exact thresholds, invalid and duplicate parameters, fresh consent and interrupted runs');
   for (const id of ['mix','drift','partial','offset','public']){
     await dimensions(1400,'home');
     await loc('#case').selectOption(id);

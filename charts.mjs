@@ -1,3 +1,4 @@
+import { decisionNumber } from './evidence.mjs';
 import { interpolate, selectedSample } from './what-if.mjs';
 
 const shapes = {
@@ -21,7 +22,7 @@ export const icon = name => `<svg class="ico" aria-hidden="true" viewBox="0 0 24
 export const escape = v => String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const number = v => v.toLocaleString('en-US');
 export const fmt = v => Math.abs(v).toFixed(2).replace(/\.00$/,'');
-export const signed = v => v == null ? '—' : (v>=.005?'+':v<=-.005?'−':'')+fmt(v);
+export const signed = (v,threshold=0) => v == null ? '—' : (v>0?'+':v<0?'−':'')+decisionNumber(Math.abs(v),threshold).replace(/\.00$/,'');
 const colors=['#a3e3be','#ffc988','#a4ccff','#dfb6f6','#f69f99','#9ededa','#ecde9b','#c5cfd6'];
 const swatch = i => `<i class="swatch" style="--swatch:${colors[i]}"></i>`;
 

@@ -94,3 +94,9 @@ When someone asks a model a question, [chat-evidence.mjs](chat-evidence.mjs) obs
 On the website, a completed chat turn lists confirmed read tools by case and threshold. The page recomputes reference figures for each observed case. It cannot tell whether the model answered the question you intended. Compare the case, units and direction before acting. This view reads trace markers only and never interprets a reply as a tool result.
 
 For a separate site's check with a different implementation, see the [caller](reviewer/PROTOCOL.md) and the [local file contract](reviewer/CLAIMS.md). File verification does not invoke the agent graph or send counts to its publisher.
+
+## Isolate a provider problem
+
+The published [router settings](./agent-manifest.json) select hosted Otari. Run `node scripts/check-otari.mjs` to check whether the production origin is allowed to send the browser request. This command uses OPTIONS only. It cannot test credentials, credit, or generation.
+
+Run the organizer's original Stage 1 checker on a network where public hosts resolve to public addresses. A local network returning 198.18.0.0/15 for a provider can make the checker's address guard deny that connection even when ordinary HTTPS works. Keep that guard enabled. The [release workflow](./.github/workflows/verify.yml) runs the public checks separately on a hosted runner. Inspect the P2 result. An INFO about a missing Otari key means the checker did not confirm real inference. The [model trials](./docs/model-evaluation.md) measure a separate local model.

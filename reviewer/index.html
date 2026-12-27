@@ -77,12 +77,12 @@
     </details>
   </section>
   <div class="file-links files"><a href="./claim.schema.json" download>JSON schema ↓</a><a href="./claim.mjs" download>Offline verifier ↓</a><a href="./CLAIMS.md">Integration guide ↗</a></div>
-  <p class="scope"><strong>Source unverified.</strong> Results assume complete counts. An arithmetic match cannot confirm the source, coverage or cause. No action is authorized.</p>
+  <p class="scope"><strong>Source unverified.</strong> Results assume complete counts. An arithmetic match cannot confirm the source, coverage or cause. The verifier checks an action code only if supplied. It does not assess free text or authorize any action.</p>
 </section>
 <div id="intro">
   <p class="kicker">Cross-site verification</p>
   <h1>The total checks out.<br>Does the explanation?</h1>
-  <p class="lede">A spike in ad rejections can look like a policy problem. Check the explanation by rebuilding the numbers on a second site.</p>
+  <p class="lede" id="case-description">Check the explanation by rebuilding the numbers on a second site.</p>
 </div>
 <div id="layout">
   <section id="art" aria-label="How it works">
@@ -101,16 +101,17 @@
       <path d="M339 80H379M339 95H366M339 110H379" stroke="#17264a" stroke-width="6" stroke-linecap="round"/>
       <circle cx="270" cy="95" r="23" fill="#17264a"/><path d="M261 95L267 101L279 88" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <div class="spread"><div><p class="kicker">01 / RiskRCA</p><h2>Read the case</h2><p>Request public counts and the four agents’ tool receipts.</p></div>
-    <div><p class="kicker">02 / Second Look</p><h2>Redo the math</h2><p>Try a wrong explanation that still adds up to the right total.</p></div></div>
+    <div class="spread"><div><p class="kicker">01 / RiskRCA</p><h2>Read the case</h2><p id="read-description">Request public counts and the agents’ tool receipts.</p></div>
+    <div><p class="kicker">02 / Second Look</p><h2>Redo the math</h2><p id="math-description">Check the reported figures against the counts.</p></div></div>
   </section>
   <form id="consent">
     <h2>Choose a public case</h2>
     <div class="controls">
-      <label>Investigation<select id="case">
+      <label>Investigation<select id="case" required>
+        <option value="" disabled hidden>Choose a case</option>
         <option value="mix">Traffic mix</option><option value="drift">Rate drift</option><option value="partial">France sample</option><option value="offset">Offsetting shifts</option><option value="public">NYC 311</option>
       </select></label>
-      <label>Alert threshold<select id="threshold"></select></label>
+      <label>Alert threshold<select id="threshold" required><option value="" disabled hidden>Choose a value</option></select></label>
     </div>
     <div class="permission">
       <p class="kicker">Read only · One run</p>
@@ -126,6 +127,7 @@
     <div><p class="kicker" id="signal"></p><h1 id="verdict" tabindex="-1"></h1></div>
     <button id="save" type="button">Export review ↓</button>
   </div>
+  <p class="review-scope">Checks cover the numbers, verdict and recommended action. Free-text explanations and data provenance remain unverified.</p>
   <div id="analysis"></div>
   <div class="proof">
     <section><h2 id="quality">Consistency checks</h2><div id="checks"></div></section>

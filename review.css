@@ -40,3 +40,17 @@
 @media(max-width:1020px){.reviewBox{flex-wrap:wrap;gap:14px}.groupRows{grid-template-columns:1fr}}
 @media(max-width:580px){.reviewBox{padding:19px}.groupItem{gap:8px;padding:10px;font-size:13px}.groupItem span{order:4;width:100%}.source{letter-spacing:.025em;font-size:10px}.actions{width:100%}.actions #choose,.actions .secondary{font-size:13px;padding:0 10px;gap:6px}.actions #choose .ico:last-child{margin-left:0}#cases{max-width:82vw}#context{margin:0 0 16px}#body table{font-size:11px}#body td,#body th{padding:6px 4px}}
 @media(max-width:365px){.actions{flex-wrap:wrap}.hero-top .kicker{font-size:11px}.handoffLinks{flex-wrap:wrap}}
+#contributionNote{margin:-8px 0 18px;line-height:1.45;font-size:14px;color:#264c3e;background:#eff5ee;border-left:3px solid #7fa690;padding:10px 12px;overflow-wrap:anywhere}
+.groupItem .flag{border:1px solid #efd8be}
+.groupItem:has(.flag){background:#fff8ec;box-shadow:inset 3px 0 #ce893a}
+.groupItem strong,.groupItem span{overflow-wrap:anywhere}
+#breakdown td small{white-space:normal;overflow-wrap:normal;word-break:normal}
+#breakdown td:first-child{white-space:normal;overflow-wrap:anywhere;max-width:14em}
+#breakdown td:not(:first-child){overflow-wrap:normal}
+@media(max-width:580px){
+  #breakdown table{table-layout:auto}
+  #breakdown td,#breakdown th{padding:10px 4px}
+  #breakdown td:first-child{min-width:72px}
+  #breakdown small{font-size:11px}
+  #contributionNote{margin:0 0 12px;font-size:13px}
+}

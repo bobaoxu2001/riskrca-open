@@ -28,6 +28,7 @@ function line(table, values, mismatch=false) {
   values.forEach((value,index)=>{
     const cell=document.createElement(index?'td':'th');
     if(!index) cell.scope='row';
+    else if(table.id==='local-rows') cell.dataset.label=table.closest('table').tHead.rows[0].cells[index].textContent;
     if(mismatch&&index===values.length-1){
       cell.className='mismatch';
       cell.setAttribute('aria-label','Mismatch · '+value);
@@ -68,14 +69,14 @@ function paths(d){
     path('Change rates, then group mix',d.atOldWeights);
   $('local-change').textContent='Two paths to '+pp(d.delta);
   const count=d.screen.filter(s=>s.flagged).length;
-  const note=!d.sufficient?' The sample is too small for an alert.':
+  const note=!d.sufficient?' An alert requires enough observations of both outcomes.':
     d.masked?' The total misses the alert, but '+count+(count===1?' group warrants':' groups warrant')+' review.':
     ' Values are rounded for display.';
   $('local-explanation').textContent='Averaging both orders gives '+pp(d.mix)+' from group mix and '+
     pp(d.within)+' from rates within groups.'+note;
 }
 
-export function mountLocal(stopPeer) {
+export function mountLocal() {
   let version=0, packet, report, synthetic=false;
   const picker=$('claim-file'), result=$('local-result');
   const status=(text,error=false)=>{
@@ -123,7 +124,7 @@ export function mountLocal(stopPeer) {
       !balanced?'The two stated contributions fail to sum to the submitted total.':
       'Both stories add up. Only the rebuilt split fits the group counts.';
     $('apply-fix').hidden=ok;
-    $('download-claim').textContent=corrected?'Save corrected JSON ↓':'Save JSON ↓';
+    $('download-claim').textContent=corrected?'Save corrected JSON ↓':ok?'Save JSON ↓':'Save original claim ↓';
     $('local-title').focus({preventScroll:true});
     if (matchMedia('(max-width:780px)').matches) result.scrollIntoView({block:'start'});
     else window.scrollTo(0,0);
@@ -161,16 +162,12 @@ export function mountLocal(stopPeer) {
     catch(error){ return status(error.message,true); }
     render(input);
   };
-  function switchView(){
-    const local=location.hash==='#local';
-    if(local) stopPeer();
-    else clear();
+  return function switchView(local){
+    clear();
     document.body.classList.toggle('local-mode',local);
     $('local').hidden=!local;
     $(local?'local-link':'public-link').setAttribute('aria-current','page');
     $(local?'public-link':'local-link').removeAttribute('aria-current');
     window.scrollTo(0,0);
-  }
-  addEventListener('hashchange',switchView);
-  switchView();
+  };
 }

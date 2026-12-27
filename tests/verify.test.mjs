@@ -234,6 +234,24 @@ test('NYC requests rebuild the published counts and borough-specific action',asy
   }
 });
 
+test('the independent action check rejects stale or out-of-scope recommendations',async()=>{
+  for (const [id,threshold,expected,wrong] of [
+    ['drift', 3, /from Established first/, 'Review matched examples from New first. Check labels and policy history before proposing a change.'],
+    ['drift', 4, /from New first/, drift.at(-1).result.action],
+    ['public', 2, /both boroughs/, 'Compare closure timestamps and request volumes in Brooklyn before changing staffing.'],
+    ['public', 3, /in Brooklyn before changing staffing/, 'Compare closure timestamps and request volumes in both boroughs before changing staffing.'],
+    ['public', 4, /in Brooklyn before changing staffing/, 'Review the flagged groups separately. Check labels and compare matched examples before changing policy.'],
+  ]) {
+    const steps=await collect(id,threshold);
+    const strategy=steps.at(-1).result;
+    assert.match(strategy.action, expected);
+    assert.equal(verify(steps,{id,threshold}).ok,true);
+    strategy.action=wrong;
+    rejects(steps,{id,threshold},'decision');
+    assert.match(verify(steps,{id,threshold}).checks.at(-1).detail,expected);
+  }
+});
+
 test('replacing only the strategy or the action in its receipt cannot pass',async()=>{
   for (const [id,threshold] of [['mix',2],['drift',2],['partial',2],['offset',2],['public',2],['drift',5],['public',10]]){
     const steps=await collect(id,threshold);
@@ -260,4 +278,8 @@ test('the original three-case contract retains its previous monitor policy',asyn
   const bad=await collect('offset',2);
   bad[0].result.examples=bad[0].result.examples.slice(0,3);
   rejects(bad,{id:'offset'},'identity');
+  const old=await collect('drift',4);
+  old[0].result.examples=old[0].result.examples.slice(0,3);
+  old.at(-1).result.action=drift.at(-1).result.action;
+  assert.equal(verify(old,{id:'drift',threshold:4}).peerOK,true);
 });

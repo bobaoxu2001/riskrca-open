@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { cases, investigate } from '../evidence.mjs';
+import { cases, decisionNumber, investigate } from '../evidence.mjs';
 
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} differs from ${b}`);
 const row = (name, n0, k0, n1, k1) =>
@@ -30,6 +30,70 @@ test('rate drift attributes the increase to rates and prioritizes weighted impac
   assert.ok(result.action.includes('Established'));
   assert.deepEqual(result.ci.map(x => x.toFixed(2)), ['3.13', '4.87']);
   assert.equal(result.production_action_authorized, false);
+});
+
+test('prioritize only flagged groups moving in the direction of a material rate shift', () => {
+  const drift = investigate('drift', { threshold: 4 });
+  assert.equal(drift.verdict, 'RATE_SHIFT');
+  assert.deepEqual(drift.segmentReview.items.map(g => g.flagged), [false, true]);
+  assert.match(drift.action, /from New first/);
+  const rows = [row('Sparse', 99, 10, 99, 90), row('Supported', 500, 100, 500, 150)];
+  for (const input of [rows, reverse(rows), [...rows].reverse()]) {
+    const d = custom(input);
+    assert.equal(d.verdict, 'RATE_SHIFT');
+    assert.equal(d.segmentReview.items.find(g => g.name === 'Sparse').sufficient, false);
+    assert.match(d.action, /from Supported first/);
+    assert.doesNotMatch(d.action, /Sparse/);
+  }
+});
+
+test('no suitable flagged group means overall review, including a flag opposing the total', () => {
+  const held = [row('Sparse', 50, 0, 50, 30), row('Large', 950, 300, 950, 320)];
+  const opposite = [row('Sparse', 99, 1, 99, 98), row('Large', 500, 150, 500, 100)];
+  assert.equal(custom(held).segmentReview.status, 'HELD');
+  assert.deepEqual(custom(opposite).segmentReview.items.map(g => g.flagged), [false,true]);
+  for (const rows of [held, opposite, reverse(opposite)]) {
+    const d = custom(rows);
+    assert.equal(d.verdict, 'RATE_SHIFT');
+    assert.match(d.action, /overall rate change/);
+    assert.doesNotMatch(d.action, /Sparse|Large/);
+  }
+});
+
+test('equal aggregate effects still require group evidence to name a review target', () => {
+  const rows = [row('First',8000,800,4000,540),row('Second',2000,390,6000,1470)];
+  const both = custom(rows), single = custom(rows,4), none = custom(rows,6);
+  for (const d of [both,single,none]) {
+    assert.deepEqual([d.verdict,d.mix,d.within], ['MIXED_SHIFT',4.1,4.1]);
+    assert.match(d.action, /Check traffic allocation/);
+  }
+  assert.match(both.action, /from First first/);
+  assert.deepEqual(single.segmentReview.items.map(g => g.flagged), [false,true]);
+  assert.match(single.action, /from Second first/);
+  assert.equal(none.segmentReview.status, 'CLEAR');
+  assert.match(none.action, /overall rate change/);
+});
+
+test('near zero and threshold displays preserve the decision, including non-slider thresholds', () => {
+  const equalGroups = (n, b, c) => ['East','West'].map(name => row(name,n,b,n,c));
+  const near = custom(equalGroups(100000,25000,26999));
+  assert.equal(near.verdict,'MONITOR');
+  assert.match(near.checks[3].detail,/1\.999 pp falls below the 2 pp threshold/);
+  const narrow = custom(equalGroups(105,17,25));
+  assert.equal(narrow.material,true);
+  assert.equal(narrow.segmentReview.status,'CLEAR');
+  assert.match(narrow.action,/overall rate change/);
+  assert.match(narrow.checks[2].detail,/^\[0\.003, 15\.24\] pp excludes zero/);
+  assert.match(custom(equalGroups(105,25,17)).checks[2].detail,/, -0\.003\] pp excludes zero/);
+  assert.equal(decisionNumber(0),'0.00');
+  assert.equal(decisionNumber(3.513419,2),'3.51');
+  for (const t of [0,1.99999,2,3.5]) {
+    for (const x of [1e-15,-1e-15,1.99999,1.9999999,-2.00000001,t,t-1e-12,t+1e-12]) {
+      const shown=Number(decisionNumber(x,t));
+      assert.equal(Math.sign(shown),Math.sign(x));
+      assert.equal(Math.sign(Math.abs(shown)-t),Math.sign(Math.abs(x)-t));
+    }
+  }
 });
 
 test('incomplete coverage blocks attribution even at zero threshold', () => {

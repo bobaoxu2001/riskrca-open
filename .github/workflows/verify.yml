@@ -19,7 +19,7 @@ jobs:
       - name: Run evidence and network tests
         run: |
           node --test --test-concurrency=1 "tests/*.test.mjs"
-          node scripts/model-audit.mjs docs/model-*.json
+          node scripts/model-audit.mjs docs/model-*.json data/model-*.json
           node scripts/check-nyc.mjs
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
@@ -32,6 +32,8 @@ jobs:
         run: node upstream/skills/agentify-website/scripts/build_network.mjs riskrca.hocon --manifest agent-manifest.json --check
       - name: Check public discovery and bridge
         run: node upstream/skills/agentify-website/scripts/check_partner.mjs https://riskrca-open.vercel.app/riskrca
+      - name: Check Otari preflight with the published origin
+        run: node scripts/check-otari.mjs
       - name: Stage 1 on the public site (no paid inference)
         run: |
           google-chrome --version
