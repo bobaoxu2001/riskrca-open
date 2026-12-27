@@ -1,24 +1,30 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Second Look aggregate claim",
+  "title": "Second Look V2 aggregate and group assignment claim",
   "description": "Complete, classified counts for the same disjoint groups in two windows. The verifier also checks unique normalized labels and rejected <= n. Changes use percentage points.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema","rows","threshold","claim","production_action_authorized"],
   "properties": {
-    "schema": {"const": "riskrca.claim.v1"},
+    "schema": {"const": "riskrca.claim.v2"},
     "production_action_authorized": {"const": false},
     "threshold": {"type":"number","minimum":0,"maximum":10},
     "rows": {"type":"array","minItems":2,"maxItems":8,"items":{"$ref":"#/$defs/row"}},
     "claim": {
       "type":"object","additionalProperties":false,
-      "required":["delta","mix","within","verdict"],
+      "required":["delta","mix","within","verdict","action","targets","statuses"],
       "properties":{
         "delta":{"$ref":"#/$defs/points"},
         "mix":{"$ref":"#/$defs/contribution"},
         "within":{"$ref":"#/$defs/contribution"},
         "verdict":{"enum":["MIX_SHIFT","RATE_SHIFT","MIXED_SHIFT","MONITOR","INSUFFICIENT"]},
-        "action":{"enum":["CHECK_MIX","REVIEW_RATES","REVIEW_BOTH","MONITOR","GATHER_DATA","REVIEW_SEGMENTS"]}
+        "action":{"enum":["CHECK_MIX","REVIEW_RATES","REVIEW_BOTH","MONITOR","GATHER_DATA","REVIEW_SEGMENTS"]},
+        "targets":{"type":"array","maxItems":8,"uniqueItems":true,
+          "description":"One-based row references in review order, bounded by the group count.",
+          "items":{"type":"integer","minimum":1,"maximum":8}},
+        "statuses":{"type":"array","minItems":2,"maxItems":8,
+          "description":"One status per row, in input order.",
+          "items":{"enum":["REVIEW","MONITOR","HOLD"]}}
       }
     }
   },

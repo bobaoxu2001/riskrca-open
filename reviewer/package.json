@@ -1,0 +1,21 @@
+{
+  "name": "@riskrca/second-look",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Independent, offline checks for two-window aggregate rate claims and review assignments",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": {
+    ".": "./claim.mjs",
+    "./claim.mjs": "./claim.mjs",
+    "./claim.schema.json": "./claim.schema.json",
+    "./claim.v1.schema.json": "./claim.v1.schema.json"
+  },
+  "bin": { "second-look": "./cli.mjs" },
+  "files": [
+    "claim.mjs", "cli.mjs", "claim.schema.json", "claim.v1.schema.json",
+    "example.json", "legacy-example.json", "wrong-example.json", "wrong-target.json",
+    "CLAIMS.md", "INSTALL.md", "METHOD.md", "LICENSE", "NOTICE"
+  ]
+}

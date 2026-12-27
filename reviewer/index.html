@@ -28,12 +28,13 @@
 <noscript>Enable JavaScript to run this review.</noscript>
 <section id="local" hidden aria-labelledby="local-heading">
   <p class="kicker">Local verification · No upload</p>
-  <h1 id="local-heading" tabindex="-1">Do the counts agree?</h1>
-  <p class="lede">Check a two-period rate change from any team. Second Look rebuilds the result in this tab. Your file never goes to a server.</p>
+  <h1 id="local-heading" tabindex="-1">Did the right group get flagged?</h1>
+  <p class="lede">Check the math and the review order against two windows of counts. Your file stays in this tab.</p>
   <div class="local-input">
     <div class="local-pick">
       <label for="claim-file">Choose a JSON file<input id="claim-file" type="file" accept=".json,application/json"></label>
-      <button type="button" id="try-wrong">Try a wrong claim</button>
+      <button type="button" id="try-target">Try a wrong group</button>
+      <button type="button" id="try-wrong">Try a wrong split</button>
       <button type="button" id="clear-local" hidden>Clear</button>
     </div>
     <span id="local-status" role="status">2–8 groups · Up to 32 KiB</span>
@@ -41,17 +42,17 @@
   <div id="local-guide" class="local-grid">
     <section class="math">
       <p class="kicker">Synthetic example</p>
-      <h2>Can both stories be right?</h2>
-      <div class="story"><span>Claimed split</span><b>0 <small>mix</small> + 7 <small>rates</small> = 7 pp</b></div>
-      <div class="story"><span>Rebuilt split</span><b>8 <small>mix</small> − 1 <small>rates</small> = 7 pp</b></div>
-      <p>The totals match. Only the second split fits the group counts. Try the wrong claim to see which checks fail.</p>
+      <h2>Who needs a closer look?</h2>
+      <div class="story"><span>Group 1 · 80% of cases</span><b>+3 pp</b></div>
+      <div class="story"><span>Group 2 · 20% of cases</span><b>+8 pp</b></div>
+      <p>The total rose 4 percentage points. The report prioritizes the larger group. Try the wrong group to see which one clears a 4 pp threshold.</p>
     </section>
     <section class="paper">
       <p class="kicker">Bring your own result</p>
       <h2>One file, two windows</h2>
       <p>Use the same disjoint groups in both periods. Include totals and event counts for fully classified observations. Leave out identifiers and private notes.</p>
-      <p>Each claim reports the change in percentage points, the two contributions and a verdict. An optional review code lets you check the recommendation.</p>
-      <div class="file-links"><a href="./example.json" download>Example JSON ↓</a><a href="./wrong-example.json" download>Wrong claim ↓</a></div>
+      <p>V2 checks the total, contributions, verdict, action, review order and each group’s status. Legacy V1 files have no assignment to verify.</p>
+      <div class="file-links"><a href="./example.json" download>Example JSON ↓</a><a href="./wrong-target.json" download>Wrong group ↓</a><a href="./wrong-example.json" download>Wrong split ↓</a></div>
     </section>
   </div>
   <section id="local-result" aria-labelledby="local-title" hidden>
@@ -76,13 +77,14 @@
       <p>Each fraction is events divided by total observations. Flagged groups pass the adjusted interval and threshold checks.</p>
     </details>
   </section>
-  <div class="file-links files"><a href="./claim.schema.json" download>JSON schema ↓</a><a href="./claim.mjs" download>Offline verifier ↓</a><a href="./CLAIMS.md">Integration guide ↗</a></div>
-  <p class="scope"><strong>Source unverified.</strong> Results assume complete counts. An arithmetic match cannot confirm the source, coverage or cause. The verifier checks an action code only if supplied. It does not assess free text or authorize any action.</p>
+  <div class="file-links files"><a href="./claim.schema.json" download>V2 schema ↓</a><a href="./claim.mjs" download>Offline verifier ↓</a><a href="./INSTALL.md">Install the checker ↗</a><a href="./CLAIMS.md">File guide ↗</a></div>
+  <p class="scope"><strong>Source unverified.</strong> Results assume complete counts. A match cannot confirm the source, coverage, threshold choice or cause. This check cannot assess free text or authorize any action.</p>
 </section>
 <div id="intro">
   <p class="kicker">Cross-site verification</p>
   <h1>The total checks out.<br>Does the explanation?</h1>
   <p class="lede" id="case-description">Check the explanation by rebuilding the numbers on a second site.</p>
+  <div class="file-links files"><a href="#assignment">Try a wrong group</a><a href="https://riskrca-open.vercel.app/exchange/" rel="noreferrer">Check a publisher</a></div>
 </div>
 <div id="layout">
   <section id="art" aria-label="How it works">

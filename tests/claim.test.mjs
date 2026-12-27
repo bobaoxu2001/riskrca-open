@@ -8,12 +8,13 @@ import {investigate} from '../evidence.mjs';
 const read=path=>readFile(new URL('../reviewer/'+path,import.meta.url),'utf8');
 const validText=await read('example.json');
 const valid=parseClaim(validText);
+const legacy=parseClaim(await read('legacy-example.json'));
 const wrong=parseClaim(await read('wrong-example.json'));
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9, a+' vs '+b);
 const row=(name,n,k,m,j)=>({name,baseline:{n,rejected:k},current:{n:m,rejected:j}});
 const check=(rows,threshold=2)=>{
   const reference=investigate('custom',{rows,threshold,coverage:'complete'});
-  const input={...valid,threshold,rows,claim:{delta:reference.delta,mix:reference.mix,within:reference.within,verdict:reference.verdict}};
+  const input={...legacy,threshold,rows,claim:{delta:reference.delta,mix:reference.mix,within:reference.within,verdict:reference.verdict}};
   const review=verifyClaim(input);
   assert.ok(review.ok,JSON.stringify(review));
   assert.equal(review.source,'unverified');
@@ -59,7 +60,7 @@ test('an action-only or verdict-only mismatch fails even if all counts and arith
   const flat=check(rows);
   assert.equal(flat.verdict,'MONITOR');
   assert.equal(flat.action,'REVIEW_SEGMENTS');
-  const input={...valid,rows,claim:{delta:0,mix:0,within:0,verdict:'MONITOR',action:'MONITOR'}};
+  const input={...legacy,rows,claim:{delta:0,mix:0,within:0,verdict:'MONITOR',action:'MONITOR'}};
   const report=verifyClaim(input);
   assert.deepEqual(report.checks.filter(c=>!c.pass).map(c=>c.id),['action']);
   assert.ok(verifyClaim({...input,claim:report.correction}).ok);
@@ -97,7 +98,18 @@ test('sample, threshold and equal-contribution boundaries produce distinct outco
 
 test('strict file format rejects extra data, invalid labels, windows, unsupported codes and unsafe counts',()=>{
   for(const mutate of [
-    p=>p.schema='riskrca.claim.v2',
+    p=>p.schema='riskrca.claim.v3',
+    p=>p.schema='riskrca.claim.v1',
+    p=>delete p.claim.action,
+    p=>delete p.claim.statuses,
+    p=>delete p.claim.targets,
+    p=>p.claim.targets=[1,1],
+    p=>p.claim.targets=[3],
+    p=>p.claim.targets=[0],
+    p=>p.claim.targets=['1'],
+    p=>p.claim.targets=[1.5],
+    p=>p.claim.statuses=['REVIEW'],
+    p=>p.claim.statuses=['HOLD','APPROVE'],
     p=>p.note='hidden',
     p=>p.rows[0].identifier='hidden',
     p=>p.rows[0].coverage='complete',
@@ -159,4 +171,29 @@ test('portable module is independent and the downloadable contract exposes only 
   assert.equal(schema.properties.production_action_authorized.const,false);
   assert.deepEqual(schema.$defs.window.required,['n','rejected']);
   assert.equal(schema.$defs.window.additionalProperties,false);
+});
+
+test('version boundaries retain limited V1 checks without minting a V2 assignment',async()=>{
+  const schema=JSON.parse(await read('claim.v1.schema.json'));
+  assert.equal(schema.properties.schema.const,legacy.schema);
+  assert.equal(legacy.schema,'riskrca.claim.v1');
+  for (const include of [false,true]){
+    const packet=structuredClone(legacy);
+    if(!include)delete packet.claim.action;
+    const old=verifyClaim(packet);
+    assert.deepEqual([old.ok,old.version,old.assignmentOK,old.checks.length],[true,1,null,include?6:5]);
+    assert.deepEqual(old.correction,packet.claim);
+    const strict=verifyClaim(packet,{requireV2:true});
+    assert.equal(strict.ok,false);
+    assert.equal(strict.version,1);
+    assert.equal(strict.valid,false);
+    assert.equal(strict.assignmentOK,null);
+    assert.match(strict.error,/V2 claim/);
+    assert.throws(()=>parseClaim(JSON.stringify(packet),{requireV2:true}),/V2 claim/);
+    packet.claim.verdict='MONITOR';
+    const failed=verifyClaim(packet);
+    assert.equal(failed.ok,false);
+    assert.equal(Object.hasOwn(failed.correction,'targets'),false);
+  }
+  assert.equal(verifyClaim(valid,{requireV2:true}).assignmentOK,true);
 });

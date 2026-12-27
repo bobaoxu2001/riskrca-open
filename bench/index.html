@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; style-src 'self'; connect-src 'self'">
+<title>Decision lab · RiskRCA</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./bench.css">
+<script type="module" src="./page.mjs"></script>
+</head>
+<body>
+<header><div class="frame"><a class="brand" href="../"><img src="../mark.svg" width="31" height="31" alt="">RiskRCA</a><span>Decision lab</span><a href="../">← Investigation</a></div></header>
+<main class="frame">
+<div class="intro"><div><span class="kicker">30 new cases · Synthetic data</span>
+<h1>When should a model stop?</h1>
+<p>Qwen3-4B chose which calculations to request and when to answer. Compare each recorded decision with the same model working alone and the fixed rules.</p></div>
+<a href="#method" class="outline">How we scored ↘</a></div>
+<p id="loading" role="status">Loading the recorded decisions…</p>
+<div id="lab" hidden>
+<section id="totals" aria-label="Correct decisions and costs"></section>
+<div class="switch"><label for="case">Try a case</label><select id="case"></select>
+<button id="prev" aria-label="Previous case">←</button><button id="next" aria-label="Next case">→</button>
+<button id="miss">Next model miss ↗</button></div>
+<section id="desk">
+<div class="paper">
+<div class="kicker" id="id"></div><h2>Where would you look first?</h2>
+<p id="context"></p>
+<table><caption>Rejected ads / total ads</caption><thead><tr><th>Group</th><th>Baseline</th><th>Current</th></tr></thead><tbody id="counts"></tbody></table>
+<div class="buttons" aria-label="Optional checks">
+<button id="windows">Overall</button><button id="groups">Groups</button><button id="contributions">Contributions</button>
+</div>
+<div id="finding" role="status">Try any calculation. These checks run in your browser.</div>
+<div class="decision"><select id="choice" aria-label="Optional prediction"></select><button id="reveal">Compare decisions</button></div>
+</div>
+<div class="paper" id="result" aria-live="polite">
+<div class="kicker">Recorded comparison</div>
+<div id="blind">
+<h2>Make a call, then compare.</h2>
+<p>Pick a review or skip straight to the results. Your selection stays on this page.</p>
+<ol>
+<li>Hold when coverage or sample size is insufficient.</li>
+<li>Without an overall alert, check for flagged groups. Monitor if none qualify.</li>
+<li>For an overall alert, compare absolute mix and rate contributions. Choose both only for a tie.</li>
+</ol>
+</div>
+<div id="answer" hidden>
+<h2 id="correct"></h2><p id="reason"></p>
+<div id="comparison"></div>
+<div id="guard"></div>
+<div class="line"><span>Model’s route</span><button id="repeat">Replay checks ↻</button></div>
+<div id="route"></div><p id="verified" role="status"></p>
+<details id="raw"><summary>Question, responses and tool results</summary><pre></pre></details>
+</div>
+</div>
+</section>
+<details id="method" class="section">
+<summary>Method, limitations and data</summary>
+<p>We specified 30 synthetic count tables and expected decisions before running either model condition. Six review decisions have five cases each. The labels follow the same policy as the rules and were checked against the calculator before inference. A perfect rules score measures agreement with that policy. These are constructed tasks with known answers, with no claim about real-world reliability.</p>
+<p>Both model conditions received the same counts, policy and exact-code instruction. The second offered three optional read-only tools. A single agent on a separate local graph chose the order, batches and stopping point. No tool returned a decision code. The public four-agent investigation is a different task.</p>
+<p id="cost"></p>
+<p>The model ran offline with MLX. This page replays recorded choices and recomputes tool results locally. It does not run a new language model. A matching receipt establishes that the calculation can be reproduced. The decision can still be wrong.</p>
+<details><summary>Exact decision policy sent to the model</summary><pre id="policy"></pre></details>
+<p class="links"><a href="./freeze.json">Frozen design ↗</a><a href="./cards.mjs">All cases ↗</a><a href="../data/bench-v5.json">Raw results ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/decision-lab.md">Reproduce locally ↗</a></p>
+</details>
+<details id="all" class="section"><summary>All 30 decisions</summary><div class="scroll"><table><thead><tr><th>Case</th><th>Expected</th><th>Model only</th><th>Rules</th><th>Model + checks</th></tr></thead><tbody></tbody></table></div></details>
+</div>
+</main>
+<footer class="frame"><span>Local replay · No provider needed</span><a href="../">Back to RiskRCA ↑</a></footer>
+</body>
+</html>

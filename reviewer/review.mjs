@@ -36,8 +36,9 @@ function selectThreshold(raw){
   threshold.value=String(t);
 }
 
+const localMode=hash=>hash==='#local'||hash==='#assignment';
 function canConnect(){
-  return activeHash===location.hash && activeHash!=='#local' &&
+  return activeHash===location.hash && !localMode(activeHash) &&
     Object.hasOwn(descriptions,cases.value) && threshold.value!=='';
 }
 
@@ -212,7 +213,7 @@ function full(c){
     const reason=claim.pass?'This split also matches both paths. The segment counts support each contribution.':
       nyc?'Claim rejected. Reweighting the two boroughs contributes '+pp(c.mix)+'. The remaining change comes from rates within boroughs.':
       c.mix===0?'Claim rejected. The group shares held steady, so mix contributes zero.':
-      claim.within>=0?'Claim rejected. Both groups improved. Their rates must contribute a decrease.':
+      claim.within>=0?'Claim rejected. Both observed rates fell. Their contribution must be negative.':
       'Claim rejected. Both rates fell by exactly 1 pp. This split gives them a different contribution.';
     const prompt=offset?'Try two nonzero contributions that cancel each other out.':
       'Try assigning the entire increase to '+(c.mix===0?'traffic mix.':'rates within groups.');
@@ -257,8 +258,8 @@ function navigate(){
   abort?.abort();
   abort=null;
   reset();
-  const local=activeHash==='#local';
-  showLocal(local);
+  const local=localMode(activeHash);
+  showLocal(local,activeHash==='#assignment');
   if(local){
     busy(false);
     return;

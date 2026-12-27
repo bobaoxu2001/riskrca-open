@@ -1,6 +1,6 @@
 # How Second Look checks a response
 
-A seven-point increase can support several stories that add up. Second Look asks whether the **segment counts** support a particular story. It runs a separate calculation in the caller's browser. The verifier makes no network requests and imports no publisher code. For your own data, use the [local file verifier](CLAIMS.md) or download [the dependency-free module](claim.mjs). [The caller](PROTOCOL.md) obtains the public responses first.
+A seven-point increase can support several stories that add up. Second Look asks whether the **segment counts** support a particular story. It runs a separate calculation in the caller's browser. The verifier makes no network requests and imports no publisher code. For your own data, use the [local file verifier](CLAIMS.md) or download [the dependency-free module](claim.mjs). [The caller](https://github.com/bobaoxu2001/riskrca-open/blob/main/reviewer/PROTOCOL.md) obtains the public responses first.
 
 ## Try a claim that adds up
 
@@ -32,9 +32,9 @@ Averaging each factor's two increments divides any interaction equally. Here bot
 
 ### Decisions and recommendations
 
-The review derives a structured action from the recomputed verdict and group screen, then checks the recommendation text against that action. For a rate shift or joint finding, only flagged groups moving in the direction of the overall change qualify for priority. Rank them by absolute weighted rate contribution, breaking ties by group name. If none qualify, review the aggregate before prioritizing any group. Joint findings also call for checking traffic allocation. For NYC 311 the next step compares timestamps and request volumes in the flagged boroughs. A changed recommendation fails the review even when every number matches. When both a tool result and its raw receipt result are present, they must agree.
+The review derives a structured action from the recomputed verdict and group screen, then checks the recommendation text against that action. For a rate shift or joint finding, only flagged groups moving in the direction of the overall change qualify for priority. Rank them by absolute weighted rate contribution, keeping input row order for ties within 1e−10 pp. If none qualify, review the aggregate before prioritizing any group. Joint findings also call for checking traffic allocation. For NYC 311 the next step compares timestamps and request volumes in the flagged boroughs. A changed recommendation fails the review even when every number matches. When both a tool result and its raw receipt result are present, they must agree.
 
-A separate screen compares each group's rate change using a two-sided Bonferroni adjustment across the full set of groups at 5%. A flag requires the aggregate sample checks, at least 100 observations and 10 of each outcome in both windows for that group, an adjusted interval excluding zero, and an absolute change reaching the same threshold. For a sparse margin the interval uses Newcombe's difference of two Wilson score limits. Sparse groups remain ineligible for a flag. A group flag without an aggregate alert calls for group review. Older three-case responses retain the previous policy, which predates the group screen and uses aggregate monitoring and weighted contributions alone.
+A separate screen compares each group's rate change using a two-sided Bonferroni adjustment across the full set of groups at 5%. A flag requires the aggregate sample checks, at least 100 observations and 10 of each outcome in both windows for that group, an adjusted interval excluding zero, and an absolute change reaching the same threshold. For a sparse margin the interval uses Newcombe's difference of two Wilson score limits. Sparse groups remain ineligible for a flag. A group flag without an aggregate alert calls for group review. The current policy requires all five published examples in the catalog. A three-case catalog cannot silently downgrade a current review.
 
 In **Rate drift** at 4 pp, New passes with an 8 pp change. Established has a larger weighted contribution but a 3 pp change, so a recommendation to review Established first fails verification. In **NYC 311** at either 3 or 4 pp, only Brooklyn passes the borough screen. A recommendation covering both boroughs at those thresholds also fails.
 
@@ -43,6 +43,13 @@ The **Offsetting shifts** example stays at 15% overall. Group A rises 20 pp and 
 The **NYC 311** example compares HPD heat and hot water requests in the Bronx and Brooklyn, January 13–19 and 20–26, 2025. The wire field `rejected` counts requests without a recorded same-day closure. One current-window request lacks a closure timestamp and is included. The change is about +3.51 pp. Independently rounded contributions of +0.14 pp and +3.38 pp differ from the rounded total by 0.01 pp. The values reconcile before rounding. These administrative records do not measure repair times.
 
 The reference contains input counts for the five published examples only. It has no stored intervals, decisions or contributions. A response is required to run the calculation. Counts and identifiers must match exactly. Computed quantities use an absolute tolerance of 1e−9 in percentages or percentage points. The change is normalized to 12 decimal places before threshold comparison. A new example or changed structured contract needs a deliberate verifier update.
+
+## Current and historical formats
+
+Public tool receipts and portable JSON files are separate contracts.
+
+- A live cross-site check accepts the **current five-case catalog**. The archive is available only through an explicit offline call such as `verify(steps, {id: "drift", threshold: 4, allowLegacy: true})`. The optional flag comes from the caller, never the receipts. A three-case archive returns `policy: "legacy-three-case"` and checks the historical aggregate policy without claiming a group decision. A five-case response always uses the current policy, including when that flag is set.
+- A **V2 file** carries the action code, ordered review targets and every group’s status. The checker computes all three from counts at the supplied threshold. Row numbers start at 1. A V1 file carries no assignments, even when an action code is present. Use `verifyClaim(packet, {requireV2: true})` for a current assignment check. See the [file guide](./CLAIMS.md) and [installation steps](./INSTALL.md).
 
 ## Read the result
 

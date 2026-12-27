@@ -50,7 +50,7 @@ try{
   const dimensions=async (width,mode)=>{
     await page.setViewportSize({width,height:960});
     const overflow=await page.evaluate(()=>{
-      const elements=[...document.querySelectorAll('.math,.paper,table,.trip,.local-input,body')];
+      const elements=[...document.querySelectorAll('.math,.paper,table,.trip,.local-input,.assignment-row,body')];
       return elements.filter(el=>el.clientWidth>0 && el.scrollWidth>el.clientWidth+2)
         .map(el=>[el.id||el.className||el.tagName,el.clientWidth,el.scrollWidth]);
     });
@@ -97,8 +97,34 @@ try{
   assert.equal(await loc('#connect').isVisible(),false);
   assert.equal(requests.filter(x=>x.startsWith(publisher)).length,0);
   await capture('file-start');
-  const before=requests.length;
+  const beforeNavigation=requests.length;
   await context.setOffline(true);
+  assert.equal(await loc('#intro a[href*="exchange"]').getAttribute('href'),'https://riskrca-open.vercel.app/exchange/');
+  await navigate('#assignment');
+  assert.equal(await content('#local-title'),'Right numbers. Wrong group.');
+  assert.match(await content('#local-signal'),/7\/8 checks passed/);
+  assert.equal(await loc('#local-table .mismatch').count(),1);
+  assert.match(await content('#local-table .mismatch'),/Group 1/);
+  assert.equal(await content('.assignment-row [data-status="REVIEW"]'),'Review');
+  await capture('wrong-target');
+  for(const width of [320,375,412,700,780,781,960,1024,1400])await dimensions(width,'wrong target');
+  // Chrome can recheck the icon on a fragment change. No such navigation
+  // occurs during file processing, where we require zero requests of any kind.
+  assert.deepEqual(requests.slice(beforeNavigation).filter(url=>url!==caller+'/lens.svg'),[]);
+  const before=requests.length;
+  await click('#apply-fix');
+  assert.match(await content('#local-signal'),/8\/8 checks passed/);
+  assert.equal(await loc('#local-table .mismatch').count(),0);
+  await capture('fixed-target');
+  await click('#clear-local');
+  assert.equal(await loc('#local-result').isVisible(),false);
+  await click('#try-target');
+  assert.equal(await content('#local-title'),'Right numbers. Wrong group.');
+  const chooseTarget=page.waitForEvent('download');
+  await click('#download-claim');
+  const demo=await chooseTarget;
+  assert.deepEqual(parseClaim(await readFile(await demo.path(),'utf8')),parseClaim(await data('wrong-target.json')));
+  await demo.delete();
   await click('#try-wrong');
   assert.equal(await content('#local-title'),'Right total. Wrong explanation.');
   assert.equal(await loc('#local-table .mismatch').count(),4);
@@ -118,6 +144,16 @@ try{
   const upload=async bytes=>loc('#claim-file').setInputFiles({
     name:'claim.json',mimeType:'application/json',buffer:Buffer.from(bytes),
   });
+  await upload(await data('legacy-example.json'));
+  await loc('#local-result[data-version="1"]').waitFor();
+  assert.match(await content('#local-signal'),/Legacy V1.*No group assignment check/);
+  assert.match(await content('#local-summary'),/cannot verify who was assigned/);
+  assert.doesNotMatch(await content('#local-table'),/Review order|Row status/);
+  await upload(await data('wrong-target.json'));
+  await loc('#local-result[data-version="2"][data-state=rejected]').waitFor();
+  assert.equal(await content('#local-title'),'Right numbers. Wrong group.');
+  await click('#apply-fix');
+  assert.match(await content('#local-signal'),/8\/8 checks passed/);
   const original=await data('wrong-example.json');
   await upload(original);
   await loc('#local-result[data-state=rejected]').waitFor();
@@ -140,6 +176,7 @@ try{
     await loc('#local-result[data-state=matched]').waitFor();
   }
   const extreme=JSON.parse(valid);
+  extreme.claim.statuses=Array(8).fill('MONITOR');
   extreme.rows=Array.from({length:8},(_,i)=>({name:String(i)+'X'.repeat(47),
     baseline:{n:1000000000,rejected:0},current:{n:1000000000,rejected:1000000000}}));
   await upload(JSON.stringify(extreme));

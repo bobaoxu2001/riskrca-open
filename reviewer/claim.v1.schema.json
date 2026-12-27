@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Second Look aggregate claim",
+  "description": "Complete, classified counts for the same disjoint groups in two windows. The verifier also checks unique normalized labels and rejected <= n. Changes use percentage points.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema","rows","threshold","claim","production_action_authorized"],
+  "properties": {
+    "schema": {"const": "riskrca.claim.v1"},
+    "production_action_authorized": {"const": false},
+    "threshold": {"type":"number","minimum":0,"maximum":10},
+    "rows": {"type":"array","minItems":2,"maxItems":8,"items":{"$ref":"#/$defs/row"}},
+    "claim": {
+      "type":"object","additionalProperties":false,
+      "required":["delta","mix","within","verdict"],
+      "properties":{
+        "delta":{"$ref":"#/$defs/points"},
+        "mix":{"$ref":"#/$defs/contribution"},
+        "within":{"$ref":"#/$defs/contribution"},
+        "verdict":{"enum":["MIX_SHIFT","RATE_SHIFT","MIXED_SHIFT","MONITOR","INSUFFICIENT"]},
+        "action":{"enum":["CHECK_MIX","REVIEW_RATES","REVIEW_BOTH","MONITOR","GATHER_DATA","REVIEW_SEGMENTS"]}
+      }
+    }
+  },
+  "$defs": {
+    "points":{"type":"number","minimum":-100,"maximum":100},
+    "contribution":{"type":"number","minimum":-100.00000000001,"maximum":100.00000000001,
+      "description":"Allows 1e-11 pp at each endpoint when summing rounded contributions."},
+    "row":{
+      "type":"object","additionalProperties":false,
+      "required":["name","baseline","current"],
+      "properties":{
+        "name":{
+          "type":"string","minLength":1,"maxLength":48,
+          "not":{"pattern":"[\\u0000-\\u001F\\u007F-\\u009F]"},
+          "description":"The module enforces trimmed Unicode labels, allowed characters and uniqueness after NFKC normalization and lowercasing."
+        },
+        "baseline":{"$ref":"#/$defs/window"},
+        "current":{"$ref":"#/$defs/window"}
+      }
+    },
+    "window":{
+      "type":"object","additionalProperties":false,"required":["n","rejected"],
+      "properties":{
+        "n":{"type":"integer","minimum":1,"maximum":1000000000},
+        "rejected":{"type":"integer","minimum":0,"maximum":1000000000}
+      }
+    }
+  }
+}

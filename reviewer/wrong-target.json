@@ -1,0 +1,13 @@
+{
+  "schema": "riskrca.claim.v2",
+  "threshold": 4,
+  "rows": [
+    {"name":"Group 1","baseline":{"n":8000,"rejected":400},"current":{"n":8000,"rejected":640}},
+    {"name":"Group 2","baseline":{"n":2000,"rejected":500},"current":{"n":2000,"rejected":660}}
+  ],
+  "claim": {
+    "delta":4,"mix":0,"within":4,"verdict":"RATE_SHIFT","action":"REVIEW_RATES",
+    "targets":[1],"statuses":["MONITOR","REVIEW"]
+  },
+  "production_action_authorized": false
+}

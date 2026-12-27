@@ -195,8 +195,8 @@ function rateAction(id, segments, segmentReview, delta) {
     : 'Review overall closure timestamps and request volumes before prioritizing a borough.';
   if (!candidates.length)
     return 'Review the overall rate change and gather more evidence before prioritizing any group.';
-  const leading = candidates.reduce((a,b) => Math.abs(b.within) > Math.abs(a.within) ||
-    (Math.abs(b.within) === Math.abs(a.within) && b.name < a.name) ? b : a);
+  // Stable input order preserves equal-priority choices when labels are removed.
+  const leading = candidates.reduce((a,b) => Math.abs(b.within)-Math.abs(a.within) > EPS ? b : a);
   return `Review matched examples from ${leading.name} first. Check labels and policy history before proposing a change.`;
 }
 

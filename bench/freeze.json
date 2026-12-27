@@ -1,0 +1,29 @@
+{
+  "frozenAt": "2026-12-27T03:55:59.811Z",
+  "design": {
+    "schema": "riskrca.bench.v1",
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "weights": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "caseCount": 30,
+    "system": "You advise a human reviewer. No intervention is authorized.\nChoose one decision code. Use exact arithmetic or available read-only functions as useful. You choose which checks to run, if any, in any order, separately or together. Each function takes no arguments and may be called once. You can stop any time.\nPolicy:\n1. HOLD if coverage is not complete, either window has fewer than 100 cases or fewer than 10 events or non-events, or any group has under 30 cases in a window.\n2. An overall alert requires absolute aggregate change at least the threshold AND a 95% independent-binomial difference interval excluding zero. If no overall alert, choose GROUPS if any group passes its own test, otherwise MONITOR. A group needs absolute change at least the threshold, a Bonferroni-adjusted interval excluding zero, and at least 100 cases with 10 events and 10 non-events in each window.\n3. If overall alert, compare absolute contributions. Mix = sum of weight change times average group rate. Rates = sum of rate change times average group weight. Return MIX if mix dominates, RATES if rates dominate, BOTH if magnitudes are equal. This rule applies even if a group is flagged.\nFor the final answer return exactly one code, no explanation or formatting.",
+    "questionDigest": "3f1ac54f51b7f5a82abacc90ff4962687ae9c0f20da61444b3ccd1084aa9bd80",
+    "primary": "Exact single-code match after trimming. Failures score zero. One attempt per arm per card.",
+    "arms": [
+      "plain",
+      "rules",
+      "checks"
+    ],
+    "sha256": {
+      "bench/cards.mjs": "c137bf5ddfdf050545143b606b14725b4381b2e074a679c0a471da3f62244c02",
+      "bench/probe.mjs": "f0fd6123ff8c62037a445ff2aeec06c748f623ef53b5e1e56c0a267cb103d503",
+      "scripts/bench-run.mjs": "46893ea330cf190888fdaf1449cde1d79d6f08eb689d2c850667ef572c2251be",
+      "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+      "evidence.mjs": "e0c6f01ca924bcf5ca64093f8d68922a4bf39d51c5a6d94b4e738453a387bfd2",
+      "public-data.mjs": "d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de",
+      "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+      "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+      "runtime/kernel.js": "23b11e3f03872a7bee1ae7685c7ca534e0cb1db0e2cfa9bc73ae2cb28a874083"
+    }
+  }
+}

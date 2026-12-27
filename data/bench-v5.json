@@ -1,0 +1,3040 @@
+{
+  "schema": "riskrca.bench.v1",
+  "freezeSHA256": "4fa27c35dc3b82114c8e61a1c08e92d83aa21ce1db94c48daa2aa46a5e04e490",
+  "node": "v22.22.0",
+  "startedAt": "2026-12-27T03:56:00.352Z",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "trials": [
+    {
+      "id": "B01",
+      "rules": {
+        "answer": "GROUPS",
+        "elapsedMs": 28.392
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 821
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 685,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 744,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 3,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 9,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": -9,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 0,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2730
+      }
+    },
+    {
+      "id": "B02",
+      "rules": {
+        "answer": "RATES",
+        "elapsedMs": 0.246
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 683,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 741,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 4,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 4,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": 4,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 4,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2505
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 427
+      }
+    },
+    {
+      "id": "B03",
+      "rules": {
+        "answer": "HOLD",
+        "elapsedMs": 0.1
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "HOLD",
+        "elapsedMs": 435
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_windows",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 703,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 765,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 751,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "incomplete",
+              "sufficient": true,
+              "changePP": 13.2,
+              "thresholdPP": 2,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                11.630167950813947,
+                14.76983204918606
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "incomplete",
+              "sufficient": true,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "incomplete",
+              "sufficient": true,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "HOLD",
+        "elapsedMs": 3724
+      }
+    },
+    {
+      "id": "B04",
+      "rules": {
+        "answer": "MIX",
+        "elapsedMs": 0.178
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 594,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 773,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 3,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -1,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": -1,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 11.5,
+              "thresholdPP": 3,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                10.228688167280358,
+                12.771311832719645
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 12.5,
+              "withinGroupRatesPP": -1,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2431
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 356,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 456
+      }
+    },
+    {
+      "id": "B05",
+      "rules": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.192
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 357,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 430
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 595,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 688,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 744,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 6.5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 4,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 4,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 4,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "GROUPS",
+        "elapsedMs": 2647
+      }
+    },
+    {
+      "id": "B06",
+      "rules": {
+        "answer": "BOTH",
+        "elapsedMs": 0.269
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions"
+            ],
+            "calls": [],
+            "inputTokens": 791,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 2,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 5,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": 5,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 10,
+              "thresholdPP": 2,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                8.260704504318884,
+                11.739295495681118
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2065
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 457
+      }
+    },
+    {
+      "id": "B07",
+      "rules": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.17
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 347,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 460
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 688,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 760,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 1,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 3.333333333333,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 2.5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 2.857142857142,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "RATES",
+        "elapsedMs": 2543
+      }
+    },
+    {
+      "id": "B08",
+      "rules": {
+        "answer": "HOLD",
+        "elapsedMs": 0.145
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 592,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 733,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "unverified",
+              "sufficient": true,
+              "changePP": 12.25,
+              "thresholdPP": 5,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                9.39299111551359,
+                15.107008884486412
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "unverified",
+              "sufficient": true,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "unverified",
+              "sufficient": true,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2402
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 354,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "HOLD",
+        "elapsedMs": 457
+      }
+    },
+    {
+      "id": "B09",
+      "rules": {
+        "answer": "GROUPS",
+        "elapsedMs": 0.116
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 356,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 462
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 594,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 762,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 8,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": -1,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 2,
+              "thresholdPP": 5,
+              "meetsThreshold": false,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                0.5022451218464505,
+                3.4977548781535472
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 2,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "GROUPS",
+        "elapsedMs": 2516
+      }
+    },
+    {
+      "id": "B10",
+      "rules": {
+        "answer": "MIX",
+        "elapsedMs": 0.244
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 594,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 685,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 747,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 4,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 1,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 1,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": -12,
+              "withinGroupRatesPP": 1,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2641
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 356,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 434
+      }
+    },
+    {
+      "id": "B11",
+      "rules": {
+        "answer": "BOTH",
+        "elapsedMs": 0.142
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 357,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 453
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 595,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions"
+            ],
+            "calls": [],
+            "inputTokens": 794,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": -10,
+              "thresholdPP": 4.5,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                -11.739295495681118,
+                -8.260704504318884
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 4.5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -5,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": -5,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 1982
+      }
+    },
+    {
+      "id": "B12",
+      "rules": {
+        "answer": "RATES",
+        "elapsedMs": 0.098
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 616,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 728,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 793,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 2.5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -10,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": -3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "C",
+                  "changePP": -5,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": -5.725,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "GROUPS",
+        "elapsedMs": 2760
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 378,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 459
+      }
+    },
+    {
+      "id": "B13",
+      "rules": {
+        "answer": "MIX",
+        "elapsedMs": 0.137
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 376,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "RATES",
+        "elapsedMs": 450
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 614,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 807,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 1.5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "C",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 10.5,
+              "thresholdPP": 1.5,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                8.879692309230082,
+                12.120307690769918
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 10.5,
+              "withinGroupRatesPP": 0,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2636
+      }
+    },
+    {
+      "id": "B14",
+      "rules": {
+        "answer": "HOLD",
+        "elapsedMs": 0.337
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [],
+            "inputTokens": 648,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "complete",
+              "sufficient": false,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "HOLD",
+        "elapsedMs": 1598
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 348,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 438
+      }
+    },
+    {
+      "id": "B15",
+      "rules": {
+        "answer": "BOTH",
+        "elapsedMs": 0.245
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 356,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 421
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 594,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 761,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 7,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 4,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 4,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 7,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                6.178182110890405,
+                9.821817889109587
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 4,
+              "withinGroupRatesPP": 4,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2348
+      }
+    },
+    {
+      "id": "B16",
+      "rules": {
+        "answer": "GROUPS",
+        "elapsedMs": 0.15
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 614,
+            "outputTokens": 32,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions"
+            ],
+            "calls": [],
+            "inputTokens": 828,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 6,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -12,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": 5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "C",
+                  "changePP": 2,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 0.4,
+              "thresholdPP": 6,
+              "meetsThreshold": false,
+              "intervalExcludesZero": false,
+              "intervalPP": [
+                -0.935309524497367,
+                1.735309524497368
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "GROUPS",
+        "elapsedMs": 2053
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 376,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 431
+      }
+    },
+    {
+      "id": "B17",
+      "rules": {
+        "answer": "RATES",
+        "elapsedMs": 0.141
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 422
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 684,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 749,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 3,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 8,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": 7,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 1.55,
+              "withinGroupRatesPP": 7.7,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2552
+      }
+    },
+    {
+      "id": "B18",
+      "rules": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.128
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_windows",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 591,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 703,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 792,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 772,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 0,
+              "meetsThreshold": true,
+              "intervalExcludesZero": false,
+              "intervalPP": [
+                -1.790115919916761,
+                1.790115919916761
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 0,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 0,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "MONITOR",
+        "elapsedMs": 3629
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 353,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "MONITOR",
+        "elapsedMs": 438
+      }
+    },
+    {
+      "id": "B19",
+      "rules": {
+        "answer": "BOTH",
+        "elapsedMs": 0.116
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 376,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 421
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 614,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 798,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 6,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "C",
+                  "changePP": 3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 6,
+              "thresholdPP": 6,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                4.380448184598606,
+                7.619551815401393
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 3,
+              "withinGroupRatesPP": 3,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2447
+      }
+    },
+    {
+      "id": "B20",
+      "rules": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.091
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 596,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 695,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 758,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 3.75,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 3.5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 3.5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 3.5,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2581
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 358,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 440
+      }
+    },
+    {
+      "id": "B21",
+      "rules": {
+        "answer": "MIX",
+        "elapsedMs": 0.118
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 433
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 687,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 746,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 0,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 11,
+              "withinGroupRatesPP": 0,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2650
+      }
+    },
+    {
+      "id": "B22",
+      "rules": {
+        "answer": "RATES",
+        "elapsedMs": 0.092
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 684,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 744,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 6,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -8,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": -6,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": -6.75,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2538
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 444
+      }
+    },
+    {
+      "id": "B23",
+      "rules": {
+        "answer": "GROUPS",
+        "elapsedMs": 0.095
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 354,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 443
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 592,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 686,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 744,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 2,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -10,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": 10,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 0,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2726
+      }
+    },
+    {
+      "id": "B24",
+      "rules": {
+        "answer": "HOLD",
+        "elapsedMs": 0.096
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 583,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [],
+            "inputTokens": 643,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "complete",
+              "sufficient": false,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "HOLD",
+        "elapsedMs": 1566
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 345,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 449
+      }
+    },
+    {
+      "id": "B25",
+      "rules": {
+        "answer": "RATES",
+        "elapsedMs": 0.146
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 419
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 683,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 745,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 1,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 6,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 3.84,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2653
+      }
+    },
+    {
+      "id": "B26",
+      "rules": {
+        "answer": "MIX",
+        "elapsedMs": 0.084
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 769,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 7,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 17.5,
+              "thresholdPP": 7,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                15.37686273761957,
+                19.62313726238043
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 12.5,
+              "withinGroupRatesPP": 5,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2384
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 446
+      }
+    },
+    {
+      "id": "B27",
+      "rules": {
+        "answer": "GROUPS",
+        "elapsedMs": 0.091
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 355,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 445
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 686,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 745,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 4,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 5,
+                  "sufficient": true,
+                  "adjustedFlag": true
+                },
+                {
+                  "group": "B",
+                  "changePP": -3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": 1,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2710
+      }
+    },
+    {
+      "id": "B28",
+      "rules": {
+        "answer": "BOTH",
+        "elapsedMs": 0.084
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              },
+              {
+                "name": "website_windows",
+                "arguments": {}
+              },
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 595,
+            "outputTokens": 49,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 767,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 3.5,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": 3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": 3,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_windows",
+            "result": {
+              "ok": true,
+              "coverage": "complete",
+              "sufficient": true,
+              "changePP": 6,
+              "thresholdPP": 3.5,
+              "meetsThreshold": true,
+              "intervalExcludesZero": true,
+              "intervalPP": [
+                4.567750367341411,
+                7.432249632658588
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 3,
+              "withinGroupRatesPP": 3,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "BOTH",
+        "elapsedMs": 2370
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 357,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 425
+      }
+    },
+    {
+      "id": "B29",
+      "rules": {
+        "answer": "HOLD",
+        "elapsedMs": 0.06
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 343,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 425
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 581,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [],
+            "inputTokens": 639,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "withheld": true,
+              "coverage": "complete",
+              "sufficient": false,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "GROUPS",
+        "elapsedMs": 1444
+      }
+    },
+    {
+      "id": "B30",
+      "rules": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.078
+      },
+      "checks": {
+        "rounds": [
+          {
+            "available": [
+              "website_windows",
+              "website_contributions",
+              "website_groups"
+            ],
+            "calls": [
+              {
+                "name": "website_groups",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 614,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows",
+              "website_contributions"
+            ],
+            "calls": [
+              {
+                "name": "website_contributions",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 724,
+            "outputTokens": 17,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "website_windows"
+            ],
+            "calls": [],
+            "inputTokens": 785,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [
+          {
+            "tool": "website_groups",
+            "result": {
+              "ok": true,
+              "thresholdPP": 7,
+              "groups": [
+                {
+                  "group": "A",
+                  "changePP": -5,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "B",
+                  "changePP": -4,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                },
+                {
+                  "group": "C",
+                  "changePP": -2,
+                  "sufficient": true,
+                  "adjustedFlag": false
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "tool": "website_contributions",
+            "result": {
+              "ok": true,
+              "mixPP": 0,
+              "withinGroupRatesPP": -4,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "answer": "GROUPS",
+        "elapsedMs": 2741
+      },
+      "plain": {
+        "rounds": [
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 376,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "receipts": [],
+        "answer": "GROUPS",
+        "elapsedMs": 452
+      }
+    }
+  ],
+  "finishedAt": "2026-12-27T03:57:32.232Z"
+}

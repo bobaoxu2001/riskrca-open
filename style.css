@@ -227,3 +227,12 @@ div.trace-grid{font:12px/1.3 var(--mono);color:#5c6e68;text-transform:uppercase;
 .trace-text aside{border-left:3px solid #3f8157;padding:12px 15px;background:#e4f2e5;margin-bottom:16px;border-radius:0 8px 8px 0}
 #trace-panel aside p{color:#123a2b;font-weight:600}
 @media(max-width:480px){.trace-total small{font-size:9px}.replay-nav button{min-width:0}.trace-total{column-gap:4px}}
+
+.fieldwork{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.fieldwork a{display:grid;grid-template-columns:1fr auto;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;text-decoration:none;padding:14px 19px;color:#193c31;gap:3px 14px}
+.fieldwork a:hover,.fieldwork a:focus-visible{border-color:#33715b;background:#f2fcf4}
+.fieldwork span{font:11px var(--mono);color:#49665a;letter-spacing:1px;text-transform:uppercase}
+.fieldwork i{grid-column:2;grid-row:1 / 3;font:22px DM}
+.fieldwork strong{font-size:15px;font-weight:650}
+@media(max-width:760px){.fieldwork{grid-template-columns:1fr;gap:9px}.fieldwork a{padding:13px}}
+@media print{.fieldwork{display:none}}

@@ -1,0 +1,38 @@
+name: Check one hosted Otari request
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: riskrca-otari-check
+  cancel-in-progress: false
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          ref: a5efcf59148eebb7f37a97874532f9f6d03637df
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Require both Stage 1 and a successful P2 check
+        env:
+          CONFORMANCE_OTARI_API_KEY: ${{ secrets.CONFORMANCE_OTARI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${CONFORMANCE_OTARI_API_KEY:?Configure a dedicated Otari key before running this check}"
+          report="$(mktemp)"
+          trap 'rm -f "$report"' EXIT
+          code=0
+          node conformance/check_site.mjs https://riskrca-open.vercel.app/ --chrome "$(command -v google-chrome)" > "$report" 2>&1 || code=$?
+          unset CONFORMANCE_OTARI_API_KEY
+          grep -E '^(PASS|FAIL|REVIEW|WARN|INFO) +P[[:digit:]]+ |^Result: |^Page check: |^Key: ' "$report" | cut -c1-360 || true
+          test "$code" = 0
+          grep -Eq '^PASS +P2 page[.]model' "$report"
+          grep -q '^Result: PASS' "$report"

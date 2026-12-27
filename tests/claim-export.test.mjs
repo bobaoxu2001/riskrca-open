@@ -68,3 +68,85 @@ test('unsupported verdicts and incomplete comparisons cannot create an action pa
   assert.throws(()=>claimFor(investigate('partial')),/coverage/);
   assert.throws(()=>claimFor(investigate('custom',{rows:d.segments})),/coverage/);
 });
+
+test('V2 checks the wrong group even when every aggregate and the action code match',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const original=parseClaim(await readFile(new URL('../reviewer/wrong-target.json',import.meta.url),'utf8'));
+  const before=structuredClone(original);
+  const failed=verifyClaim(original,{requireV2:true});
+  assert.deepEqual([failed.version,failed.valid,failed.balanced,failed.arithmeticOK,failed.decisionOK,failed.assignmentOK,failed.ok],
+    [2,true,true,true,false,false,false]);
+  assert.deepEqual(failed.checks.filter(c=>!c.pass).map(c=>c.id),['targets']);
+  assert.deepEqual(failed.correction,{...original.claim,targets:[2]});
+  const fixed={...original,claim:failed.correction};
+  const review=verifyClaim(fixed,{requireV2:true});
+  assert.equal(review.ok,true);
+  assert.equal(review.assignmentOK,true);
+  assert.equal(review.checks.length,8);
+  assert.deepEqual(original,before);
+  const fresh=claimFor(investigate('custom',{rows:original.rows,threshold:4,coverage:'complete'}));
+  assert.deepEqual(fixed,fresh);
+  const forged={...fixed,claim:{...fixed.claim,statuses:['REVIEW','MONITOR']}};
+  assert.deepEqual(verifyClaim(forged).checks.filter(c=>!c.pass).map(c=>c.id),['statuses']);
+});
+
+test('V2 separates the review order from every group status and aggregate action',()=>{
+  for(const [id,threshold,targets,statuses] of [
+    ['drift',2,[1,2],['REVIEW','REVIEW']],
+    ['drift',4,[2],['MONITOR','REVIEW']],
+    ['drift',5,[2],['MONITOR','REVIEW']],
+    ['drift',9,[],['MONITOR','MONITOR']],
+    ['offset',2,[1,2],['REVIEW','REVIEW']],
+    ['mix',2,[],['MONITOR','MONITOR']],
+    ['public',2,[2,1],['REVIEW','REVIEW']],
+    ['public',3.75,[2],['MONITOR','REVIEW']],
+  ]){
+    const packet=claimFor(investigate(id,{threshold}));
+    assert.equal(packet.schema,'riskrca.claim.v2');
+    assert.deepEqual(packet.claim.targets,targets);
+    assert.deepEqual(packet.claim.statuses,statuses);
+    const result=verifyClaim(packet,{requireV2:true});
+    assert.ok(result.assignmentOK&&result.ok,JSON.stringify(packet));
+    if(targets.length>1){
+      packet.claim.targets.reverse();
+      assert.equal(verifyClaim(packet).assignmentOK,false);
+    }
+  }
+  const stale=claimFor(investigate('drift',{threshold:2}));
+  stale.threshold=4;
+  const report=verifyClaim(stale);
+  assert.equal(report.arithmeticOK,true);
+  assert.equal(report.assignmentOK,false);
+  assert.deepEqual(report.checks.filter(c=>!c.pass).map(c=>c.id),['targets','statuses']);
+});
+
+test('sparse, opposite, tied and mixed shifts keep anonymous targets reproducible',()=>{
+  const rows=input=>input.map(([n,k,m,j],i)=>({
+    name:i?'Private A':'Private Z',baseline:{n,rejected:k},current:{n:m,rejected:j}}));
+  for (const [input,threshold,targets,statuses] of [
+    [[[99,10,99,90],[500,100,500,150]],2,[2],['HOLD','REVIEW']],
+    [[[99,1,99,98],[500,150,500,100]],2,[],['HOLD','REVIEW']],
+    [[[29,4,29,6],[500,100,500,150]],2,[],['HOLD','HOLD']],
+    [[[500,100,500,200],[500,100,500,200]],2,[1,2],['REVIEW','REVIEW']],
+    [[[8000,800,4000,540],[2000,390,6000,1470]],4,[2],['MONITOR','REVIEW']],
+  ]){
+    const packet=claimFor(investigate('custom',{rows:rows(input),threshold,coverage:'complete'}));
+    assert.doesNotMatch(JSON.stringify(packet),/Private/);
+    assert.deepEqual(packet.claim.targets,targets);
+    assert.deepEqual(packet.claim.statuses,statuses);
+    assert.equal(verifyClaim(packet).ok,true);
+  }
+});
+
+test('every exported V2 review order agrees with a separate computation on 700 generated samples',()=>{
+  let seed=1093;
+  const draw=max=>(seed=(Math.imul(1664525,seed)+1013904223)>>>0)%max;
+  const window=()=>{const n=draw(5000)+1;return {n,rejected:draw(n+1)};};
+  for(let i=0;i<700;i++){
+    const rows=Array.from({length:2+i%7},(_,j)=>({name:'Local '+j,baseline:window(),current:window()}));
+    const packet=claimFor(investigate('custom',{rows,coverage:'complete',threshold:draw(41)/4}));
+    const review=verifyClaim(packet,{requireV2:true});
+    assert.equal(review.ok,true,JSON.stringify([i,packet.claim,review.correction]));
+    assert.equal(review.assignmentOK,true);
+  }
+});

@@ -21,24 +21,30 @@ jobs:
           node --test --test-concurrency=1 "tests/*.test.mjs"
           node scripts/model-audit.mjs docs/model-*.json data/model-*.json
           node scripts/check-nyc.mjs
+          node scripts/bench-audit.mjs
+          node reviewer/cli.mjs --require-v2 reviewer/example.json
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
         with:
           repository: cognizant-ai-labs/agentic-web
-          ref: 3655714f0182f834c561b78ba012a9c604b569c1
+          ref: a5efcf59148eebb7f37a97874532f9f6d03637df
           path: upstream
           persist-credentials: false
       - name: Rebuild and compare the network
         run: node upstream/skills/agentify-website/scripts/build_network.mjs riskrca.hocon --manifest agent-manifest.json --check
       - name: Check public discovery and bridge
         run: node upstream/skills/agentify-website/scripts/check_partner.mjs https://riskrca-open.vercel.app/riskrca
+      - name: Verify the standalone publisher network
+        run: |
+          node upstream/skills/agentify-website/scripts/build_network.mjs publisher/dispatch.hocon --manifest publisher/agent-manifest.json --runtime runtime --check
+          node upstream/skills/agentify-website/scripts/check_partner.mjs https://riskrca-publisher.vercel.app/dispatch
       - name: Check Otari preflight with the published origin
         run: node scripts/check-otari.mjs
       - name: Stage 1 on the public site (no paid inference)
         run: |
           google-chrome --version
           node upstream/conformance/check_site.mjs https://riskrca-open.vercel.app/ --chrome "$(command -v google-chrome)"
-      - name: Verify consent, remote receipts and challenged results on both sites
+      - name: Verify consent, remote receipts and challenged results on all three sites
         timeout-minutes: 5
         run: |
           runner_dir="$(mktemp -d "$RUNNER_TEMP/second-look.XXXXXX")"
@@ -47,3 +53,5 @@ jobs:
           node "$GITHUB_WORKSPACE/tests/claim-browser.mjs" --chrome
           node "$GITHUB_WORKSPACE/tests/peer-browser.mjs" --chrome
           node "$GITHUB_WORKSPACE/tests/live-pair.mjs"
+          node "$GITHUB_WORKSPACE/tests/bench-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/exchange-browser.mjs" --live

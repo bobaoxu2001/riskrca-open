@@ -1,12 +1,19 @@
 # RiskRCA
 
-**When ad rejections climb from 9% to 16%, did anyone actually get worse?**
+**Two explanations add up to seven points. Only one fits the counts.**
 
 [Investigate in your browser](https://riskrca-open.vercel.app/) · [Challenge the explanation on a second site](https://riskrca-review.vercel.app/) · [Agent manifest](https://riskrca-open.vercel.app/agent-manifest.json) · [Portable network](https://riskrca-open.vercel.app/riskrca.network.json) · [Verification runs](https://github.com/bobaoxu2001/riskrca-open/actions/workflows/verify.yml)
 
 In the first case, the rejection rate **falls one percentage point in each group**. More traffic comes from the group with a higher rate. At the old traffic weights, the new rate would be 8%. RiskRCA helps an integrity analyst work out whether to investigate traffic allocation, inspect matched examples, or collect better data before changing a policy.
 
 ![Traffic mix investigation with four tool results and a seven point aggregate increase](docs/investigation.png)
+
+## Can a correct total send a reviewer to the wrong team?
+
+[Read a support report from Dispatch](https://riskrca-open.vercel.app/exchange/). Choose **Connect & read report**, then **Check the assignment**. In sample 17 the larger queue contributes more late replies. Its rate rises by just 3 percentage points. Only Queue 2 clears the 4-point rule. Correct the assignment and save a copy. This local calculation preserves the original remote receipt. All three demonstration sites belong to this project.
+
+* [Publish your own case](publisher/README.md) using the standalone reference site, or [install Second Look](reviewer/INSTALL.md) as a dependency-free verifier. [Try a misassigned file](https://riskrca-review.vercel.app/#assignment) to see exactly which check fails. Historical V1 files have no assignment and are marked accordingly.
+* [Compare 30 new cases](https://riskrca-open.vercel.app/bench/?case=B01). A local Qwen3-4B chose its own tool order and stopping point. It matched 11 of 30 predefined decisions with tools and 8 without. Tools fixed seven answers and introduced four errors. The rules implemented the scoring policy and matched all 30 synthetic examples. This evaluates policy following, not prediction. Inspect [the experiment](docs/decision-lab.md) and [raw runs](data/bench-v5.json).
 
 ## What if the tools work and the answer is wrong?
 
@@ -99,6 +106,10 @@ node tests/review-browser.mjs http://127.0.0.1:8080/
 node tests/claim-browser.mjs
 node tests/peer-browser.mjs
 node scripts/build-reviewer.mjs ../second-look
+node scripts/build-publisher.mjs ../dispatch-site
+node scripts/bench-audit.mjs
+node tests/bench-browser.mjs --chrome
+node tests/exchange-browser.mjs --live
 # With Google Chrome installed, check both public deployments.
 node tests/live-pair.mjs
 node ../agentic-web/conformance/check_site.mjs https://riskrca-open.vercel.app/

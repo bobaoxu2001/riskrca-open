@@ -14,10 +14,27 @@ export function claimFor(d){
   // Use the structured group screen. A flag accompanying a material overall
   // shift keeps the aggregate action. A masked flag calls for group review.
   const action=d.segmentReview?.masked===true?'REVIEW_SEGMENTS':actions[d.verdict];
+  const screen=d.segmentReview?.items;
+  if (!Array.isArray(screen)||screen.length!==d.segments.length||
+      !screen.every((s,i)=>s.name===d.segments[i].name&&typeof s.flagged==='boolean'&&typeof s.sufficient==='boolean'))
+    throw new Error('Missing or inconsistent group checks.');
+  const enough=d.checks.find(c=>c.label==='Sample size')?.pass===true;
+  const statuses=screen.map(g=>!enough||!g.sufficient?'HOLD':g.flagged?'REVIEW':'MONITOR');
+  const targets=[];
+  for (const [i,s] of d.segments.entries()) {
+    if(statuses[i]!=='REVIEW')continue;
+    if(action==='REVIEW_SEGMENTS')targets.push(i+1);
+    else if((action==='REVIEW_RATES'||action==='REVIEW_BOTH')&&s.within*d.delta>0){
+      // Selection is based on the publisher's screen and symmetric impacts.
+      // Equal impacts keep file order even after private names are removed.
+      const place=targets.findIndex(n=>Math.abs(s.within)-Math.abs(d.segments[n-1].within)>1e-10);
+      targets.splice(place===-1?targets.length:place,0,i+1);
+    }
+  }
   const counts=({n,rejected})=>({n,rejected});
-  return {schema:'riskrca.claim.v1',threshold:d.threshold,
+  return {schema:'riskrca.claim.v2',threshold:d.threshold,
     rows:d.segments.map((s,i)=>({name:d.id==='custom'?'Group '+(i+1):s.name,
       baseline:counts(s.baseline),current:counts(s.current)})),
-    claim:{delta:d.delta,mix:d.mix,within:d.within,verdict:d.verdict,action},
+    claim:{delta:d.delta,mix:d.mix,within:d.within,verdict:d.verdict,action,targets,statuses},
     production_action_authorized:false};
 }

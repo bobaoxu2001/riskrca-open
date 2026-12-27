@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="./mark.svg"><title>Dispatch · Queue reports</title><link rel="stylesheet" href="./page.css">
+<link rel="agent-manifest" href="./agent-manifest.json"><script type="module" src="./page.mjs"></script></head>
+<body><main>
+<header><strong><b>↗</b> Dispatch</strong><span>RiskRCA reference publisher</span></header>
+<div class="kicker">Customer support / Synthetic data</div>
+<h1>Where should we look for late replies?</h1>
+<p>Each queue tracks the share of tickets that missed a reply deadline. Flag an increase of at least four percentage points. These synthetic counts contain no customer records.</p>
+<form><label>Public sample number<input type="number" id="sample" min="1" max="9999" value="17" required></label>
+<label>Assignment rule<select id="mode"><option value="proposal">Largest queue first</option><option value="checked">Use the alert threshold</option></select></label></form>
+<article aria-live="polite"><table><thead><tr><th>Queue</th><th>Prior</th><th>Current</th><th>Change</th></tr></thead><tbody></tbody></table>
+<div id="proposal"></div></article>
+<a id="send" class="cta">Check on RiskRCA ↗</a><button id="download">Save public claim ↓</button>
+<p>Try changing the rule. The counts stay fixed. Only the proposed assignment changes. RiskRCA asks for permission before retrieving a report. Nothing is assigned to a real team.</p>
+<footer><a href="agent-manifest.json">Manifest</a><a href="dispatch.network.json">Agent graph</a><a href="https://github.com/bobaoxu2001/riskrca-open/tree/main/publisher">Reuse this site</a></footer>
+</main></body></html>

@@ -7,7 +7,9 @@ if (!process.argv[2]) throw new Error('Provide a separate output directory.');
 const out=resolve(process.argv[2]);
 if(out.startsWith(root) || root.startsWith(out+'/')) throw new Error('Stage the reviewer outside the source tree.');
 await mkdir(out,{recursive:true});
-const files=['index.html','review.css','review.mjs','lens.svg','peer.mjs','verify.mjs','claim.mjs','local.mjs','claim.schema.json','example.json','wrong-example.json','CLAIMS.md','METHOD.md','PROTOCOL.md','vercel.json'];
+const files=['index.html','review.css','review.mjs','lens.svg','peer.mjs','verify.mjs','claim.mjs','local.mjs',
+  'claim.schema.json','claim.v1.schema.json','legacy-example.json','example.json','wrong-example.json',
+  'wrong-target.json','INSTALL.md','CLAIMS.md','METHOD.md','PROTOCOL.md','vercel.json'];
 const shared=['runtime','fonts','NOTICE','LICENSE'];
 const allowed=new Set([...files,...shared,'.gitignore','.vercel']);
 if((await readdir(out)).some(name=>!allowed.has(name))) throw new Error('Choose an empty output directory or a prior reviewer build.');

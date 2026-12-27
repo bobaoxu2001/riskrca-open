@@ -76,8 +76,10 @@ function sameSegment(row, rebuilt) {
 function ratePlan(id, {screen,segments,delta}, legacy) {
   const eligible = new Set(screen.filter(group => group.flagged).map(group => group.name));
   const ranked = segments.filter(row => (legacy || eligible.has(row.name)) &&
-    Math.sign(row.within) === Math.sign(delta)).sort((a,b) =>
-      Math.abs(b.within) - Math.abs(a.within) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    Math.sign(row.within) === Math.sign(delta)).sort((a,b) => {
+      const gap=Math.abs(b.within)-Math.abs(a.within);
+      return Math.abs(gap)<=1e-10?0:gap;
+    });
   if (id === 'public') {
     if (!ranked.length) return 'Review overall closure timestamps and request volumes before prioritizing a borough.';
     const where = ranked.length > 1 ? 'both boroughs' : ranked[0].name;
@@ -112,7 +114,7 @@ function sameResult(a,b) {
     Object.keys(a).every(key=>Object.hasOwn(b,key)&&sameResult(a[key],b[key]));
 }
 
-function audit(steps, { id, threshold = 2, claim: submitted }) {
+function audit(steps, { id, threshold = 2, claim: submitted, allowLegacy = false }) {
   if (typeof id !== 'string' || !Object.hasOwn(examples, id) || !Number.isFinite(threshold) ||
       threshold < 0 || threshold > 10) return invalid('Choose a public example and a threshold from 0 to 10 pp.');
   const ref = examples[id], route = ref.rows ? roles : [roles[0], roles[1], roles[3]];
@@ -134,14 +136,20 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
   const rows = attribution ? attribution.segments : [];
   const catalog = inspect.examples;
   const legacy = Array.isArray(catalog) && catalog.length===legacyIds.length;
+  // A missing pair of examples cannot silently turn off the current group gate.
+  // Only an explicit, out-of-band request may examine the archived policy.
+  const policy = legacy ? 'legacy-three-case' : 'current-five-case';
   const ids = legacy ? legacyIds : Object.keys(examples);
-  const identity = ids.includes(id) && results.every(r => r.ok === true && r.id === id && r.threshold === threshold &&
+  const identity = (!legacy || allowLegacy === true) && ids.includes(id) &&
+    results.every(r => r.ok === true && r.id === id && r.threshold === threshold &&
     r.title === ref.title && r.source === source(id) && r.units === 'Rates and weights in %, changes and threshold in pp') &&
     Array.isArray(catalog) && catalog.length === ids.length && ids.every(key =>
       catalog.some(item => fields(item, 'id title source') && item.id === key &&
         item.title === examples[key].title && item.source === source(key))) && text(inspect.description);
-  check('identity', 'Case and units', identity, `${ref.title} at ${threshold} pp in every response.`,
-    'The case, threshold, source, units or success flag differs from the request.');
+  check('identity', 'Case and units', identity,
+    (legacy ? 'Historical policy only. No group assignment check. ' : '') + `${ref.title} at ${threshold} pp in every response.`,
+    legacy && allowLegacy !== true ? 'The three-case archive cannot establish a current recommendation. Request a five-case response.' :
+      'The case, threshold, source, units or success flag differs from the request.');
   const readOnly = steps.every(s => s.result.production_action_authorized === false &&
     (!Object.hasOwn(s, 'production_action_authorized') || s.production_action_authorized === false));
   check('authority', 'Read only', readOnly, 'Every result explicitly denies production authority.',
@@ -154,7 +162,7 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
     countsOK ? `${share(b).toFixed(2)}% to ${share(c).toFixed(2)}% gives ${signed(delta)}.` : '',
     'Counts, dates, exclusions or reported changes disagree with the public example.');
   if (!inputsOK || !identity || !readOnly)
-    return {ok:false, peerOK:false, checks, computed:null, claim:null, production_action_authorized:false};
+    return {ok:false, peerOK:false, policy, checks, computed:null, claim:null, production_action_authorized:false};
 
   // For all pinned inputs both outcomes occur at least ten times per
   // window. Use count-space binomial variance, expressed in squared pp.
@@ -199,7 +207,7 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
     'The evidence checks, handoff or decision contradict the review.');
   const peerOK = checks.every(c => c.pass);
   const computed = {baseline:share(b), current:share(c), delta, ci, mix, within, atOldWeights, atOldRates,
-    complete, material, verdict, action, screen, masked};
+    complete, material, verdict, action, screen:legacy?[]:screen, masked:legacy?false:masked};
   let claim = null;
   if (submitted != null) {
     const numeric = fields(submitted, 'mix within') && Number.isFinite(submitted.mix) && Number.isFinite(submitted.within);
@@ -212,7 +220,7 @@ function audit(steps, { id, threshold = 2, claim: submitted }) {
       balanced ? 'The total adds up, but the two contributions disagree with the segment counts.' :
       'The contributions do not sum to the observed change.');
   }
-  return {ok:peerOK && (claim?.pass ?? true), peerOK, checks, computed, claim, production_action_authorized:false};
+  return {ok:peerOK && (claim?.pass ?? true), peerOK, policy, checks, computed, claim, production_action_authorized:false};
 }
 
 /** Check the consistency of a public response. No caller identity or origin is authenticated. */

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RiskRCA · Check a publisher</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./screen.css">
+<script type="module" src="./page.mjs"></script></head><body>
+<header><a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">RiskRCA</a><a href="../bench/">Model trials ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/publisher/README.md">Connect your site ↗</a></header>
+<main>
+<div class="eyebrow">Cross-site review &nbsp; / &nbsp; Customer support</div>
+<h1>Right numbers. Right team?</h1>
+<p class="dek">A support queue needs review if its late reply rate rises by at least four percentage points and passes the evidence checks. See if a publisher picked the right queue.</p>
+<div class="layout">
+<section class="setup"><small>01 &nbsp; / &nbsp; Public report</small><h2 id="source">Dispatch</h2>
+<p>A separate demo site built for RiskRCA. All tickets are synthetic.</p>
+<form id="settings"><label for="sample">Sample number</label><div class="pair"><input type="number" id="sample" value="17" min="1" max="9999" required><button type="button" id="another">New sample</button></div>
+<label for="mode">Publisher’s proposal</label><select id="mode"><option value="proposal">Largest queue first</option><option value="checked">Use the alert threshold</option></select>
+<button class="primary" id="connect">Connect &amp; read report ↗</button>
+<button type="button" id="stop" hidden>Cancel request</button></form>
+<div class="note">One read from <a id="publisher" target="_blank" rel="noopener noreferrer">riskrca-publisher.vercel.app</a>. Only the public sample number and rule are sent as tool inputs. No private files or API key.</div>
+</section>
+<section class="results"><small>02 &nbsp; / &nbsp; Independent check</small>
+<div id="state" role="status" aria-live="polite"><h2>Ready to check the assignment</h2><p>Connect to fetch the public counts. RiskRCA will calculate each change in this browser.</p></div>
+<div id="intro"><div class="flow"><span>Dispatch<br><em>Counts + proposal</em></span><b>→</b><span>RiskRCA<br><em>Recompute locally</em></span></div>
+<p>The busiest queue can account for most of the increase without crossing the threshold itself.</p></div>
+<div id="report" hidden>
+<div id="numbers"></div>
+<table><thead><tr><th>Queue</th><th>Prior</th><th>Current</th><th>Change</th></tr></thead><tbody></tbody></table>
+<p id="explain"></p>
+<button id="audit" class="primary">Check the assignment →</button>
+<button id="fix" class="primary" hidden>Correct &amp; recheck</button>
+<button id="save">Save claim ↓</button>
+<details><summary>Inspect the read receipt</summary><pre id="receipt"></pre></details>
+</div></section>
+</div><footer><span>Source quality remains unverified. No tickets are reassigned.</span><a href="https://riskrca-review.vercel.app/#local">Verify a saved file ↗</a></footer>
+</main></body></html>

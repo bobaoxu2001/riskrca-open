@@ -16,3 +16,7 @@ To audit an export, run `node scripts/score-study.mjs path/to/result.json`. The 
 ## Interpretation
 
 This is a feasibility exercise. The author knows the application. The cases differ, the order can teach the method and three questions per view are too few to establish a performance effect. Keep any author session separate from independent participants. Automated checks of scoring and navigation do not count as human sessions. A stronger study would recruit working reviewers, add unfamiliar held-out cases, balance assignments across participants and examine errors alongside response times.
+
+## Compare a single cohort offline
+
+Pass only files shared voluntarily by independent reviewers to `node scripts/summarize-study.mjs path/to/one.json path/to/two.json`. Keep author and simulated responses separate. Exact duplicates stop the report, but a file cannot authenticate a reviewer. The output groups errors by contribution (C), group alert (G) and unknown outcomes (U). Median time covers all three cases per view including interruptions. Paired time subtracts table-only duration from assisted duration for each reviewer. A positive value means the assisted view took longer. Publish only consented aggregate results. This exercise does not measure staffing decisions or deployed policy changes.

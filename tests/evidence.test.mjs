@@ -60,6 +60,14 @@ test('no suitable flagged group means overall review, including a flag opposing 
   }
 });
 
+test('anonymous labels preserve input order when two supported groups have the same impact',()=>{
+  const names=['Zulu','Alpha'];
+  const sameImpact=labels=>custom(labels.map(name=>row(name,500,100,500,200)));
+  assert.match(sameImpact(names).action,/from Zulu first/);
+  assert.match(sameImpact(['Group 1','Group 2']).action,/from Group 1 first/);
+  assert.match(sameImpact([...names].reverse()).action,/from Alpha first/);
+});
+
 test('equal aggregate effects still require group evidence to name a review target', () => {
   const rows = [row('First',8000,800,4000,540),row('Second',2000,390,6000,1470)];
   const both = custom(rows), single = custom(rows,4), none = custom(rows,6);

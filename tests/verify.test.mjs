@@ -266,13 +266,23 @@ test('replacing only the strategy or the action in its receipt cannot pass',asyn
   }
 });
 
-test('the original three-case contract retains its previous monitor policy',async()=>{
+test('three-case receipts cannot silently disable group checks and require explicit archival mode',async()=>{
   for(const id of ['mix','drift','partial']){
     const steps=await collect(id,5);
     steps[0].result.examples=steps[0].result.examples.filter(x=>['mix','drift','partial'].includes(x.id));
     if(id==='drift') steps.at(-1).result.action='Keep monitoring and repeat the comparison on the next matched window.';
-    const report=verify(steps,{id,threshold:5});
+    for(const allowLegacy of [false,undefined,'true',1]){
+      const refused=verify(steps,{id,threshold:5,allowLegacy});
+      assert.equal(refused.peerOK,false);
+      assert.equal(refused.computed,null);
+      assert.equal(refused.policy,'legacy-three-case');
+      assert.match(refused.checks.find(c=>c.id==='identity').detail,/archive/);
+    }
+    const report=verify(steps,{id,threshold:5,allowLegacy:true});
     assert.ok(report.peerOK,JSON.stringify(report.checks));
+    assert.equal(report.policy,'legacy-three-case');
+    assert.deepEqual(report.computed.screen,[]);
+    assert.equal(report.computed.masked,false);
     if(id==='drift') assert.equal(report.computed.action,'MONITOR');
   }
   const bad=await collect('offset',2);
@@ -281,5 +291,10 @@ test('the original three-case contract retains its previous monitor policy',asyn
   const old=await collect('drift',4);
   old[0].result.examples=old[0].result.examples.slice(0,3);
   old.at(-1).result.action=drift.at(-1).result.action;
-  assert.equal(verify(old,{id:'drift',threshold:4}).peerOK,true);
+  rejects(old,{id:'drift',threshold:4},'identity');
+  assert.equal(verify(old,{id:'drift',threshold:4,allowLegacy:true}).peerOK,true);
+  const modern=await collect('drift',4);
+  assert.equal(verify(modern,{id:'drift',threshold:4,allowLegacy:true}).policy,'current-five-case');
+  modern.at(-1).result.action=drift.at(-1).result.action;
+  rejects(modern,{id:'drift',threshold:4,allowLegacy:true},'decision');
 });

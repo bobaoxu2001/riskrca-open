@@ -10,10 +10,11 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const audit=file=>execFileSync(process.execPath,['scripts/model-audit.mjs',file],{cwd:root,encoding:'utf8',stdio:'pipe'});
 const read=path=>JSON.parse(readFileSync(join(root,path)));
 
-test('historical recordings use the archived engine and the five new runs use the current one',()=>{
+test('historical recordings are checked against the corresponding archived V3 and V4 engines',()=>{
   assert.match(audit('docs/model-4b.json'),/Recorded engine 51e8d88/);
   assert.match(audit('docs/model-3b.json'),/no trial-time digest/);
-  assert.match(audit('data/model-sequence.json'),/Current engine/);
+  assert.match(audit('data/model-sequence.json'),/Recorded V4 engine e0c6f01c/);
+  assert.match(audit('data/model-collaboration.json'),/Recorded V4 engine e0c6f01c/);
   const {trials,model}=read('data/model-sequence.json');
   assert.equal(model.toolFirst,false);
   assert.equal(model.weightsSHA256,read('docs/model-4b.json').model.weightsSHA256);

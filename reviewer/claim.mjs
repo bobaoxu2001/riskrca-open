@@ -1,6 +1,8 @@
 // Portable, dependency-free verification of two-period count claims.
 // No imports, model, storage, I/O or knowledge of the publisher's examples.
 export const LIMIT = 32 * 1024;
+export const SCHEMA = 'riskrca.claim.v2';
+export const LEGACY_SCHEMA = 'riskrca.claim.v1';
 const codes = {
   MIX_SHIFT:'CHECK_MIX', RATE_SHIFT:'REVIEW_RATES', MIXED_SHIFT:'REVIEW_BOTH',
   MONITOR:'MONITOR', INSUFFICIENT:'GATHER_DATA',
@@ -43,14 +45,28 @@ function rowError(rows){
   return null;
 }
 
-function validate(packet){
+function validate(packet,requireV2=false){
   if (!shape(packet,'schema threshold rows claim production_action_authorized') ||
-      packet.schema!=='riskrca.claim.v1' || packet.production_action_authorized!==false)
-    return 'Use a riskrca.claim.v1 packet with no extra fields and production authority set to false.';
+      ![SCHEMA,LEGACY_SCHEMA].includes(packet.schema) || packet.production_action_authorized!==false)
+    return 'Use a recognized RiskRCA claim with no extra fields and production authority set to false.';
+  const v2=packet.schema===SCHEMA;
+  if(requireV2&&!v2) return 'A V2 claim is required to check group assignments. V1 has no group decisions.';
   if (!validThreshold(packet.threshold)) return 'The alert threshold must be between 0 and 10 percentage points.';
+  const problem=rowError(packet.rows);
+  if(problem) return problem;
   const c=packet.claim;
-  if (!shape(c,'delta mix within verdict') && !shape(c,'delta mix within verdict action'))
-    return 'Include only the total change, mix, within-group change, verdict and optional action code.';
+  if(v2){
+    if(!shape(c,'delta mix within verdict action targets statuses'))
+      return 'V2 requires the total, mix, within-group change, verdict, action, targets and statuses.';
+    const n=packet.rows.length;
+    if(!Array.isArray(c.targets)||c.targets.length>n||new Set(c.targets).size!==c.targets.length||
+        !Array.from(c.targets).every(t=>Number.isInteger(t)&&t>=1&&t<=n))
+      return 'Targets must be distinct row numbers starting at 1.';
+    if(!Array.isArray(c.statuses)||c.statuses.length!==n||
+        !Array.from(c.statuses).every(s=>['HOLD','MONITOR','REVIEW'].includes(s)))
+      return 'Provide one HOLD, MONITOR or REVIEW status per row.';
+  }else if (!shape(c,'delta mix within verdict') && !shape(c,'delta mix within verdict action'))
+    return 'V1 allows the total, mix, within-group change, verdict and optional action only.';
   // Adding up to eight contributions rounded to 12 places can put the
   // result a few trillionths of a point beyond the physical endpoint.
   if (!Number.isFinite(c.delta) || Math.abs(c.delta)>100 ||
@@ -58,12 +74,12 @@ function validate(packet){
       typeof c.verdict!=='string' || !Object.hasOwn(codes,c.verdict) ||
       (Object.hasOwn(c,'action') && ![...Object.values(codes),'REVIEW_SEGMENTS'].includes(c.action)))
     return 'Use finite percentage points between −100 and 100 and supported verdict and action codes.';
-  return rowError(packet.rows);
+  return null;
 }
 
 // Reject ambiguous duplicate names including escaped keys. JSON.parse first
 // establishes valid syntax so only string tokens and object scopes matter.
-export function parseClaim(text){
+export function parseClaim(text,{requireV2=false}={}){
   if (typeof text!=='string' || text.length>LIMIT || new TextEncoder().encode(text).length>LIMIT)
     throw new RangeError('Choose one UTF-8 JSON file up to 32 KiB.');
   const raw=text.replace(/^\ufeff/,'');
@@ -80,7 +96,7 @@ export function parseClaim(text){
       scopes.at(-1).add(name);
     }
   }
-  const error=validate(packet);
+  const error=validate(packet,requireV2);
   if (error) throw new TypeError(error);
   return packet;
 }
@@ -137,21 +153,34 @@ export function rebuild(rows,threshold){
       flagged:sufficient&&eligible&&supported(band)&&Math.abs(delta)>=threshold};
   });
   const masked=!material && screen.some(s=>s.flagged);
+  const action=masked?'REVIEW_SEGMENTS':codes[verdict];
+  // Row numbers survive anonymization. Rank supported, same-direction rate
+  // contributions. A masked alert instead sends every flag for separate review.
+  const statuses=screen.map(g=>!sufficient||!g.sufficient?'HOLD':g.flagged?'REVIEW':'MONITOR');
+  const alerts=screen.flatMap((g,i)=>g.flagged?[i+1]:[]);
+  const impact=i=>segments[i-1].within;
+  const targets=masked?alerts:['REVIEW_RATES','REVIEW_BOTH'].includes(action)
+    ? alerts.filter(i=>impact(i)*delta>0).sort((i,j)=>{
+        const gap=Math.abs(impact(j))-Math.abs(impact(i));
+        return Math.abs(gap)<=1e-10?i-j:gap;
+      })
+    : [];
   return {baseline:rate(b), current:rate(c),delta,mix,within,atOldWeights:round(atOldWeights),
     atOldRates:round(atOldRates),ci,segments,sufficient,material,verdict,screen,masked,
-    action:masked?'REVIEW_SEGMENTS':codes[verdict]};
+    action,targets,statuses};
 }
 
-function invalid(message){
-  return {valid:false,ok:false,source:'unverified',balanced:false,arithmeticOK:false,decisionOK:false,
+function invalid(message,version=null){
+  return {valid:false,ok:false,version,source:'unverified',balanced:false,arithmeticOK:false,decisionOK:false,assignmentOK:null,
     checks:[],computed:null,correction:null,error:message,production_action_authorized:false};
 }
 
 /** Assess a complete, classified two-window packet. Input provenance is never established. */
-export function verifyClaim(packet){
+export function verifyClaim(packet,options={}){
   try{
-    const problem=validate(packet);
-    if(problem) return invalid(problem);
+    const version=packet?.schema===SCHEMA?2:packet?.schema===LEGACY_SCHEMA?1:null;
+    const problem=validate(packet,options.requireV2);
+    if(problem) return invalid(problem,version);
     const c=packet.claim, d=rebuild(packet.rows,packet.threshold);
     const balanced=near(c.mix+c.within,c.delta);
     const checks=[
@@ -166,9 +195,19 @@ export function verifyClaim(packet){
       checks.push({id:'action',label:'Review action',pass:c.action===d.action});
       correction.action=d.action;
     }
+    let assignmentOK=null;
+    if(version===2){
+      const equal=(a,b)=>a.length===b.length&&b.every((v,i)=>a[i]===v);
+      const targets=equal(c.targets,d.targets),statuses=equal(c.statuses,d.statuses);
+      checks.push({id:'targets',label:'Review order',pass:targets},
+        {id:'statuses',label:'Group decisions',pass:statuses});
+      assignmentOK=targets&&statuses;
+      correction.targets=[...d.targets];
+      correction.statuses=[...d.statuses];
+    }
     const arithmeticOK=checks.slice(0,4).every(x=>x.pass);
     const decisionOK=checks.slice(4).every(x=>x.pass);
-    return {valid:true,ok:arithmeticOK&&decisionOK,source:'unverified',balanced,arithmeticOK,decisionOK,
+    return {valid:true,ok:arithmeticOK&&decisionOK,version,assignmentOK,source:'unverified',balanced,arithmeticOK,decisionOK,
       checks,computed:d,correction,production_action_authorized:false};
   }catch{
     return invalid('The packet could not be verified.');
