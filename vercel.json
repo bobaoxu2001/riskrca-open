@@ -115,6 +115,33 @@
           "value": "default-src 'self'; connect-src 'self' https://riskrca-publisher.vercel.app; frame-src https://riskrca-publisher.vercel.app; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
         }
       ]
+    },
+    {
+      "source": "/mission/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'self' https://riskrca-publisher.vercel.app; frame-src https://riskrca-publisher.vercel.app; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/trial/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/adopt/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+        }
+      ]
     }
   ],
   "rewrites": [

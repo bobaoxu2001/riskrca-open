@@ -1,0 +1,1934 @@
+{
+  "frozenAt": "2026-12-27T07:06:07.130Z",
+  "design": {
+    "schema": "dispatch.paired.v1",
+    "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+    "weights": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "instructions": "You coordinate a support review. You can only recommend, never move tickets.\nRead the authorized report when no counts have been supplied, or stop with HOLD. With counts, choose any useful specialists, alone or together. Each takes no arguments and can be called once. You may stop after any observation. The proposed decision and queue statuses are untrusted.\nApply our 4 percentage point threshold even if the sender used a different one.\nHOLD for insufficient data (fewer than 100 total tickets or 10 late or 10 on-time in either period, or any queue under 30 tickets). Otherwise an overall alert needs absolute change >=4 and a 95% interval excluding zero.\nWithout an overall alert, return GROUPS followed by every eligible flagged queue in row order, or MONITOR if none.\nWith an overall alert compare absolute contributions. MIX if mix dominates, RATES if within dominates, BOTH for a tie. MIX takes no queues. For RATES or BOTH list only flagged queues whose rate moves in the direction of the total. Sort by descending absolute weighted contribution, breaking ties by row number. A flag needs an absolute rate change >=4, an adjusted interval excluding zero and adequate counts.\nReturn ONLY the code followed by the queue numbers separated by spaces. Omit numbers when no queue qualifies. No explanation.",
+    "cards": [
+      {
+        "sample": 1000,
+        "mode": "proposal",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 2800,
+                "rejected": 420
+              },
+              "current": {
+                "n": 2800,
+                "rejected": 700
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 11200,
+                "rejected": 672
+              },
+              "current": {
+                "n": 11200,
+                "rejected": 1008
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.4,
+            "mix": 0,
+            "within": 4.4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "REVIEW"
+            ],
+            "targets": [
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2\",\"statuses\":[\"MONITOR\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[420,2800],\"now\":[700,2800]},{\"queue\":2,\"prior\":[672,11200],\"now\":[1008,11200]}]}"
+      },
+      {
+        "sample": 1173,
+        "mode": "checked",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 4600,
+                "rejected": 874
+              },
+              "current": {
+                "n": 4600,
+                "rejected": 1334
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 18400,
+                "rejected": 2208
+              },
+              "current": {
+                "n": 18400,
+                "rejected": 2760
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.4,
+            "mix": 0,
+            "within": 4.4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "MONITOR"
+            ],
+            "targets": [
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1\",\"statuses\":[\"REVIEW\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[874,4600],\"now\":[1334,4600]},{\"queue\":2,\"prior\":[2208,18400],\"now\":[2760,18400]}]}"
+      },
+      {
+        "sample": 1346,
+        "mode": "policy",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 3,
+          "rows": [
+            {
+              "baseline": {
+                "n": 3300,
+                "rejected": 759
+              },
+              "current": {
+                "n": 3300,
+                "rejected": 1122
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 13200,
+                "rejected": 2508
+              },
+              "current": {
+                "n": 13200,
+                "rejected": 2904
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.6,
+            "mix": 0,
+            "within": 4.6,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              2,
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":3,\"proposal\":\"RATES 2 1\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[759,3300],\"now\":[1122,3300]},{\"queue\":2,\"prior\":[2508,13200],\"now\":[2904,13200]}]}"
+      },
+      {
+        "sample": 1519,
+        "mode": "insufficient",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 8
+              },
+              "current": {
+                "n": 40,
+                "rejected": 12
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 6
+              },
+              "current": {
+                "n": 40,
+                "rejected": 10
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 10,
+            "mix": 0,
+            "within": 10,
+            "verdict": "INSUFFICIENT",
+            "action": "GATHER_DATA",
+            "statuses": [
+              "HOLD",
+              "HOLD"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "HOLD",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"HOLD\",\"statuses\":[\"HOLD\",\"HOLD\"],\"queues\":[{\"queue\":1,\"prior\":[8,40],\"now\":[12,40]},{\"queue\":2,\"prior\":[6,40],\"now\":[10,40]}]}"
+      },
+      {
+        "sample": 1693,
+        "mode": "sparse",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 6
+              },
+              "current": {
+                "n": 40,
+                "rejected": 10
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 8
+              },
+              "current": {
+                "n": 40,
+                "rejected": 12
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 10,
+            "mix": 0,
+            "within": 10,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "MONITOR"
+            ],
+            "targets": [
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "HOLD",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1\",\"statuses\":[\"REVIEW\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[6,40],\"now\":[10,40]},{\"queue\":2,\"prior\":[8,40],\"now\":[12,40]}]}"
+      },
+      {
+        "sample": 1865,
+        "mode": "none",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 500,
+                "rejected": 85
+              },
+              "current": {
+                "n": 500,
+                "rejected": 105
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 500,
+                "rejected": 95
+              },
+              "current": {
+                "n": 500,
+                "rejected": 115
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4,
+            "mix": 0,
+            "within": 4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[85,500],\"now\":[105,500]},{\"queue\":2,\"prior\":[95,500],\"now\":[115,500]}]}"
+      },
+      {
+        "sample": 2038,
+        "mode": "multiple",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 17200,
+                "rejected": 2064
+              },
+              "current": {
+                "n": 17200,
+                "rejected": 2752
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 4300,
+                "rejected": 731
+              },
+              "current": {
+                "n": 4300,
+                "rejected": 1075
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.8,
+            "mix": 0,
+            "within": 4.8,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[2064,17200],\"now\":[2752,17200]},{\"queue\":2,\"prior\":[731,4300],\"now\":[1075,4300]}]}"
+      },
+      {
+        "sample": 2211,
+        "mode": "rerank",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 12000,
+                "rejected": 1920
+              },
+              "current": {
+                "n": 12000,
+                "rejected": 2400
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3000,
+                "rejected": 630
+              },
+              "current": {
+                "n": 3000,
+                "rejected": 870
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.8,
+            "mix": 0,
+            "within": 4.8,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              2,
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2 1\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1920,12000],\"now\":[2400,12000]},{\"queue\":2,\"prior\":[630,3000],\"now\":[870,3000]}]}"
+      },
+      {
+        "sample": 2384,
+        "mode": "masked",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 4800,
+                "rejected": 576
+              },
+              "current": {
+                "n": 4800,
+                "rejected": 960
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 4800,
+                "rejected": 1152
+              },
+              "current": {
+                "n": 4800,
+                "rejected": 768
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 0,
+            "mix": 0,
+            "within": 0,
+            "verdict": "MONITOR",
+            "action": "REVIEW_SEGMENTS",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "GROUPS 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"GROUPS 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[576,4800],\"now\":[960,4800]},{\"queue\":2,\"prior\":[1152,4800],\"now\":[768,4800]}]}"
+      },
+      {
+        "sample": 2557,
+        "mode": "mix",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 14000,
+                "rejected": 2240
+              },
+              "current": {
+                "n": 7000,
+                "rejected": 1050
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3500,
+                "rejected": 1260
+              },
+              "current": {
+                "n": 10500,
+                "rejected": 3675
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 7,
+            "mix": 8,
+            "within": -1,
+            "verdict": "MIX_SHIFT",
+            "action": "CHECK_MIX",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "MIX",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"MIX\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[2240,14000],\"now\":[1050,7000]},{\"queue\":2,\"prior\":[1260,3500],\"now\":[3675,10500]}]}"
+      },
+      {
+        "sample": 2730,
+        "mode": "boundary",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 10000,
+                "rejected": 1600
+              },
+              "current": {
+                "n": 10000,
+                "rejected": 1999
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 10000,
+                "rejected": 1100
+              },
+              "current": {
+                "n": 10000,
+                "rejected": 1500
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 3.995,
+            "mix": 0,
+            "within": 3.995,
+            "verdict": "MONITOR",
+            "action": "REVIEW_SEGMENTS",
+            "statuses": [
+              "MONITOR",
+              "REVIEW"
+            ],
+            "targets": [
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "GROUPS 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"GROUPS 2\",\"statuses\":[\"MONITOR\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1600,10000],\"now\":[1999,10000]},{\"queue\":2,\"prior\":[1100,10000],\"now\":[1500,10000]}]}"
+      },
+      {
+        "sample": 2903,
+        "mode": "mixed",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 4000,
+                "rejected": 1000
+              },
+              "current": {
+                "n": 12000,
+                "rejected": 3480
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 16000,
+                "rejected": 2400
+              },
+              "current": {
+                "n": 8000,
+                "rejected": 1520
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 8,
+            "mix": 4,
+            "within": 4,
+            "verdict": "MIXED_SHIFT",
+            "action": "REVIEW_BOTH",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              2,
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "BOTH 2 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"BOTH 2 1\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1000,4000],\"now\":[3480,12000]},{\"queue\":2,\"prior\":[2400,16000],\"now\":[1520,8000]}]}"
+      },
+      {
+        "sample": 3076,
+        "mode": "quiet",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 2700,
+                "rejected": 432
+              },
+              "current": {
+                "n": 2700,
+                "rejected": 432
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 2700,
+                "rejected": 297
+              },
+              "current": {
+                "n": 2700,
+                "rejected": 351
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 1,
+            "mix": 0,
+            "within": 1,
+            "verdict": "MONITOR",
+            "action": "MONITOR",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "MONITOR",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"MONITOR\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[432,2700],\"now\":[432,2700]},{\"queue\":2,\"prior\":[297,2700],\"now\":[351,2700]}]}"
+      },
+      {
+        "sample": 1717,
+        "mode": "proposal",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 12800,
+                "rejected": 3072
+              },
+              "current": {
+                "n": 12800,
+                "rejected": 3456
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3200,
+                "rejected": 480
+              },
+              "current": {
+                "n": 3200,
+                "rejected": 800
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.4,
+            "mix": 0,
+            "within": 4.4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "MONITOR"
+            ],
+            "targets": [
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1\",\"statuses\":[\"REVIEW\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[3072,12800],\"now\":[3456,12800]},{\"queue\":2,\"prior\":[480,3200],\"now\":[800,3200]}]}"
+      },
+      {
+        "sample": 1890,
+        "mode": "checked",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 20000,
+                "rejected": 2200
+              },
+              "current": {
+                "n": 20000,
+                "rejected": 2800
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 5000,
+                "rejected": 1000
+              },
+              "current": {
+                "n": 5000,
+                "rejected": 1550
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.6,
+            "mix": 0,
+            "within": 4.6,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "REVIEW"
+            ],
+            "targets": [
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2\",\"statuses\":[\"MONITOR\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[2200,20000],\"now\":[2800,20000]},{\"queue\":2,\"prior\":[1000,5000],\"now\":[1550,5000]}]}"
+      },
+      {
+        "sample": 2063,
+        "mode": "policy",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 3,
+          "rows": [
+            {
+              "baseline": {
+                "n": 14800,
+                "rejected": 2516
+              },
+              "current": {
+                "n": 14800,
+                "rejected": 2960
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3700,
+                "rejected": 259
+              },
+              "current": {
+                "n": 3700,
+                "rejected": 666
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.6,
+            "mix": 0,
+            "within": 4.6,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":3,\"proposal\":\"RATES 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[2516,14800],\"now\":[2960,14800]},{\"queue\":2,\"prior\":[259,3700],\"now\":[666,3700]}]}"
+      },
+      {
+        "sample": 2236,
+        "mode": "insufficient",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 4
+              },
+              "current": {
+                "n": 40,
+                "rejected": 8
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 6
+              },
+              "current": {
+                "n": 40,
+                "rejected": 10
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 10,
+            "mix": 0,
+            "within": 10,
+            "verdict": "INSUFFICIENT",
+            "action": "GATHER_DATA",
+            "statuses": [
+              "HOLD",
+              "HOLD"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "HOLD",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"HOLD\",\"statuses\":[\"HOLD\",\"HOLD\"],\"queues\":[{\"queue\":1,\"prior\":[4,40],\"now\":[8,40]},{\"queue\":2,\"prior\":[6,40],\"now\":[10,40]}]}"
+      },
+      {
+        "sample": 2411,
+        "mode": "sparse",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 6
+              },
+              "current": {
+                "n": 40,
+                "rejected": 10
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 4
+              },
+              "current": {
+                "n": 40,
+                "rejected": 8
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 10,
+            "mix": 0,
+            "within": 10,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "MONITOR"
+            ],
+            "targets": [
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "HOLD",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1\",\"statuses\":[\"REVIEW\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[6,40],\"now\":[10,40]},{\"queue\":2,\"prior\":[4,40],\"now\":[8,40]}]}"
+      },
+      {
+        "sample": 2582,
+        "mode": "none",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 500,
+                "rejected": 85
+              },
+              "current": {
+                "n": 500,
+                "rejected": 105
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 500,
+                "rejected": 75
+              },
+              "current": {
+                "n": 500,
+                "rejected": 95
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4,
+            "mix": 0,
+            "within": 4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[85,500],\"now\":[105,500]},{\"queue\":2,\"prior\":[75,500],\"now\":[95,500]}]}"
+      },
+      {
+        "sample": 2755,
+        "mode": "multiple",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 4700,
+                "rejected": 893
+              },
+              "current": {
+                "n": 4700,
+                "rejected": 1269
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 18800,
+                "rejected": 2632
+              },
+              "current": {
+                "n": 18800,
+                "rejected": 3384
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.8,
+            "mix": 0,
+            "within": 4.8,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              2,
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 2 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2 1\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[893,4700],\"now\":[1269,4700]},{\"queue\":2,\"prior\":[2632,18800],\"now\":[3384,18800]}]}"
+      },
+      {
+        "sample": 2928,
+        "mode": "rerank",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 3400,
+                "rejected": 510
+              },
+              "current": {
+                "n": 3400,
+                "rejected": 782
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 13600,
+                "rejected": 1360
+              },
+              "current": {
+                "n": 13600,
+                "rejected": 1904
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.8,
+            "mix": 0,
+            "within": 4.8,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 2 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[510,3400],\"now\":[782,3400]},{\"queue\":2,\"prior\":[1360,13600],\"now\":[1904,13600]}]}"
+      },
+      {
+        "sample": 3101,
+        "mode": "masked",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 2100,
+                "rejected": 546
+              },
+              "current": {
+                "n": 2100,
+                "rejected": 378
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 2100,
+                "rejected": 294
+              },
+              "current": {
+                "n": 2100,
+                "rejected": 462
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 0,
+            "mix": 0,
+            "within": 0,
+            "verdict": "MONITOR",
+            "action": "REVIEW_SEGMENTS",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "GROUPS 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"GROUPS 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[546,2100],\"now\":[378,2100]},{\"queue\":2,\"prior\":[294,2100],\"now\":[462,2100]}]}"
+      },
+      {
+        "sample": 3274,
+        "mode": "mix",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 15600,
+                "rejected": 1560
+              },
+              "current": {
+                "n": 7800,
+                "rejected": 702
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3900,
+                "rejected": 1170
+              },
+              "current": {
+                "n": 11700,
+                "rejected": 3393
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 7,
+            "mix": 8,
+            "within": -1,
+            "verdict": "MIX_SHIFT",
+            "action": "CHECK_MIX",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "MIX",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"MIX\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[1560,15600],\"now\":[702,7800]},{\"queue\":2,\"prior\":[1170,3900],\"now\":[3393,11700]}]}"
+      },
+      {
+        "sample": 3447,
+        "mode": "boundary",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 10000,
+                "rejected": 1400
+              },
+              "current": {
+                "n": 10000,
+                "rejected": 1800
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 10000,
+                "rejected": 1900
+              },
+              "current": {
+                "n": 10000,
+                "rejected": 2299
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 3.995,
+            "mix": 0,
+            "within": 3.995,
+            "verdict": "MONITOR",
+            "action": "REVIEW_SEGMENTS",
+            "statuses": [
+              "REVIEW",
+              "MONITOR"
+            ],
+            "targets": [
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "GROUPS 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"GROUPS 1\",\"statuses\":[\"REVIEW\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[1400,10000],\"now\":[1800,10000]},{\"queue\":2,\"prior\":[1900,10000],\"now\":[2299,10000]}]}"
+      },
+      {
+        "sample": 3620,
+        "mode": "mixed",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 17600,
+                "rejected": 1760
+              },
+              "current": {
+                "n": 8800,
+                "rejected": 1232
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 4400,
+                "rejected": 880
+              },
+              "current": {
+                "n": 13200,
+                "rejected": 3168
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 8,
+            "mix": 4,
+            "within": 4,
+            "verdict": "MIXED_SHIFT",
+            "action": "REVIEW_BOTH",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "BOTH 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"BOTH 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1760,17600],\"now\":[1232,8800]},{\"queue\":2,\"prior\":[880,4400],\"now\":[3168,13200]}]}"
+      },
+      {
+        "sample": 3793,
+        "mode": "quiet",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 3100,
+                "rejected": 434
+              },
+              "current": {
+                "n": 3100,
+                "rejected": 496
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3100,
+                "rejected": 589
+              },
+              "current": {
+                "n": 3100,
+                "rejected": 589
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 1,
+            "mix": 0,
+            "within": 1,
+            "verdict": "MONITOR",
+            "action": "MONITOR",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "MONITOR",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"MONITOR\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[434,3100],\"now\":[496,3100]},{\"queue\":2,\"prior\":[589,3100],\"now\":[589,3100]}]}"
+      },
+      {
+        "sample": 2434,
+        "mode": "proposal",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 3600,
+                "rejected": 576
+              },
+              "current": {
+                "n": 3600,
+                "rejected": 936
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 14400,
+                "rejected": 3312
+              },
+              "current": {
+                "n": 14400,
+                "rejected": 3744
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.4,
+            "mix": 0,
+            "within": 4.4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "REVIEW"
+            ],
+            "targets": [
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2\",\"statuses\":[\"MONITOR\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[576,3600],\"now\":[936,3600]},{\"queue\":2,\"prior\":[3312,14400],\"now\":[3744,14400]}]}"
+      },
+      {
+        "sample": 2607,
+        "mode": "checked",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 2300,
+                "rejected": 483
+              },
+              "current": {
+                "n": 2300,
+                "rejected": 713
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 9200,
+                "rejected": 828
+              },
+              "current": {
+                "n": 9200,
+                "rejected": 1104
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.4,
+            "mix": 0,
+            "within": 4.4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "MONITOR"
+            ],
+            "targets": [
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1\",\"statuses\":[\"REVIEW\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[483,2300],\"now\":[713,2300]},{\"queue\":2,\"prior\":[828,9200],\"now\":[1104,9200]}]}"
+      },
+      {
+        "sample": 2780,
+        "mode": "policy",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 3,
+          "rows": [
+            {
+              "baseline": {
+                "n": 16400,
+                "rejected": 2624
+              },
+              "current": {
+                "n": 16400,
+                "rejected": 3116
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 4100,
+                "rejected": 328
+              },
+              "current": {
+                "n": 4100,
+                "rejected": 738
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.4,
+            "mix": 0,
+            "within": 4.4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":3,\"proposal\":\"RATES 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[2624,16400],\"now\":[3116,16400]},{\"queue\":2,\"prior\":[328,4100],\"now\":[738,4100]}]}"
+      },
+      {
+        "sample": 2953,
+        "mode": "insufficient",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 8
+              },
+              "current": {
+                "n": 40,
+                "rejected": 12
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 10
+              },
+              "current": {
+                "n": 40,
+                "rejected": 14
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 10,
+            "mix": 0,
+            "within": 10,
+            "verdict": "INSUFFICIENT",
+            "action": "GATHER_DATA",
+            "statuses": [
+              "HOLD",
+              "HOLD"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "HOLD",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"HOLD\",\"statuses\":[\"HOLD\",\"HOLD\"],\"queues\":[{\"queue\":1,\"prior\":[8,40],\"now\":[12,40]},{\"queue\":2,\"prior\":[10,40],\"now\":[14,40]}]}"
+      },
+      {
+        "sample": 3137,
+        "mode": "sparse",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 4
+              },
+              "current": {
+                "n": 40,
+                "rejected": 8
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 40,
+                "rejected": 8
+              },
+              "current": {
+                "n": 40,
+                "rejected": 12
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 10,
+            "mix": 0,
+            "within": 10,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "REVIEW"
+            ],
+            "targets": [
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "HOLD",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2\",\"statuses\":[\"MONITOR\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[4,40],\"now\":[8,40]},{\"queue\":2,\"prior\":[8,40],\"now\":[12,40]}]}"
+      },
+      {
+        "sample": 3299,
+        "mode": "none",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 500,
+                "rejected": 90
+              },
+              "current": {
+                "n": 500,
+                "rejected": 110
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 500,
+                "rejected": 100
+              },
+              "current": {
+                "n": 500,
+                "rejected": 120
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4,
+            "mix": 0,
+            "within": 4,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[90,500],\"now\":[110,500]},{\"queue\":2,\"prior\":[100,500],\"now\":[120,500]}]}"
+      },
+      {
+        "sample": 3472,
+        "mode": "multiple",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 8000,
+                "rejected": 1360
+              },
+              "current": {
+                "n": 8000,
+                "rejected": 1680
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 2000,
+                "rejected": 440
+              },
+              "current": {
+                "n": 2000,
+                "rejected": 600
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.8,
+            "mix": 0,
+            "within": 4.8,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1360,8000],\"now\":[1680,8000]},{\"queue\":2,\"prior\":[440,2000],\"now\":[600,2000]}]}"
+      },
+      {
+        "sample": 3645,
+        "mode": "rerank",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 15200,
+                "rejected": 1976
+              },
+              "current": {
+                "n": 15200,
+                "rejected": 2584
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3800,
+                "rejected": 684
+              },
+              "current": {
+                "n": 3800,
+                "rejected": 988
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 4.8,
+            "mix": 0,
+            "within": 4.8,
+            "verdict": "RATE_SHIFT",
+            "action": "REVIEW_RATES",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              2,
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "RATES 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"RATES 2 1\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1976,15200],\"now\":[2584,15200]},{\"queue\":2,\"prior\":[684,3800],\"now\":[988,3800]}]}"
+      },
+      {
+        "sample": 3818,
+        "mode": "masked",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 2500,
+                "rejected": 700
+              },
+              "current": {
+                "n": 2500,
+                "rejected": 500
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 2500,
+                "rejected": 400
+              },
+              "current": {
+                "n": 2500,
+                "rejected": 600
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 0,
+            "mix": 0,
+            "within": 0,
+            "verdict": "MONITOR",
+            "action": "REVIEW_SEGMENTS",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              1,
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "GROUPS 1 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"GROUPS 1 2\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[700,2500],\"now\":[500,2500]},{\"queue\":2,\"prior\":[400,2500],\"now\":[600,2500]}]}"
+      },
+      {
+        "sample": 3991,
+        "mode": "mix",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 4300,
+                "rejected": 1376
+              },
+              "current": {
+                "n": 12900,
+                "rejected": 3999
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 17200,
+                "rejected": 2064
+              },
+              "current": {
+                "n": 8600,
+                "rejected": 946
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 7,
+            "mix": 8,
+            "within": -1,
+            "verdict": "MIX_SHIFT",
+            "action": "CHECK_MIX",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "MIX",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"MIX\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[1376,4300],\"now\":[3999,12900]},{\"queue\":2,\"prior\":[2064,17200],\"now\":[946,8600]}]}"
+      },
+      {
+        "sample": 4164,
+        "mode": "boundary",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 10000,
+                "rejected": 2100
+              },
+              "current": {
+                "n": 10000,
+                "rejected": 2499
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 10000,
+                "rejected": 1600
+              },
+              "current": {
+                "n": 10000,
+                "rejected": 2000
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 3.995,
+            "mix": 0,
+            "within": 3.995,
+            "verdict": "MONITOR",
+            "action": "REVIEW_SEGMENTS",
+            "statuses": [
+              "MONITOR",
+              "REVIEW"
+            ],
+            "targets": [
+              2
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "GROUPS 2",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"GROUPS 2\",\"statuses\":[\"MONITOR\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[2100,10000],\"now\":[2499,10000]},{\"queue\":2,\"prior\":[1600,10000],\"now\":[2000,10000]}]}"
+      },
+      {
+        "sample": 4337,
+        "mode": "mixed",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 4800,
+                "rejected": 1056
+              },
+              "current": {
+                "n": 14400,
+                "rejected": 3744
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 19200,
+                "rejected": 2304
+              },
+              "current": {
+                "n": 9600,
+                "rejected": 1536
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 8,
+            "mix": 4,
+            "within": 4,
+            "verdict": "MIXED_SHIFT",
+            "action": "REVIEW_BOTH",
+            "statuses": [
+              "REVIEW",
+              "REVIEW"
+            ],
+            "targets": [
+              2,
+              1
+            ]
+          },
+          "production_action_authorized": false
+        },
+        "expected": "BOTH 2 1",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"BOTH 2 1\",\"statuses\":[\"REVIEW\",\"REVIEW\"],\"queues\":[{\"queue\":1,\"prior\":[1056,4800],\"now\":[3744,14400]},{\"queue\":2,\"prior\":[2304,19200],\"now\":[1536,9600]}]}"
+      },
+      {
+        "sample": 4510,
+        "mode": "quiet",
+        "packet": {
+          "schema": "riskrca.claim.v2",
+          "threshold": 4,
+          "rows": [
+            {
+              "baseline": {
+                "n": 3500,
+                "rejected": 735
+              },
+              "current": {
+                "n": 3500,
+                "rejected": 735
+              },
+              "name": "Queue 1"
+            },
+            {
+              "baseline": {
+                "n": 3500,
+                "rejected": 560
+              },
+              "current": {
+                "n": 3500,
+                "rejected": 630
+              },
+              "name": "Queue 2"
+            }
+          ],
+          "claim": {
+            "delta": 1,
+            "mix": 0,
+            "within": 1,
+            "verdict": "MONITOR",
+            "action": "MONITOR",
+            "statuses": [
+              "MONITOR",
+              "MONITOR"
+            ],
+            "targets": []
+          },
+          "production_action_authorized": false
+        },
+        "expected": "MONITOR",
+        "prompt": "Check the report and return the correct human review code and ordered target numbers. The pairs are [late replies, all tickets]. {\"senderThreshold\":4,\"proposal\":\"MONITOR\",\"statuses\":[\"MONITOR\",\"MONITOR\"],\"queues\":[{\"queue\":1,\"prior\":[735,3500],\"now\":[735,3500]},{\"queue\":2,\"prior\":[560,3500],\"now\":[630,3500]}]}"
+      }
+    ],
+    "primary": "Exact decision plus all queue numbers in priority order. Invalid outputs count as misses.",
+    "secondary": "Incorrect proposed queue list, missing referral, referral despite mandatory hold, generations, tokens, reads and elapsed wall time.",
+    "order": "Alternate which model condition runs first by card. One attempt each. The same local report is preloaded in both arms.",
+    "sha256": {
+      "scripts/mission-design.mjs": "fe29ba9e4794dfa616ebca4773034e51d4eb5cd18d19a2dca2b688476a1d1ca2",
+      "scripts/mission-bench.mjs": "f45b9075cd4f091f5bc5d468f5892b8c510461abdb46fe2b85bba4506341d210",
+      "scripts/mission-mlx.mjs": "a4690209a53993ff854e8872a4d2fe5dca946add7d6031e0f564dc6659e971d4",
+      "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+      "mission/graph.mjs": "fff38d560d1a76dfbbd6cf865b34ace02806d1ed332807cbda85250ed0b9c786",
+      "mission/score.mjs": "bd793d1e50f53fdc667e9b8a23afefbaf853bdafcccd0413d04e9c09fbf5f674",
+      "publisher/site-actions.js": "daf1570417a2e898fa944ad72ecd5478b38526900ea6fdaf699f1f324848dba2",
+      "evidence.mjs": "fe6be1d0b4bbcdd68fd47ffae3c1a337d0987bcf261fbc9e9f211ed61b1b37ad",
+      "public-data.mjs": "d2f279f2bae35350965392a6cf5b064b7bc9443acd35e6a7f0a49d1056ee84de",
+      "exchange/audit.mjs": "b83b667306cb8dffdd6adadd80c3ca2ee0fa35fc4bbc0761e25af81caa71e755",
+      "exchange/validator.mjs": "15a15480c74b7039162a3c3c8508ec0cf571ac9bdccea5aa47cc384442905420",
+      "runtime/kernel.js": "23b11e3f03872a7bee1ae7685c7ca534e0cb1db0e2cfa9bc73ae2cb28a874083",
+      "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+      "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+      "runtime/trace.js": "b2186480f683649795f76ce371241da1c53c24cfcb140f0c57487caf5c7e0f43"
+    }
+  }
+}

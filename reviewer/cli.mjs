@@ -4,9 +4,10 @@ import {closeSync, openSync, readSync} from 'node:fs';
 import {isatty} from 'node:tty';
 import {LIMIT,parseClaim,verifyClaim} from './claim.mjs';
 
-const usage = `second-look [--require-v2] [--correct] [FILE|-]
+const usage = `second-look [--require-v2] [--expect-threshold=4] [--correct] [FILE|-]
 Check one UTF-8 claim, up to 32 KiB. Omit FILE to read standard input.
 --require-v2  Reject legacy claims without assignments.
+--expect-threshold=N  Reject a different sender threshold. No policy rewriting.
 --correct     Print a verified replacement packet including the original counts
               and labels to stdout. Do not redirect over your input file.
 Default output is a compact JSON report. No files are changed.
@@ -31,9 +32,14 @@ function readText(path){
 function run(args){
   if(args.length===1&&['-h','--help'].includes(args[0])){console.log(usage); return 0;}
   const flags=new Set();
-  let path;
+  let path,expectedThreshold;
   for(const token of args){
-    if(['--require-v2','--correct'].includes(token)&&!flags.has(token)) flags.add(token);
+    if(token.startsWith('--expect-threshold=')&&expectedThreshold===undefined){
+      const n=token.slice('--expect-threshold='.length);
+      if(!/^(?:[0-9]|10)(?:[.][0-9]{1,6})?$/.test(n)||Number(n)>10)throw Error(usage);
+      expectedThreshold=Number(n);
+    }
+    else if(['--require-v2','--correct'].includes(token)&&!flags.has(token)) flags.add(token);
     else if(!path&&token&&(token==='-'||!token.startsWith('-'))) path=token;
     else throw new Error(usage);
   }
@@ -43,6 +49,12 @@ function run(args){
   try { text=readText(path||'-'); }
   catch { throw new Error('Read one UTF-8 file or stream up to 32 KiB.'); }
   const packet=parseClaim(text,options);
+  if(expectedThreshold!==undefined && packet.threshold!==expectedThreshold){
+    if(flags.has('--correct'))throw Error('Policy mismatch. Resolve the threshold before correcting any assignment.');
+    console.log(JSON.stringify({ok:false,source:'unverified',failed:['threshold'],expectedThreshold,
+      suppliedThreshold:packet.threshold,production_action_authorized:false}));
+    return 1;
+  }
   const report=verifyClaim(packet,options);
   if(!report.valid)throw new Error(report.error);
   if(flags.has('--correct')){

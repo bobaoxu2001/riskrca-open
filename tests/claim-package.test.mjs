@@ -22,7 +22,7 @@ test('install the archive offline and use its CLI and ESM export from a clean co
     };
     const archive=JSON.parse(run('npm',['pack',source,'--offline','--ignore-scripts','--json']).stdout)[0];
     assert.equal(archive.name,'@riskrca/second-look');
-    assert.equal(archive.filename,'riskrca-second-look-2.0.0.tgz');
+    assert.equal(archive.filename,'riskrca-second-look-2.1.0.tgz');
     assert.deepEqual(archive.files.map(f=>f.path).sort(),[
       'claim.mjs','cli.mjs','package.json','claim.schema.json','claim.v1.schema.json',
       'example.json','legacy-example.json','wrong-example.json','wrong-target.json',
@@ -40,6 +40,13 @@ test('install the archive offline and use its CLI and ESM export from a clean co
       "console.log(verifyClaim(parseClaim(readFileSync(0,'utf8')),{requireV2:true}).assignmentOK);"],
       0,await readFile(example));
     assert.equal(api.stdout.trim(),'true');
+    const threshold=JSON.parse(await readFile(example,'utf8')).threshold;
+    const pin='--expect-threshold='+threshold,conflict='--expect-threshold='+(threshold===4?3:4);
+    assert.equal(JSON.parse(run(cli,[pin,'--require-v2',example]).stdout).ok,true);
+    assert.deepEqual(JSON.parse(run(cli,[conflict,example],1).stdout).failed,['threshold']);
+    assert.equal(run(cli,['--correct',conflict,example],2).stdout,'');
+    for(const args of [[pin,pin],['--expect-threshold=NaN'],['--expect-threshold=-1'],['--expect-threshold=10.1']])
+      assert.equal(run(cli,[...args,example],2).stdout,'');
     const good=JSON.parse(run(cli,['--require-v2',example]).stdout);
     assert.equal(good.ok,true);
     assert.equal(good.assignmentOK,true);

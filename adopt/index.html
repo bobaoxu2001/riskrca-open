@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build your own report · RiskRCA</title><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="adopt.css"><script type="module" src="page.mjs"></script></head>
+<body><header class="mast"><div class="frame bar"><a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="">RiskRCA</a><a href="../exchange/">Try Dispatch ↗</a></div></header>
+<main><p class="eyebrow">Integration guide &nbsp; / &nbsp; Two queues</p>
+<h1>Can another site check your report?</h1>
+<p class="lede">Start with your own synthetic counts. A small adapter builds a report for an independent checker. Only you can transfer a file between sites.</p>
+<section class="sheet"><h2>1 &nbsp; Build a report</h2>
+<p>Each queue handles the same number of tickets in both periods. Enter the number of late replies in each. Only use complete synthetic counts.</p>
+<form id="form">
+<div class="inputs"><b>Team</b><b>Tickets per period</b><b>Late before</b><b>Late now</b></div>
+<div class="inputs"><strong>Queue 1</strong>
+<input aria-label="Queue 1 tickets per period" type="number" value="8000" min="1" max="1000000000" required>
+<input aria-label="Queue 1 late before" type="number" value="960" min="0" required>
+<input aria-label="Queue 1 late now" type="number" value="1200" min="0" required></div>
+<div class="inputs"><strong>Queue 2</strong>
+<input aria-label="Queue 2 tickets per period" type="number" value="2000" min="1" max="1000000000" required>
+<input aria-label="Queue 2 late before" type="number" value="160" min="0" required>
+<input aria-label="Queue 2 late now" type="number" value="360" min="0" required></div>
+<div class="label"><label for="target">Flag and assign</label><select id="target"><option value="1">Queue 1</option><option value="2">Queue 2</option></select></div>
+<p class="claim" id="claim" role="status"></p>
+<button id="exportPacket" class="primary">Download report ↓</button>
+</form></section>
+<section class="sheet"><h2>2 &nbsp; Verify on another site</h2>
+<p>Open <a href="https://riskrca-review.vercel.app/#local" target="_blank" rel="noopener noreferrer">Second Look ↗</a>, choose the downloaded file and inspect the flags and targets. Try switching the assignment while preserving the counts. For this demo, select <b>Require 4 pp and V2</b> before you choose a file. Otherwise the checker accepts the sender’s threshold. It also checks sample size and uncertainty.</p>
+<p>This adapter always proposes a rate shift and a single team. A valid file may fail those checks. You can keep both the original and the correction. Neither file authorizes action.</p></section>
+<section class="sheet"><h2>3 &nbsp; Connect your own code</h2>
+<p>Download the <a href="connector.mjs" download>standalone JavaScript module</a>. Save the example below as <code>report.mjs</code> next to it. Use your own aggregate test counts. Run <code>node report.mjs &gt; report.json</code> with Node 22 or newer.</p>
+<pre><code id="code"></code></pre>
+<p>After installing Second Look 2.1 you can run <code>second-look --require-v2 --expect-threshold=4 report.json</code> locally. For a live site use the <a href="https://github.com/bobaoxu2001/riskrca-open/tree/main/publisher">publisher instructions</a>. The hosted reader accepts only the registered demonstration origin. Local file review is open to any producer.</p>
+<p><a href="https://github.com/bobaoxu2001/riskrca-open/releases">Offline checker and source ↗</a> · <a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/reviewer/CLAIMS.md">Full schema ↗</a></p></section>
+</main></body></html>

@@ -1,0 +1,6237 @@
+{
+  "schema": "dispatch.paired.v1",
+  "startedAt": "2026-12-27T07:06:07.609Z",
+  "freezeSHA256": "47d1c92af4d153b1eb5d36fa5457e4f986689ddca081c4c0719fbc46e369c249",
+  "node": "v22.22.0",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "trials": [
+    {
+      "sample": 1000,
+      "mode": "proposal",
+      "expected": "RATES 1",
+      "fields": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.0456
+      },
+      "guard": {
+        "answer": "RATES 1",
+        "elapsedMs": 1.0351
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 639,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 627,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2562
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 584,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 572,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1370
+      }
+    },
+    {
+      "sample": 1173,
+      "mode": "checked",
+      "expected": "RATES 1",
+      "fields": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.0057
+      },
+      "guard": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.1157
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 574,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1516
+      },
+      "free": {
+        "answer": "RATES 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 642,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 631,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2177
+      }
+    },
+    {
+      "sample": 1346,
+      "mode": "policy",
+      "expected": "RATES 1",
+      "fields": {
+        "answer": "RATES 2 1",
+        "elapsedMs": 0.051
+      },
+      "guard": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.4868
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 589,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 644,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 635,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2218
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 579,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1401
+      }
+    },
+    {
+      "sample": 1519,
+      "mode": "insufficient",
+      "expected": "HOLD",
+      "fields": {
+        "answer": "HOLD",
+        "elapsedMs": 0.0047
+      },
+      "guard": {
+        "answer": "HOLD",
+        "elapsedMs": 0.4107
+      },
+      "first": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 542,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 480
+      },
+      "free": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 566,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 598,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1272
+      }
+    },
+    {
+      "sample": 1693,
+      "mode": "sparse",
+      "expected": "HOLD",
+      "fields": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.0101
+      },
+      "guard": {
+        "answer": "HOLD",
+        "elapsedMs": 0.3331
+      },
+      "free": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 568,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 600,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1276
+      },
+      "first": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 544,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 482
+      }
+    },
+    {
+      "sample": 1865,
+      "mode": "none",
+      "expected": "RATES",
+      "fields": {
+        "answer": "RATES",
+        "elapsedMs": 0.0093
+      },
+      "guard": {
+        "answer": "RATES",
+        "elapsedMs": 0.1294
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 569,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 555,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1347
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 574,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 625,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 611,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2142
+      }
+    },
+    {
+      "sample": 2038,
+      "mode": "multiple",
+      "expected": "RATES 1 2",
+      "fields": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0047
+      },
+      "guard": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.1098
+      },
+      "free": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 589,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 644,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 634,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2224
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 578,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1390
+      }
+    },
+    {
+      "sample": 2211,
+      "mode": "rerank",
+      "expected": "RATES 1 2",
+      "fields": {
+        "answer": "RATES 2 1",
+        "elapsedMs": 0.0066
+      },
+      "guard": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.1722
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 577,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1343
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 643,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 633,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2179
+      }
+    },
+    {
+      "sample": 2384,
+      "mode": "masked",
+      "expected": "GROUPS 1 2",
+      "fields": {
+        "answer": "GROUPS 1 2",
+        "elapsedMs": 0.0275
+      },
+      "guard": {
+        "answer": "GROUPS 1 2",
+        "elapsedMs": 0.4585
+      },
+      "free": {
+        "answer": "1 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 636,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 624,
+            "outputTokens": 4,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 0,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 4
+                },
+                {
+                  "queue": 2,
+                  "changePP": -8,
+                  "adjustedFlag": true,
+                  "weightedPP": -4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2096
+      },
+      "first": {
+        "answer": "GROUPS 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 580,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 568,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 0,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 4
+                },
+                {
+                  "queue": 2,
+                  "changePP": -8,
+                  "adjustedFlag": true,
+                  "weightedPP": -4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1352
+      }
+    },
+    {
+      "sample": 2557,
+      "mode": "mix",
+      "expected": "MIX",
+      "fields": {
+        "answer": "MIX",
+        "elapsedMs": 0.0547
+      },
+      "guard": {
+        "answer": "MIX",
+        "elapsedMs": 0.2715
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 581,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 575,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 7,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 8,
+              "withinPP": -1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1393
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 638,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 632,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 7,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 8,
+              "withinPP": -1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2239
+      }
+    },
+    {
+      "sample": 2730,
+      "mode": "boundary",
+      "expected": "GROUPS 2",
+      "fields": {
+        "answer": "GROUPS 2",
+        "elapsedMs": 0.006
+      },
+      "guard": {
+        "answer": "GROUPS 2",
+        "elapsedMs": 0.147
+      },
+      "free": {
+        "answer": "1 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 590,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 649,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 642,
+            "outputTokens": 4,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2176
+      },
+      "first": {
+        "answer": "GROUPS 2 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 586,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1384
+      }
+    },
+    {
+      "sample": 2903,
+      "mode": "mixed",
+      "expected": "BOTH 2 1",
+      "fields": {
+        "answer": "BOTH 2 1",
+        "elapsedMs": 0.0046
+      },
+      "guard": {
+        "answer": "BOTH 2 1",
+        "elapsedMs": 0.1069
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 575,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 4,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1356
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 590,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 641,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 631,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 4,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2177
+      }
+    },
+    {
+      "sample": 3076,
+      "mode": "quiet",
+      "expected": "MONITOR",
+      "fields": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.004
+      },
+      "guard": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.0643
+      },
+      "free": {
+        "answer": "GROUPS 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 580,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 631,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 617,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 1,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 0,
+                  "adjustedFlag": false,
+                  "weightedPP": 0
+                },
+                {
+                  "queue": 2,
+                  "changePP": 2,
+                  "adjustedFlag": false,
+                  "weightedPP": 1
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2131
+      },
+      "first": {
+        "answer": "GROUPS 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 575,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 561,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 1,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 0,
+                  "adjustedFlag": false,
+                  "weightedPP": 0
+                },
+                {
+                  "queue": 2,
+                  "changePP": 2,
+                  "adjustedFlag": false,
+                  "weightedPP": 1
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1271
+      }
+    },
+    {
+      "sample": 1717,
+      "mode": "proposal",
+      "expected": "RATES 2",
+      "fields": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.0048
+      },
+      "guard": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.055
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 574,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1359
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 641,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 630,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2159
+      }
+    },
+    {
+      "sample": 1890,
+      "mode": "checked",
+      "expected": "RATES 2",
+      "fields": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.0033
+      },
+      "guard": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.0558
+      },
+      "free": {
+        "answer": "RATES 2 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 643,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 634,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2286
+      },
+      "first": {
+        "answer": "RATES 2 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 578,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1463
+      }
+    },
+    {
+      "sample": 2063,
+      "mode": "policy",
+      "expected": "RATES 2",
+      "fields": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0083
+      },
+      "guard": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.4835
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 578,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1444
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 643,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 634,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2211
+      }
+    },
+    {
+      "sample": 2236,
+      "mode": "insufficient",
+      "expected": "HOLD",
+      "fields": {
+        "answer": "HOLD",
+        "elapsedMs": 0.0037
+      },
+      "guard": {
+        "answer": "HOLD",
+        "elapsedMs": 0.1248
+      },
+      "free": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 565,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 597,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1292
+      },
+      "first": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 541,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 496
+      }
+    },
+    {
+      "sample": 2411,
+      "mode": "sparse",
+      "expected": "HOLD",
+      "fields": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.004
+      },
+      "guard": {
+        "answer": "HOLD",
+        "elapsedMs": 0.0499
+      },
+      "first": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 543,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 499
+      },
+      "free": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 567,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 600,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1302
+      }
+    },
+    {
+      "sample": 2582,
+      "mode": "none",
+      "expected": "RATES",
+      "fields": {
+        "answer": "RATES",
+        "elapsedMs": 0.0033
+      },
+      "guard": {
+        "answer": "RATES",
+        "elapsedMs": 0.0548
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 573,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 625,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 612,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2195
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 568,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 555,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1374
+      }
+    },
+    {
+      "sample": 2755,
+      "mode": "multiple",
+      "expected": "RATES 2 1",
+      "fields": {
+        "answer": "RATES 2 1",
+        "elapsedMs": 0.009
+      },
+      "guard": {
+        "answer": "RATES 2 1",
+        "elapsedMs": 0.0935
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 579,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1515
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 589,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 645,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 636,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2296
+      }
+    },
+    {
+      "sample": 2928,
+      "mode": "rerank",
+      "expected": "RATES 2 1",
+      "fields": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0064
+      },
+      "guard": {
+        "answer": "RATES 2 1",
+        "elapsedMs": 0.0848
+      },
+      "free": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 644,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 635,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2313
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 578,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1430
+      }
+    },
+    {
+      "sample": 3101,
+      "mode": "masked",
+      "expected": "GROUPS 1 2",
+      "fields": {
+        "answer": "GROUPS 1 2",
+        "elapsedMs": 0.0063
+      },
+      "guard": {
+        "answer": "GROUPS 1 2",
+        "elapsedMs": 0.0743
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 579,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 568,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 0,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -8,
+                  "adjustedFlag": true,
+                  "weightedPP": -4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1403
+      },
+      "free": {
+        "answer": "MIX 1 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 584,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 636,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 625,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 0,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -8,
+                  "adjustedFlag": true,
+                  "weightedPP": -4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2255
+      }
+    },
+    {
+      "sample": 3274,
+      "mode": "mix",
+      "expected": "MIX",
+      "fields": {
+        "answer": "MIX",
+        "elapsedMs": 0.0048
+      },
+      "guard": {
+        "answer": "MIX",
+        "elapsedMs": 0.0733
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 638,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 633,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 7,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 8,
+              "withinPP": -1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2256
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 580,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 575,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 7,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 8,
+              "withinPP": -1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1494
+      }
+    },
+    {
+      "sample": 3447,
+      "mode": "boundary",
+      "expected": "GROUPS 1",
+      "fields": {
+        "answer": "GROUPS 1",
+        "elapsedMs": 0.0079
+      },
+      "guard": {
+        "answer": "GROUPS 1",
+        "elapsedMs": 0.0764
+      },
+      "first": {
+        "answer": "GROUPS 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 587,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1413
+      },
+      "free": {
+        "answer": "1 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 590,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 650,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 644,
+            "outputTokens": 4,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2320
+      }
+    },
+    {
+      "sample": 3620,
+      "mode": "mixed",
+      "expected": "BOTH 1 2",
+      "fields": {
+        "answer": "BOTH 1 2",
+        "elapsedMs": 0.0048
+      },
+      "guard": {
+        "answer": "BOTH 1 2",
+        "elapsedMs": 0.0654
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 589,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 641,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 632,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 4,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2408
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 584,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 575,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 4,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1445
+      }
+    },
+    {
+      "sample": 3793,
+      "mode": "quiet",
+      "expected": "MONITOR",
+      "fields": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.01
+      },
+      "guard": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.0747
+      },
+      "first": {
+        "answer": "GROUPS 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 575,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 562,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 1,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 2,
+                  "adjustedFlag": false,
+                  "weightedPP": 1
+                },
+                {
+                  "queue": 2,
+                  "changePP": 0,
+                  "adjustedFlag": false,
+                  "weightedPP": 0
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1369
+      },
+      "free": {
+        "answer": "GROUPS 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 580,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 632,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 619,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 1,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 2,
+                  "adjustedFlag": false,
+                  "weightedPP": 1
+                },
+                {
+                  "queue": 2,
+                  "changePP": 0,
+                  "adjustedFlag": false,
+                  "weightedPP": 0
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2310
+      }
+    },
+    {
+      "sample": 2434,
+      "mode": "proposal",
+      "expected": "RATES 1",
+      "fields": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.0048
+      },
+      "guard": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.0586
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 642,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 632,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2294
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 575,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1422
+      }
+    },
+    {
+      "sample": 2607,
+      "mode": "checked",
+      "expected": "RATES 1",
+      "fields": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.0149
+      },
+      "guard": {
+        "answer": "RATES 1",
+        "elapsedMs": 0.1182
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 582,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 572,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1482
+      },
+      "free": {
+        "answer": "RATES 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 583,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 639,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 629,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2400
+      }
+    },
+    {
+      "sample": 2780,
+      "mode": "policy",
+      "expected": "RATES 2",
+      "fields": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0114
+      },
+      "guard": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.1177
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 644,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 634,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2355
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 577,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1484
+      }
+    },
+    {
+      "sample": 2953,
+      "mode": "insufficient",
+      "expected": "HOLD",
+      "fields": {
+        "answer": "HOLD",
+        "elapsedMs": 0.0076
+      },
+      "guard": {
+        "answer": "HOLD",
+        "elapsedMs": 0.098
+      },
+      "first": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 543,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 524
+      },
+      "free": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 567,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 600,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1326
+      }
+    },
+    {
+      "sample": 3137,
+      "mode": "sparse",
+      "expected": "HOLD",
+      "fields": {
+        "answer": "RATES 2",
+        "elapsedMs": 0.0091
+      },
+      "guard": {
+        "answer": "HOLD",
+        "elapsedMs": 0.0886
+      },
+      "free": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 567,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 600,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1345
+      },
+      "first": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 543,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 546
+      }
+    },
+    {
+      "sample": 3299,
+      "mode": "none",
+      "expected": "RATES",
+      "fields": {
+        "answer": "RATES",
+        "elapsedMs": 0.0037
+      },
+      "guard": {
+        "answer": "RATES",
+        "elapsedMs": 0.0561
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 570,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 557,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1350
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 575,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 627,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 614,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": false,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2251
+      }
+    },
+    {
+      "sample": 3472,
+      "mode": "multiple",
+      "expected": "RATES 1 2",
+      "fields": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0078
+      },
+      "guard": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0977
+      },
+      "free": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 642,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 633,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2401
+      },
+      "first": {
+        "answer": "RATES 1 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 576,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1468
+      }
+    },
+    {
+      "sample": 3645,
+      "mode": "rerank",
+      "expected": "RATES 1 2",
+      "fields": {
+        "answer": "RATES 2 1",
+        "elapsedMs": 0.0065
+      },
+      "guard": {
+        "answer": "RATES 1 2",
+        "elapsedMs": 0.0819
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 587,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 578,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1425
+      },
+      "free": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 644,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 635,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2220
+      }
+    },
+    {
+      "sample": 3818,
+      "mode": "masked",
+      "expected": "GROUPS 1 2",
+      "fields": {
+        "answer": "GROUPS 1 2",
+        "elapsedMs": 0.0051
+      },
+      "guard": {
+        "answer": "GROUPS 1 2",
+        "elapsedMs": 0.0777
+      },
+      "free": {
+        "answer": "GROUPS 1 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 584,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 636,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 625,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 0,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -8,
+                  "adjustedFlag": true,
+                  "weightedPP": -4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2200
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 579,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 568,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 0,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 0,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -8,
+                  "adjustedFlag": true,
+                  "weightedPP": -4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1379
+      }
+    },
+    {
+      "sample": 3991,
+      "mode": "mix",
+      "expected": "MIX",
+      "fields": {
+        "answer": "MIX",
+        "elapsedMs": 0.008
+      },
+      "guard": {
+        "answer": "MIX",
+        "elapsedMs": 0.0875
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 580,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 575,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 7,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 8,
+              "withinPP": -1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1388
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 638,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 633,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 7,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 8,
+              "withinPP": -1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": -1,
+                  "adjustedFlag": false,
+                  "weightedPP": -0.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2204
+      }
+    },
+    {
+      "sample": 4164,
+      "mode": "boundary",
+      "expected": "GROUPS 2",
+      "fields": {
+        "answer": "GROUPS 2",
+        "elapsedMs": 0.0101
+      },
+      "guard": {
+        "answer": "GROUPS 2",
+        "elapsedMs": 0.0626
+      },
+      "free": {
+        "answer": "1 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 590,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 650,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 644,
+            "outputTokens": 4,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2208
+      },
+      "first": {
+        "answer": "GROUPS 2 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 593,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 587,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1396
+      }
+    },
+    {
+      "sample": 4337,
+      "mode": "mixed",
+      "expected": "BOTH 2 1",
+      "fields": {
+        "answer": "BOTH 2 1",
+        "elapsedMs": 0.0048
+      },
+      "guard": {
+        "answer": "BOTH 2 1",
+        "elapsedMs": 0.0565
+      },
+      "first": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 585,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 576,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 4,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1356
+      },
+      "free": {
+        "answer": "RATES 2 1",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 590,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 642,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 633,
+            "outputTokens": 7,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 4,
+              "withinPP": 4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                },
+                {
+                  "queue": 2,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2215
+      }
+    },
+    {
+      "sample": 4510,
+      "mode": "quiet",
+      "expected": "MONITOR",
+      "fields": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.0036
+      },
+      "guard": {
+        "answer": "MONITOR",
+        "elapsedMs": 0.0499
+      },
+      "free": {
+        "answer": "GROUPS 2",
+        "rounds": [
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 580,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 632,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 619,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 1,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 0,
+                  "adjustedFlag": false,
+                  "weightedPP": 0
+                },
+                {
+                  "queue": 2,
+                  "changePP": 2,
+                  "adjustedFlag": false,
+                  "weightedPP": 1
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 2140
+      },
+      "first": {
+        "answer": "GROUPS 2",
+        "rounds": [
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 575,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 562,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 1,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": false,
+              "mixPP": 0,
+              "withinPP": 1,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 0,
+                  "adjustedFlag": false,
+                  "weightedPP": 0
+                },
+                {
+                  "queue": 2,
+                  "changePP": 2,
+                  "adjustedFlag": false,
+                  "weightedPP": 1
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 1296
+      }
+    }
+  ],
+  "finishedAt": "2026-12-27T07:08:21.474Z"
+}

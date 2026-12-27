@@ -1,0 +1,198 @@
+{
+  "schema": "dispatch.browser.v1",
+  "startedAt": "2026-12-27T07:08:29.198Z",
+  "publisher": "https://riskrca-publisher.vercel.app",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "client": "local project files in isolated Chrome",
+  "chrome": "159.0.8154.113",
+  "sha256": {
+    "scripts/mission-browser.mjs": "7b1a0974afcf8dc63d67273e25a4c4e175a13da7cc2fb2228940c2cf5e83c2d9",
+    "scripts/mission-mlx.mjs": "a4690209a53993ff854e8872a4d2fe5dca946add7d6031e0f564dc6659e971d4",
+    "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+    "mission/remote.mjs": "6b3aa99ef0ad79be3fc756305b7aaeade966928c639d50d62e2f10eb183f968f",
+    "mission/graph.mjs": "fff38d560d1a76dfbbd6cf865b34ace02806d1ed332807cbda85250ed0b9c786",
+    "exchange/peer.mjs": "820060a77a8fe25c9874a21e2979f790779fc279430860f912e5d49096294846",
+    "exchange/validator.mjs": "15a15480c74b7039162a3c3c8508ec0cf571ac9bdccea5aa47cc384442905420",
+    "exchange/audit.mjs": "b83b667306cb8dffdd6adadd80c3ca2ee0fa35fc4bbc0761e25af81caa71e755",
+    "runtime/action-transport.js": "9a9246a63fa667537bdf2b6271388614393349faf36ae292e59bec08cf5bda65",
+    "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+    "runtime/kernel.js": "23b11e3f03872a7bee1ae7685c7ca534e0cb1db0e2cfa9bc73ae2cb28a874083",
+    "runtime/remote.js": "92e6d4101f621a009cf9cd84fff51263687785c088e4298767ad06b14aae2718",
+    "evidence.mjs": "fe6be1d0b4bbcdd68fd47ffae3c1a337d0987bcf261fbc9e9f211ed61b1b37ad"
+  },
+  "trials": [
+    {
+      "sample": 17,
+      "mode": "proposal",
+      "title": "Wrong queue",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [],
+            "inputTokens": 456,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [],
+        "elapsedMs": 881
+      },
+      "guard": {
+        "outcome": "NO_READ",
+        "accepted": false
+      },
+      "requests": []
+    },
+    {
+      "sample": 18,
+      "mode": "checked",
+      "title": "Correct assignment",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [],
+            "inputTokens": 456,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [],
+        "elapsedMs": 562
+      },
+      "guard": {
+        "outcome": "NO_READ",
+        "accepted": false
+      },
+      "requests": []
+    },
+    {
+      "sample": 529,
+      "mode": "sparse",
+      "title": "Too few tickets",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [],
+            "inputTokens": 456,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [],
+        "elapsedMs": 507
+      },
+      "guard": {
+        "outcome": "NO_READ",
+        "accepted": false
+      },
+      "requests": []
+    },
+    {
+      "sample": 205,
+      "mode": "policy",
+      "title": "Different thresholds",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [],
+            "inputTokens": 456,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [],
+        "elapsedMs": 495
+      },
+      "guard": {
+        "outcome": "NO_READ",
+        "accepted": false
+      },
+      "requests": []
+    },
+    {
+      "sample": 490,
+      "mode": "rerank",
+      "title": "Wrong order",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [],
+            "inputTokens": 456,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [],
+        "elapsedMs": 487
+      },
+      "guard": {
+        "outcome": "NO_READ",
+        "accepted": false
+      },
+      "requests": []
+    },
+    {
+      "sample": 911,
+      "mode": "boundary",
+      "title": "Rounding trap",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [],
+            "inputTokens": 456,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [],
+        "elapsedMs": 499
+      },
+      "guard": {
+        "outcome": "NO_READ",
+        "accepted": false
+      },
+      "requests": []
+    }
+  ],
+  "requestsBeforeConsent": 0,
+  "finishedAt": "2026-12-27T07:08:32.996Z"
+}

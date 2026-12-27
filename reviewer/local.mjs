@@ -132,7 +132,13 @@ export function mountLocal() {
     document.querySelector('.local-rows').open=false;
     status('2–8 groups · Up to 32 KiB');
   }
+  const rule=$('receiver-rule');
+  rule.onchange=()=>{clear();status('Policy changed. Choose a report to check against it.');};
   function render(input,corrected=false){
+    if(rule.value==='4'&&(input.schema!=='riskrca.claim.v2'||input.threshold!==4)){
+      clear();
+      return status('Policy conflict. Require a V2 assignment and a 4 pp threshold. Resolve this with the publisher before reviewing.',true);
+    }
     const review=verifyClaim(input);
     if (!review.valid) return status(review.error,true);
     packet=input;

@@ -1,19 +1,38 @@
 # RiskRCA
 
-**Two explanations add up to seven points. Only one fits the counts.**
+**Two fields agree. Both are wrong.**
 
 [Investigate in your browser](https://riskrca-open.vercel.app/) · [Challenge the explanation on a second site](https://riskrca-review.vercel.app/) · [Agent manifest](https://riskrca-open.vercel.app/agent-manifest.json) · [Portable network](https://riskrca-open.vercel.app/riskrca.network.json) · [Verification runs](https://github.com/bobaoxu2001/riskrca-open/actions/workflows/verify.yml)
 
-In the first case, the rejection rate **falls one percentage point in each group**. More traffic comes from the group with a higher rate. At the old traffic weights, the new rate would be 8%. RiskRCA helps an integrity analyst work out whether to investigate traffic allocation, inspect matched examples, or collect better data before changing a policy.
+[Check the assignment](https://riskrca-open.vercel.app/exchange/) · [Replay real model choices](https://riskrca-open.vercel.app/mission/) · [Build your own report](https://riskrca-open.vercel.app/adopt/)
+
+A support report flags Queue 1 and puts it first. Both fields agree and the total is correct. The proposed review still misses the agreed alert. The receiving browser recomputes the decision from the counts under its own policy. No ticket moves.
+
+![Synthetic Queue 1 recommendation passes the field check but fails independent calculation](docs/dispatch.png)
+
+## Reproduce the discrepancy
+
+1. In Dispatch sample 17, choose **Connect & read report**. One click permits one remote network read. The three deployment origins are maintained by this project.
+2. Choose **Check the assignment**. Queue 1 has 444 extra late replies, a rise from 14% to 17%. Queue 2 has 407 extra late replies, a rise from 7% to 18%. Volume and rate changes give different rankings. Only Queue 2 reaches the receiver’s four-point alert threshold and passes the evidence checks.
+3. Choose **Correct & recheck**. Save a copy and inspect the untouched receipt. [Second Look](https://riskrca-review.vercel.app/#local) can require both a V2 assignment and a 4 pp threshold before reviewing the file. A verified result does not authenticate the counts.
+4. Switch scenarios to see a threshold disagreement, a hold for a small sample or a referral in the wrong order. The [publisher](publisher/README.md) has thirteen synthetic templates. Sample numbers vary the inputs within a template.
+
+## Model choices and independent checks
+
+In six exploratory Chrome runs the local model first chose to stop without reading. Asking explicitly for a read resulted in six calls and six holds. Separating the reporting task from the decision then produced three correct decisions in six cases. Report 17 shows the model succeeding. In 205 the rule check blocks the model’s incorrect queue. [Read the three prompt variants and call logs](docs/mission.md). The hosted replay reuses recorded inference and can read fresh counts.
+
+On 39 separate frozen tables we checked exact action and ordered recipients. Trusting internally consistent referrals matched 27. The free model matched 14 and the overall-first model matched 11. A second implementation of the reference policy matched 39. No production effect is inferred. Run `node scripts/mission-audit.mjs` from a clean checkout to recompute scores and compare recorded calls.
+
+* [Download the package](https://github.com/bobaoxu2001/riskrca-open/releases) and [run the offline checker](reviewer/INSTALL.md). Use `--require-v2 --expect-threshold=4` to pin the receiver policy. [Generate a new report](adopt/connector.mjs) or [deploy a reference publisher](publisher/README.md).
+* [The ten-report exercise](https://riskrca-open.vercel.app/trial/) compares field validation alone to field validation plus calculated rate changes. [Protocol and outcome definitions](trial/README.md). No independent user or developer adoption metrics are claimed.
+
+## Investigate a change in rates
+
+In [the ad review](https://riskrca-open.vercel.app/?case=mix), the rejection rate **falls one percentage point in each group**. More traffic comes from the group with a higher rate. At the old traffic weights, the new rate would be 8%. RiskRCA helps an integrity analyst work out whether to investigate traffic allocation, inspect matched examples, or collect better data before changing a policy.
 
 ![Traffic mix investigation with four tool results and a seven point aggregate increase](docs/investigation.png)
 
-## Can a correct total send a reviewer to the wrong team?
-
-[Read a support report from Dispatch](https://riskrca-open.vercel.app/exchange/). Choose **Connect & read report**, then **Check the assignment**. In sample 17 the larger queue contributes more late replies. Its rate rises by just 3 percentage points. Only Queue 2 clears the 4-point rule. Correct the assignment and save a copy. This local calculation preserves the original remote receipt. All three demonstration sites belong to this project.
-
-* [Publish your own case](publisher/README.md) using the standalone reference site, or [install Second Look](reviewer/INSTALL.md) as a dependency-free verifier. [Try a misassigned file](https://riskrca-review.vercel.app/#assignment) to see exactly which check fails. Historical V1 files have no assignment and are marked accordingly.
-* [Compare 30 new cases](https://riskrca-open.vercel.app/bench/?case=B01). A local Qwen3-4B chose its own tool order and stopping point. It matched 11 of 30 predefined decisions with tools and 8 without. Tools fixed seven answers and introduced four errors. The rules implemented the scoring policy and matched all 30 synthetic examples. This evaluates policy following, not prediction. Inspect [the experiment](docs/decision-lab.md) and [raw runs](data/bench-v5.json).
+[Compare a separate 30-case model study](https://riskrca-open.vercel.app/bench/?case=B01). Qwen3-4B matched 11 predefined decisions with tools and 8 without. Tools fixed seven answers and introduced four errors. This earlier experiment scores attribution decisions, not assigned teams. [Inspect the experiment](docs/decision-lab.md).
 
 ## What if the tools work and the answer is wrong?
 
@@ -108,9 +127,13 @@ node tests/peer-browser.mjs
 node scripts/build-reviewer.mjs ../second-look
 node scripts/build-publisher.mjs ../dispatch-site
 node scripts/bench-audit.mjs
+node scripts/mission-audit.mjs
+node tests/mission-browser.mjs --chrome
+node tests/routing-browser.mjs --chrome
+node tests/adopt-browser.mjs --chrome
 node tests/bench-browser.mjs --chrome
 node tests/exchange-browser.mjs --live
-# With Google Chrome installed, check both public deployments.
+# With Google Chrome installed, check the public deployments.
 node tests/live-pair.mjs
 node ../agentic-web/conformance/check_site.mjs https://riskrca-open.vercel.app/
 ```

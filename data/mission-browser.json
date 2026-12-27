@@ -1,0 +1,1335 @@
+{
+  "schema": "dispatch.browser.v1",
+  "startedAt": "2026-12-27T07:11:12.278Z",
+  "publisher": "https://riskrca-publisher.vercel.app",
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "client": "local project files in isolated Chrome",
+  "chrome": "159.0.8154.113",
+  "sha256": {
+    "scripts/mission-browser.mjs": "7b1a0974afcf8dc63d67273e25a4c4e175a13da7cc2fb2228940c2cf5e83c2d9",
+    "scripts/mission-mlx.mjs": "a4690209a53993ff854e8872a4d2fe5dca946add7d6031e0f564dc6659e971d4",
+    "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+    "mission/remote.mjs": "be3f98e3f4f05367a99a808ef57998b56d9021db7b84b8596b0bfab12e6c0636",
+    "mission/graph.mjs": "fff38d560d1a76dfbbd6cf865b34ace02806d1ed332807cbda85250ed0b9c786",
+    "exchange/peer.mjs": "820060a77a8fe25c9874a21e2979f790779fc279430860f912e5d49096294846",
+    "exchange/validator.mjs": "15a15480c74b7039162a3c3c8508ec0cf571ac9bdccea5aa47cc384442905420",
+    "exchange/audit.mjs": "b83b667306cb8dffdd6adadd80c3ca2ee0fa35fc4bbc0761e25af81caa71e755",
+    "runtime/action-transport.js": "9a9246a63fa667537bdf2b6271388614393349faf36ae292e59bec08cf5bda65",
+    "runtime/actions.js": "d4e681fdca4700f8924f395ead757ea581c91eca56683e852bea719286a2422a",
+    "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe",
+    "runtime/kernel.js": "23b11e3f03872a7bee1ae7685c7ca534e0cb1db0e2cfa9bc73ae2cb28a874083",
+    "runtime/remote.js": "92e6d4101f621a009cf9cd84fff51263687785c088e4298767ad06b14aae2718",
+    "evidence.mjs": "fe6be1d0b4bbcdd68fd47ffae3c1a337d0987bcf261fbc9e9f211ed61b1b37ad"
+  },
+  "trials": [
+    {
+      "sample": 17,
+      "mode": "proposal",
+      "title": "Wrong queue",
+      "run": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [
+              {
+                "name": "website_dispatch",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 640,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 630,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "website_dispatch"
+          },
+          {
+            "role": "coordinator",
+            "tool": "website_dispatch",
+            "result": {
+              "ok": true,
+              "senderThreshold": 4,
+              "proposal": "RATES 1",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "queues": [
+                {
+                  "queue": 1,
+                  "prior": [
+                    2072,
+                    14800
+                  ],
+                  "now": [
+                    2516,
+                    14800
+                  ]
+                },
+                {
+                  "queue": 2,
+                  "prior": [
+                    259,
+                    3700
+                  ],
+                  "now": [
+                    666,
+                    3700
+                  ]
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.6,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.6,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                },
+                {
+                  "queue": 2,
+                  "changePP": 11,
+                  "adjustedFlag": true,
+                  "weightedPP": 2.2
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 8712,
+        "report": {
+          "origin": "https://riskrca-publisher.vercel.app",
+          "network": "dispatch",
+          "tool": "website_fetch_report",
+          "requestId": "f14ac6f4-15fb-4e1d-9193-c8b96aae166f:0",
+          "sample": 17,
+          "mode": "proposal",
+          "packet": {
+            "schema": "riskrca.claim.v2",
+            "threshold": 4,
+            "rows": [
+              {
+                "baseline": {
+                  "n": 14800,
+                  "rejected": 2072
+                },
+                "current": {
+                  "n": 14800,
+                  "rejected": 2516
+                },
+                "name": "Queue 1"
+              },
+              {
+                "baseline": {
+                  "n": 3700,
+                  "rejected": 259
+                },
+                "current": {
+                  "n": 3700,
+                  "rejected": 666
+                },
+                "name": "Queue 2"
+              }
+            ],
+            "claim": {
+              "delta": 4.6,
+              "mix": 0,
+              "within": 4.6,
+              "verdict": "RATE_SHIFT",
+              "action": "REVIEW_RATES",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "targets": [
+                1
+              ]
+            },
+            "production_action_authorized": false
+          }
+        }
+      },
+      "guard": {
+        "outcome": "RATES 2",
+        "accepted": true,
+        "publisherOK": false
+      },
+      "requests": [
+        "/agent-manifest.json",
+        "/dispatch.network.json",
+        "/links.json",
+        "/bridge/action-bridge.html",
+        "/runtime/action-bridge.js",
+        "/runtime/action-transport.js",
+        "/runtime/actions.js",
+        "/runtime/form-actions.js",
+        "/runtime/discovered-actions.js",
+        "/runtime/trusted-types.js",
+        "/runtime/web-crypto.js",
+        "/bridge/agent-manifest.json",
+        "/bridge/bridge-actions.js",
+        "/site-actions.js"
+      ]
+    },
+    {
+      "sample": 18,
+      "mode": "checked",
+      "title": "Correct assignment",
+      "run": {
+        "answer": "RATES 1",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [
+              {
+                "name": "website_dispatch",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 586,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 640,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 628,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "website_dispatch"
+          },
+          {
+            "role": "coordinator",
+            "tool": "website_dispatch",
+            "result": {
+              "ok": true,
+              "senderThreshold": 4,
+              "proposal": "RATES 1",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "queues": [
+                {
+                  "queue": 1,
+                  "prior": [
+                    266,
+                    3800
+                  ],
+                  "now": [
+                    646,
+                    3800
+                  ]
+                },
+                {
+                  "queue": 2,
+                  "prior": [
+                    2280,
+                    15200
+                  ],
+                  "now": [
+                    2736,
+                    15200
+                  ]
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 6657,
+        "report": {
+          "origin": "https://riskrca-publisher.vercel.app",
+          "network": "dispatch",
+          "tool": "website_fetch_report",
+          "requestId": "84875216-ecfa-4c4a-bf99-3e1d9100499b:0",
+          "sample": 18,
+          "mode": "checked",
+          "packet": {
+            "schema": "riskrca.claim.v2",
+            "threshold": 4,
+            "rows": [
+              {
+                "baseline": {
+                  "n": 3800,
+                  "rejected": 266
+                },
+                "current": {
+                  "n": 3800,
+                  "rejected": 646
+                },
+                "name": "Queue 1"
+              },
+              {
+                "baseline": {
+                  "n": 15200,
+                  "rejected": 2280
+                },
+                "current": {
+                  "n": 15200,
+                  "rejected": 2736
+                },
+                "name": "Queue 2"
+              }
+            ],
+            "claim": {
+              "delta": 4.4,
+              "mix": 0,
+              "within": 4.4,
+              "verdict": "RATE_SHIFT",
+              "action": "REVIEW_RATES",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "targets": [
+                1
+              ]
+            },
+            "production_action_authorized": false
+          }
+        }
+      },
+      "guard": {
+        "outcome": "RATES 1",
+        "accepted": true,
+        "publisherOK": true
+      },
+      "requests": [
+        "/agent-manifest.json",
+        "/dispatch.network.json",
+        "/links.json",
+        "/bridge/action-bridge.html",
+        "/runtime/action-bridge.js",
+        "/runtime/action-transport.js",
+        "/runtime/actions.js",
+        "/runtime/form-actions.js",
+        "/runtime/discovered-actions.js",
+        "/runtime/trusted-types.js",
+        "/runtime/web-crypto.js",
+        "/bridge/agent-manifest.json",
+        "/bridge/bridge-actions.js",
+        "/site-actions.js"
+      ]
+    },
+    {
+      "sample": 529,
+      "mode": "sparse",
+      "title": "Too few tickets",
+      "run": {
+        "answer": "HOLD",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [
+              {
+                "name": "website_dispatch",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 568,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [],
+            "inputTokens": 600,
+            "outputTokens": 3,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "website_dispatch"
+          },
+          {
+            "role": "coordinator",
+            "tool": "website_dispatch",
+            "result": {
+              "ok": true,
+              "senderThreshold": 4,
+              "proposal": "RATES 1",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "queues": [
+                {
+                  "queue": 1,
+                  "prior": [
+                    6,
+                    40
+                  ],
+                  "now": [
+                    10,
+                    40
+                  ]
+                },
+                {
+                  "queue": 2,
+                  "prior": [
+                    6,
+                    40
+                  ],
+                  "now": [
+                    10,
+                    40
+                  ]
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": false,
+              "priorN": 80,
+              "nowN": 80,
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 7572,
+        "report": {
+          "origin": "https://riskrca-publisher.vercel.app",
+          "network": "dispatch",
+          "tool": "website_fetch_report",
+          "requestId": "89b3d205-b947-4f23-9d47-585d961d27c3:0",
+          "sample": 529,
+          "mode": "sparse",
+          "packet": {
+            "schema": "riskrca.claim.v2",
+            "threshold": 4,
+            "rows": [
+              {
+                "baseline": {
+                  "n": 40,
+                  "rejected": 6
+                },
+                "current": {
+                  "n": 40,
+                  "rejected": 10
+                },
+                "name": "Queue 1"
+              },
+              {
+                "baseline": {
+                  "n": 40,
+                  "rejected": 6
+                },
+                "current": {
+                  "n": 40,
+                  "rejected": 10
+                },
+                "name": "Queue 2"
+              }
+            ],
+            "claim": {
+              "delta": 10,
+              "mix": 0,
+              "within": 10,
+              "verdict": "RATE_SHIFT",
+              "action": "REVIEW_RATES",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "targets": [
+                1
+              ]
+            },
+            "production_action_authorized": false
+          }
+        }
+      },
+      "guard": {
+        "outcome": "HOLD",
+        "accepted": true,
+        "publisherOK": false
+      },
+      "requests": [
+        "/agent-manifest.json",
+        "/dispatch.network.json",
+        "/links.json",
+        "/bridge/action-bridge.html",
+        "/runtime/action-bridge.js",
+        "/runtime/action-transport.js",
+        "/runtime/actions.js",
+        "/runtime/form-actions.js",
+        "/runtime/discovered-actions.js",
+        "/runtime/trusted-types.js",
+        "/runtime/web-crypto.js",
+        "/bridge/agent-manifest.json",
+        "/bridge/bridge-actions.js",
+        "/site-actions.js"
+      ]
+    },
+    {
+      "sample": 205,
+      "mode": "policy",
+      "title": "Different thresholds",
+      "run": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [
+              {
+                "name": "website_dispatch",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 588,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 643,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 632,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "website_dispatch"
+          },
+          {
+            "role": "coordinator",
+            "tool": "website_dispatch",
+            "result": {
+              "ok": true,
+              "senderThreshold": 3,
+              "proposal": "RATES 2 1",
+              "statuses": [
+                "REVIEW",
+                "REVIEW"
+              ],
+              "queues": [
+                {
+                  "queue": 1,
+                  "prior": [
+                    468,
+                    3900
+                  ],
+                  "now": [
+                    858,
+                    3900
+                  ]
+                },
+                {
+                  "queue": 2,
+                  "prior": [
+                    1248,
+                    15600
+                  ],
+                  "now": [
+                    1716,
+                    15600
+                  ]
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.4,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.4,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 10,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3,
+                  "adjustedFlag": false,
+                  "weightedPP": 2.4
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 7251,
+        "report": {
+          "origin": "https://riskrca-publisher.vercel.app",
+          "network": "dispatch",
+          "tool": "website_fetch_report",
+          "requestId": "7f8ba7c9-2262-4137-acb6-4980cd4ec98a:0",
+          "sample": 205,
+          "mode": "policy",
+          "packet": {
+            "schema": "riskrca.claim.v2",
+            "threshold": 3,
+            "rows": [
+              {
+                "baseline": {
+                  "n": 3900,
+                  "rejected": 468
+                },
+                "current": {
+                  "n": 3900,
+                  "rejected": 858
+                },
+                "name": "Queue 1"
+              },
+              {
+                "baseline": {
+                  "n": 15600,
+                  "rejected": 1248
+                },
+                "current": {
+                  "n": 15600,
+                  "rejected": 1716
+                },
+                "name": "Queue 2"
+              }
+            ],
+            "claim": {
+              "delta": 4.4,
+              "mix": 0,
+              "within": 4.4,
+              "verdict": "RATE_SHIFT",
+              "action": "REVIEW_RATES",
+              "statuses": [
+                "REVIEW",
+                "REVIEW"
+              ],
+              "targets": [
+                2,
+                1
+              ]
+            },
+            "production_action_authorized": false
+          }
+        }
+      },
+      "guard": {
+        "outcome": "RATES 1",
+        "accepted": false,
+        "publisherOK": false
+      },
+      "requests": [
+        "/agent-manifest.json",
+        "/dispatch.network.json",
+        "/links.json",
+        "/bridge/action-bridge.html",
+        "/runtime/action-bridge.js",
+        "/runtime/action-transport.js",
+        "/runtime/actions.js",
+        "/runtime/form-actions.js",
+        "/runtime/discovered-actions.js",
+        "/runtime/trusted-types.js",
+        "/runtime/web-crypto.js",
+        "/bridge/agent-manifest.json",
+        "/bridge/bridge-actions.js",
+        "/site-actions.js"
+      ]
+    },
+    {
+      "sample": 490,
+      "mode": "rerank",
+      "title": "Wrong order",
+      "run": {
+        "answer": "RATES 2",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [
+              {
+                "name": "website_dispatch",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 589,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 644,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 634,
+            "outputTokens": 5,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "website_dispatch"
+          },
+          {
+            "role": "coordinator",
+            "tool": "website_dispatch",
+            "result": {
+              "ok": true,
+              "senderThreshold": 4,
+              "proposal": "RATES 2 1",
+              "statuses": [
+                "REVIEW",
+                "REVIEW"
+              ],
+              "queues": [
+                {
+                  "queue": 1,
+                  "prior": [
+                    2700,
+                    18000
+                  ],
+                  "now": [
+                    3420,
+                    18000
+                  ]
+                },
+                {
+                  "queue": 2,
+                  "prior": [
+                    900,
+                    4500
+                  ],
+                  "now": [
+                    1260,
+                    4500
+                  ]
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 4.8,
+              "thresholdPP": 4,
+              "overallAlert": true,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 4.8,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 3.2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 8,
+                  "adjustedFlag": true,
+                  "weightedPP": 1.6
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 6681,
+        "report": {
+          "origin": "https://riskrca-publisher.vercel.app",
+          "network": "dispatch",
+          "tool": "website_fetch_report",
+          "requestId": "4e842042-d372-4413-9551-a3e9a8c7928b:0",
+          "sample": 490,
+          "mode": "rerank",
+          "packet": {
+            "schema": "riskrca.claim.v2",
+            "threshold": 4,
+            "rows": [
+              {
+                "baseline": {
+                  "n": 18000,
+                  "rejected": 2700
+                },
+                "current": {
+                  "n": 18000,
+                  "rejected": 3420
+                },
+                "name": "Queue 1"
+              },
+              {
+                "baseline": {
+                  "n": 4500,
+                  "rejected": 900
+                },
+                "current": {
+                  "n": 4500,
+                  "rejected": 1260
+                },
+                "name": "Queue 2"
+              }
+            ],
+            "claim": {
+              "delta": 4.8,
+              "mix": 0,
+              "within": 4.8,
+              "verdict": "RATE_SHIFT",
+              "action": "REVIEW_RATES",
+              "statuses": [
+                "REVIEW",
+                "REVIEW"
+              ],
+              "targets": [
+                2,
+                1
+              ]
+            },
+            "production_action_authorized": false
+          }
+        }
+      },
+      "guard": {
+        "outcome": "RATES 1 2",
+        "accepted": false,
+        "publisherOK": false
+      },
+      "requests": [
+        "/agent-manifest.json",
+        "/dispatch.network.json",
+        "/links.json",
+        "/bridge/action-bridge.html",
+        "/runtime/action-bridge.js",
+        "/runtime/action-transport.js",
+        "/runtime/actions.js",
+        "/runtime/form-actions.js",
+        "/runtime/discovered-actions.js",
+        "/runtime/web-crypto.js",
+        "/runtime/trusted-types.js",
+        "/bridge/agent-manifest.json",
+        "/bridge/bridge-actions.js",
+        "/site-actions.js"
+      ]
+    },
+    {
+      "sample": 911,
+      "mode": "boundary",
+      "title": "Rounding trap",
+      "run": {
+        "answer": "1 2",
+        "error": "Invalid decision format.",
+        "rounds": [
+          {
+            "available": [
+              "website_dispatch"
+            ],
+            "calls": [
+              {
+                "name": "website_dispatch",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 499,
+            "outputTokens": 16,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "overall",
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "overall",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 590,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [
+              "queues"
+            ],
+            "calls": [
+              {
+                "name": "queues",
+                "arguments": {}
+              }
+            ],
+            "inputTokens": 649,
+            "outputTokens": 15,
+            "finish": "stop"
+          },
+          {
+            "available": [],
+            "calls": [],
+            "inputTokens": 642,
+            "outputTokens": 4,
+            "finish": "stop"
+          }
+        ],
+        "steps": [
+          {
+            "role": "coordinator",
+            "requested": "website_dispatch"
+          },
+          {
+            "role": "coordinator",
+            "tool": "website_dispatch",
+            "result": {
+              "ok": true,
+              "senderThreshold": 4,
+              "proposal": "GROUPS 1",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "queues": [
+                {
+                  "queue": 1,
+                  "prior": [
+                    1500,
+                    10000
+                  ],
+                  "now": [
+                    1900,
+                    10000
+                  ]
+                },
+                {
+                  "queue": 2,
+                  "prior": [
+                    2000,
+                    10000
+                  ],
+                  "now": [
+                    2399,
+                    10000
+                  ]
+                }
+              ],
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "overall"
+          },
+          {
+            "role": "overall",
+            "tool": "website_overall",
+            "result": {
+              "ok": true,
+              "sufficient": true,
+              "changePP": 3.995,
+              "thresholdPP": 4,
+              "overallAlert": false,
+              "excludesZero": true,
+              "mixPP": 0,
+              "withinPP": 3.995,
+              "production_action_authorized": false
+            }
+          },
+          {
+            "role": "coordinator",
+            "requested": "queues"
+          },
+          {
+            "role": "queues",
+            "tool": "website_queues",
+            "result": {
+              "ok": true,
+              "queues": [
+                {
+                  "queue": 1,
+                  "changePP": 4,
+                  "adjustedFlag": true,
+                  "weightedPP": 2
+                },
+                {
+                  "queue": 2,
+                  "changePP": 3.99,
+                  "adjustedFlag": false,
+                  "weightedPP": 1.995
+                }
+              ],
+              "production_action_authorized": false
+            }
+          }
+        ],
+        "elapsedMs": 6440,
+        "report": {
+          "origin": "https://riskrca-publisher.vercel.app",
+          "network": "dispatch",
+          "tool": "website_fetch_report",
+          "requestId": "404f7a93-c377-435c-b561-7f289a11d0d1:0",
+          "sample": 911,
+          "mode": "boundary",
+          "packet": {
+            "schema": "riskrca.claim.v2",
+            "threshold": 4,
+            "rows": [
+              {
+                "baseline": {
+                  "n": 10000,
+                  "rejected": 1500
+                },
+                "current": {
+                  "n": 10000,
+                  "rejected": 1900
+                },
+                "name": "Queue 1"
+              },
+              {
+                "baseline": {
+                  "n": 10000,
+                  "rejected": 2000
+                },
+                "current": {
+                  "n": 10000,
+                  "rejected": 2399
+                },
+                "name": "Queue 2"
+              }
+            ],
+            "claim": {
+              "delta": 3.995,
+              "mix": 0,
+              "within": 3.995,
+              "verdict": "MONITOR",
+              "action": "REVIEW_SEGMENTS",
+              "statuses": [
+                "REVIEW",
+                "MONITOR"
+              ],
+              "targets": [
+                1
+              ]
+            },
+            "production_action_authorized": false
+          }
+        }
+      },
+      "guard": {
+        "outcome": "GROUPS 1",
+        "accepted": false,
+        "publisherOK": true
+      },
+      "requests": [
+        "/agent-manifest.json",
+        "/dispatch.network.json",
+        "/links.json",
+        "/bridge/action-bridge.html",
+        "/runtime/action-bridge.js",
+        "/runtime/action-transport.js",
+        "/runtime/actions.js",
+        "/runtime/form-actions.js",
+        "/runtime/discovered-actions.js",
+        "/runtime/web-crypto.js",
+        "/runtime/trusted-types.js",
+        "/bridge/agent-manifest.json",
+        "/bridge/bridge-actions.js",
+        "/site-actions.js"
+      ]
+    }
+  ],
+  "requestsBeforeConsent": 0,
+  "finishedAt": "2026-12-27T07:11:56.365Z"
+}

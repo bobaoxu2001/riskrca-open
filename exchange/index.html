@@ -2,32 +2,52 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RiskRCA · Check a publisher</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./screen.css">
 <script type="module" src="./page.mjs"></script></head><body>
-<header><a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">RiskRCA</a><a href="../bench/">Model trials ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/publisher/README.md">Connect your site ↗</a></header>
+<header><a class="brand" href="../"><img src="../mark.svg" alt="" width="32" height="32">RiskRCA</a>
+<nav aria-label="Explore"><a href="../mission/">Model mission</a><a href="../trial/">Reviewer trial</a><a href="../adopt/">Build your own report</a></nav></header>
 <main>
 <div class="eyebrow">Cross-site review &nbsp; / &nbsp; Customer support</div>
 <h1>Right numbers. Right team?</h1>
-<p class="dek">A support queue needs review if its late reply rate rises by at least four percentage points and passes the evidence checks. See if a publisher picked the right queue.</p>
+<p class="dek">A publisher recommends which queue to review for late replies. Check its recommendation against your own rule.</p>
 <div class="layout">
-<section class="setup"><small>01 &nbsp; / &nbsp; Public report</small><h2 id="source">Dispatch</h2>
-<p>A separate demo site built for RiskRCA. All tickets are synthetic.</p>
-<form id="settings"><label for="sample">Sample number</label><div class="pair"><input type="number" id="sample" value="17" min="1" max="9999" required><button type="button" id="another">New sample</button></div>
-<label for="mode">Publisher’s proposal</label><select id="mode"><option value="proposal">Largest queue first</option><option value="checked">Use the alert threshold</option></select>
-<button class="primary" id="connect">Connect &amp; read report ↗</button>
+<section class="setup" aria-labelledby="source"><div class="eyebrow">01 &nbsp; / &nbsp; Public report</div>
+<h2 id="source">Dispatch</h2><p>A separate RiskRCA demo site with synthetic support tickets.</p>
+<form id="settings"><label for="sample">Sample number</label><div class="pair"><input type="number" id="sample" value="17" min="1" max="9999" required><button type="button" id="another" disabled>New sample</button></div>
+<label for="mode">Publisher’s scenario</label><select id="mode">
+<optgroup label="Compare the same counts">
+<option value="proposal">Volume priority</option><option value="checked">Rate priority</option><option value="policy">Different threshold</option></optgroup>
+<optgroup label="Evidence limits">
+<option value="insufficient">Small sample · hold</option><option value="sparse">Small sample · escalate</option><option value="none">Overall shift only</option>
+<option value="boundary">Just below the cutoff</option><option value="quiet">Small change</option></optgroup>
+<optgroup label="Priority and attribution">
+<option value="multiple">Two queues · first order</option><option value="rerank">Two queues · reverse order</option>
+<option value="masked">Offsetting changes</option><option value="mix">Different traffic mix</option><option value="mixed">Two equal contributions</option>
+</optgroup></select>
+<button class="primary" id="connect" disabled>Connect &amp; read report ↗</button>
 <button type="button" id="stop" hidden>Cancel request</button></form>
-<div class="note">One read from <a id="publisher" target="_blank" rel="noopener noreferrer">riskrca-publisher.vercel.app</a>. Only the public sample number and rule are sent as tool inputs. No private files or API key.</div>
+<div class="note">One read from <a id="publisher" target="_blank" rel="noopener noreferrer">riskrca-publisher.vercel.app</a>. Tool inputs are the sample number and scenario. No files or API key.</div>
+<div class="policy"><div class="eyebrow">Receiver policy</div><h3>4 percentage points</h3>
+<p>Check each rate change against this cutoff, the sample size and the uncertainty interval. The publisher cannot change this rule.</p>
+<details><summary>How your rule works</summary>
+<p>Each window needs 100 tickets, 10 late and 10 on time. A queue below 30 tickets also stops the overall review. A queue needs the same 100 / 10 / 10 minimum to qualify individually.</p>
+<p>Require an absolute change of at least 4 pp and an interval excluding zero. Use 95% overall and a Bonferroni adjustment across queues. This screen assumes independent tickets and windows.</p>
+<p>When rates drive or tie the overall change, rank qualifying queues moving in that direction by their contribution. A mix shift calls for a traffic review. Without an overall alert, review individual flags separately.</p></details></div>
 </section>
-<section class="results"><small>02 &nbsp; / &nbsp; Independent check</small>
-<div id="state" role="status" aria-live="polite"><h2>Ready to check the assignment</h2><p>Connect to fetch the public counts. RiskRCA will calculate each change in this browser.</p></div>
-<div id="intro"><div class="flow"><span>Dispatch<br><em>Counts + proposal</em></span><b>→</b><span>RiskRCA<br><em>Recompute locally</em></span></div>
-<p>The busiest queue can account for most of the increase without crossing the threshold itself.</p></div>
+<section class="results" aria-label="Independent check"><div class="eyebrow">02 &nbsp; / &nbsp; Independent check</div>
+<div id="state" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"><h2>Can two agreeing fields both be wrong?</h2><p>Read the report to see the proposed queue and its status. Then check both against the ticket counts.</p></div>
+<div id="intro"><div class="flow">
+<div><span>01 &nbsp; Field check</span><strong>Do the labels agree?</strong><p>Every proposed queue should carry a review flag.</p></div>
+<div><span>02 &nbsp; Count check</span><strong>Do the counts agree?</strong><p>Rebuild the rates, flags and review order in this browser.</p></div>
+</div><p>More late replies and a steeper rise in the late rate can point to different queues. Which measure fits your decision?</p></div>
 <div id="report" hidden>
 <div id="numbers"></div>
-<table><thead><tr><th>Queue</th><th>Prior</th><th>Current</th><th>Change</th></tr></thead><tbody></tbody></table>
+<div id="checks" hidden><div id="fieldCheck"></div><div id="measuredCheck"></div></div>
+<table aria-label="Late replies per ticket by queue"><thead><tr><th scope="col">Queue</th><th scope="col">Prior</th><th scope="col">Current</th><th scope="col">Δ late</th><th scope="col">Δ rate</th></tr></thead><tbody></tbody></table>
 <p id="explain"></p>
-<button id="audit" class="primary">Check the assignment →</button>
+<div class="actions"><button id="audit" class="primary">Check the assignment →</button>
 <button id="fix" class="primary" hidden>Correct &amp; recheck</button>
-<button id="save">Save claim ↓</button>
-<details><summary>Inspect the read receipt</summary><pre id="receipt"></pre></details>
+<button id="save">Save claim ↓</button></div>
+<details id="math" hidden><summary>Inspect the calculations</summary><div id="calculation"></div></details>
+<details><summary>Inspect the original read receipt</summary><pre id="receipt"></pre></details>
 </div></section>
-</div><footer><span>Source quality remains unverified. No tickets are reassigned.</span><a href="https://riskrca-review.vercel.app/#local">Verify a saved file ↗</a></footer>
+</div><footer><span>Source quality remains unverified. No tickets move. A person decides what to do.</span><a href="../adopt/">Build your own report →</a><a href="https://riskrca-review.vercel.app/#local">Verify a saved file ↗</a></footer>
 </main></body></html>

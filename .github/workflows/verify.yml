@@ -22,6 +22,7 @@ jobs:
           node scripts/model-audit.mjs docs/model-*.json data/model-*.json
           node scripts/check-nyc.mjs
           node scripts/bench-audit.mjs
+          node scripts/mission-audit.mjs
           node reviewer/cli.mjs --require-v2 reviewer/example.json
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
@@ -54,4 +55,8 @@ jobs:
           node "$GITHUB_WORKSPACE/tests/peer-browser.mjs" --chrome
           node "$GITHUB_WORKSPACE/tests/live-pair.mjs"
           node "$GITHUB_WORKSPACE/tests/bench-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/mission-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/routing-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/adopt-browser.mjs" --chrome
+          node "$GITHUB_WORKSPACE/tests/exchange-browser.mjs" --offline
           node "$GITHUB_WORKSPACE/tests/exchange-browser.mjs" --live

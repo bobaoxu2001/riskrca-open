@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://riskrca-publisher.vercel.app; frame-src https://riskrca-publisher.vercel.app; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Dispatch decisions · RiskRCA</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="./mission.css">
+<script type="module" src="./page.mjs"></script>
+</head>
+<body>
+<header><nav><a href="../" class="brand"><img src="../mark.svg" width="28" height="28" alt="">RiskRCA</a><span>Dispatch decisions</span><a href="../exchange/">Exchange ↗</a></nav></header>
+<main>
+<div class="intro">
+  <div><p class="eyebrow">Agent investigation &nbsp; / &nbsp; Public support data</p>
+  <h1>Which queue needs review?</h1></div>
+  <label>Recorded case<select id="case" disabled></select></label>
+</div>
+<section class="source" aria-label="Permission to read">
+  <p><b>Recorded Qwen3-4B decisions.</b> Connect to read this one synthetic report from <strong>riskrca-publisher.vercel.app</strong> and replay the same calls on fresh evidence. No new inference or ticket changes.</p>
+  <div class="buttons">
+  <button id="connect" disabled>Connect &amp; check</button><button id="stop" hidden>Stop</button>
+  <button id="decline" disabled>Decline</button><button id="replay" disabled>Replay offline</button>
+  </div>
+</section>
+<p id="state" role="status">Loading local trial records…</p>
+<section id="result" hidden>
+  <div id="path" aria-label="Model choices and guard"></div>
+  <div class="finding">
+    <article>
+      <p class="eyebrow">Receiver decision · 4 pp policy</p>
+      <h2 id="verdict"></h2>
+      <p id="why"></p>
+      <p id="model"></p>
+    </article>
+    <div class="evidence">
+    <div class="scroll" tabindex="0" aria-label="Queue comparison">
+    <table><thead><tr><th>Queue</th><th>Rate change</th><th>Contribution</th><th>Receiver</th></tr></thead><tbody id="queues"></tbody></table>
+    </div>
+    <p id="policy"></p>
+    </div>
+  </div>
+  <details><summary>Inspect the receipt and model calls</summary>
+    <p>Request IDs and counts come from the public report. Model calls and inference costs below are always from the recorded Chrome trial. Each specialist performs a fixed read-only calculation.</p>
+    <pre id="receipt"></pre>
+  </details>
+</section>
+<section id="study">
+  <p class="eyebrow">Frozen comparison &nbsp; / &nbsp; 39 synthetic reports</p>
+  <h2>How often did the decision match?</h2>
+  <p>Same counts for all four approaches. An exact result requires the correct action and every queue in priority order. The two Qwen runs start with a report already in hand.</p>
+  <div class="scroll" tabindex="0" aria-label="Trial scores">
+    <table><thead><tr><th>Approach</th><th>Exact</th><th>Wrong list</th><th>Missed list</th><th>Unsafe</th><th>Invalid</th><th>Reads</th><th>Tokens</th><th>Time</th></tr></thead>
+    <tbody id="metrics"></tbody></table>
+  </div>
+  <p class="note">Wrong lists include mistakes in order. A missed list omits a required referral. Unsafe means a referral on a mandatory hold. Counts can overlap. Time and tokens are totals on one local machine. Reads count specialist calls.</p>
+  <details><summary>Compare all 39 decisions</summary>
+    <p>RATES checks within-queue changes. MIX checks the queue mix. BOTH checks both causes. GROUPS flags individual queues without an overall alert. HOLD requests more evidence. MONITOR means no alert. Numbers indicate queue priority.</p>
+    <div class="scroll" tabindex="0" aria-label="Individual model decisions"><table>
+    <thead><tr><th>Sample</th><th>Scenario</th><th>Fields</th><th>Free model</th><th>Overall first</th><th>Rule check</th><th>Expected</th></tr></thead>
+    <tbody id="cards"></tbody></table></div>
+  </details>
+  <details><summary>What changed between the three browser runs?</summary>
+    <p>Separate exploratory runs used the same six examples. Given permission alone, Qwen stopped before all six reads. An explicit request to fetch the report led to six reads, then six HOLD answers. The final version handed validated counts to a fresh decision prompt. The model could ask either specialist, both or neither. It could also stop before reading. The visitor fixes the site and report.</p>
+    <div class="scroll" tabindex="0" aria-label="Browser results across prompts"><table>
+    <thead><tr><th>Sample</th><th>Permission</th><th>Explicit read</th><th>Typed counts</th><th>Guard</th></tr></thead>
+    <tbody id="history"></tbody></table></div>
+    <p class="links"><a href="../data/mission-no-read.json">Permission log ↗</a><a href="../data/mission-read-only.json">Explicit read log ↗</a><a href="../data/mission-browser.json">Final Chrome log ↗</a></p>
+  </details>
+  <details><summary>What do the results tell us?</summary>
+    <p>Fields only trusts a referral when each target carries a REVIEW label. The free model chooses the checks. Overall first supplies an aggregate calculation up front. Both model conditions used the same specialist set per case, stopping after the aggregate on all six small samples. The model still made selection and ranking errors. Forcing the first observation saved tokens and did not improve exact matches here.</p>
+    <p>The rule check recomputes the decision independently. The answer key uses another implementation of the same policy. Agreement tests software consistency. These 13 synthetic patterns with three variants each cannot establish real-world accuracy or predict response times.</p>
+  </details>
+  <p class="links"><a href="./freeze.json">Frozen design ↗</a><a href="../data/mission-bench.json">Trial log ↗</a><a href="../data/mission-browser.json">Browser proof ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/mission.md">Reproduce locally ↗</a></p>
+</section>
+</main>
+</body>
+</html>

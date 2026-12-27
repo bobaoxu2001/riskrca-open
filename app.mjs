@@ -312,6 +312,7 @@ window.addEventListener('afterprint',()=>$('memo').replaceChildren());
 $('print').onclick=()=>window.print();
 $('custom').onclick=edit;
 const requested=new URLSearchParams(location.search).get('case');
+if(shared.includes(requested)) $('dispatch').hidden=true;
 select(shared.includes(requested)?requested:'mix');
 
 

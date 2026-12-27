@@ -7,11 +7,21 @@ Check a review packet in an offline Node.js process or a browser tab. The portab
 Use Node.js 22 or newer. The scoped package name identifies this local archive. It is private and has no npm registry release. Save the archive in your project and run
 
 ```sh
-npm install --offline --ignore-scripts --no-audit --no-fund ./riskrca-second-look-2.0.0.tgz
+npm install --offline --ignore-scripts --no-audit --no-fund ./riskrca-second-look-2.1.0.tgz
 ./node_modules/.bin/second-look --require-v2 ./node_modules/@riskrca/second-look/example.json
 ```
 
 To build the same archive from the repository root, use `npm pack ./reviewer --offline --ignore-scripts`. The archive contains only the portable calculator, CLI, schemas, examples, documentation and license. From a checkout you can also run `node reviewer/cli.mjs --require-v2 reviewer/example.json` directly.
+
+## Pin a receiving policy
+
+When a caller requires a four-point threshold, set it independently. In 2.1 and later, a threshold mismatch exits 1. A correction requested in spite of that mismatch exits 2 with no output packet. A different threshold may be a legitimate business choice. Agree on it before assigning anyone. Without this flag, the portable CLI checks the policy stated in the file. The flag accepts a number between 0 and 10, with up to six decimal places.
+
+```sh
+./node_modules/.bin/second-look --require-v2 --expect-threshold=4 report.json
+```
+
+The [two-queue adapter](https://riskrca-open.vercel.app/adopt/) can create a new test file in your browser, without sending the counts anywhere. For an independent integration, download the module and create your own packet.
 
 ## Reproduce the wrong assignment
 

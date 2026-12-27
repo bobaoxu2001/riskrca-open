@@ -5,6 +5,7 @@ import {RemoteRegistry} from '../runtime/remote.js';
 import {runAgent} from '../runtime/runner.js';
 import {TraceBus} from '../runtime/trace.js';
 import {parseClaim} from './validator.mjs';
+import {modes} from './audit.mjs';
 
 // A publisher is enrolled at build time. Query strings cannot select an origin.
 // A new deployment may register a compatible publisher without bundling its data.
@@ -22,7 +23,7 @@ async function doc(url,signal){
 export async function readReport({publisher='dispatch',sample,mode,consent=false,signal}){
   requireThat(Object.hasOwn(publishers,publisher),'Unknown publisher.');
   const origin=publishers[publisher];
-  requireThat(consent===true&&Number.isInteger(sample)&&sample>0&&sample<=9999&&['proposal','checked'].includes(mode),'Select a public report and approve the read.');
+  requireThat(consent===true&&Number.isInteger(sample)&&sample>0&&sample<=9999&&modes.includes(mode),'Select a public report and approve the read.');
   const deadline=AbortSignal.timeout(25000);
   const active=signal?AbortSignal.any([signal,deadline]):deadline;
   active.throwIfAborted();
@@ -50,6 +51,7 @@ export async function readReport({publisher='dispatch',sample,mode,consent=false
     requireThat(items?.length===1&&item.name===read&&item.effect==='read'&&item.availability==='bridge'&&
       !item.slyData?.reads?.length&&!item.slyData?.writes?.length&&item.inputSchema?.additionalProperties===false&&
       Object.keys(item.inputSchema.properties).sort().join(',')==='mode,sample','Unexpected report permissions.');
+    requireThat(item.inputSchema.properties.mode?.enum?.includes(mode),'The publisher does not offer this scenario. Try the original proposal or checked report.');
     const actions=new ActionRegistry();
     actions.register({base:origin,network:name},item,(args,{requestId})=>{
       active.throwIfAborted();
@@ -78,7 +80,8 @@ export async function readReport({publisher='dispatch',sample,mode,consent=false
       receipt.action===origin+'/'+name+'#'+read&&r?.ok===true&&r.sample===sample&&r.mode===mode&&
       r.production_action_authorized===false,'No valid receipt for the selected report.');
     const packet=parseClaim(JSON.stringify(r.packet),{requireV2:true});
-    requireThat(packet.threshold===4&&packet.claim.targets.length===1,'Expected one proposed queue and a four-point threshold.');
+    // Allow empty or ranked assignments and report policy differences explicitly.
+    // The receiver enforces its own threshold via auditReport before any acceptance.
     return {origin,network:name,tool,requestId:receipt.requestId,sample,mode,packet};
   }
   try{return await Promise.race([run(),new Promise((_,reject)=>active.addEventListener('abort',()=>reject(active.reason),{once:true}))]);}

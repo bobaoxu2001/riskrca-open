@@ -249,3 +249,7 @@ header nav [aria-current] {background:var(--ink);color:white}
   #local-result .headline {margin-bottom:14px}
   #local-result .math,#local-result .paper {padding:24px;gap:11px}
 }
+
+.local-rule{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;font-size:14px;margin-top:17px;color:#264939}
+.local-rule select{font:inherit;max-width:100%;min-width:0;padding:8px 12px;border:1px solid #9bb5a9;background:white;border-radius:8px;color:#173d31}
+.local-rule a{color:#174938;text-decoration:underline;text-underline-offset:3px}

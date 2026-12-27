@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RiskRCA · Independent rate verification</title>
+<title>RiskRCA · Check a decision against the counts</title>
 <meta name="description" content="Investigate rate changes with four browser agents and independently verify explanations across sites. Inspect the arithmetic, challenge the evidence and record a human decision.">
 <link rel="icon" href="./mark.svg">
 <link rel="agent-manifest" href="./agent-manifest.json">
@@ -31,11 +31,34 @@
 </head>
 <body>
 <header class="mast"><div class="frame bar">
-<a class="brand" href="#investigation"><img width="34" height="34" src="./mark.svg" alt="">RiskRCA</a>
+<a class="brand" href="./"><img width="34" height="34" src="./mark.svg" alt="">RiskRCA</a>
 <nav><a href="#investigation" class="active">Investigation</a><a href="#evidence">Evidence</a><a href="#assistant">Agent chat</a></nav>
 <button class="plain" id="modelTest"><i data-icon="replay"></i>Model replay</button>
 <button class="plain" id="network" aria-label="Open network"><i data-icon="nodes"></i>Open network<i data-icon="up"></i></button>
 </div></header>
+<section id="dispatch" class="frame dispatch" aria-labelledby="dispatchTitle">
+ <div class="dispatch-intro">
+   <div class="dispatch-label"><span class="report-mark" aria-hidden="true"></span> Dispatch &nbsp; / &nbsp; Sample 17 &nbsp; · &nbsp; Synthetic</div>
+   <h1 id="dispatchTitle">Two fields agree.<br>Both are wrong.</h1>
+   <p>A support agent flags Queue 1 and assigns it first. Can another website catch the mistake using only the ticket counts?</p>
+   <div class="dispatch-links"><a id="dispatchStart" href="./exchange/">Check the assignment <span aria-hidden="true">→</span></a><a href="./mission/">How the agent chose its checks <span aria-hidden="true">↗</span></a></div>
+   <small>Read-only · No account or key · You decide what happens next</small>
+ </div>
+ <div class="dispatch-proof">
+  <div class="dispatch-cap"><strong>Late replies</strong><span>Two ways to rank</span></div>
+  <div class="dispatch-figure">
+   <div class="dispatch-axis"><strong>Extra late replies</strong><span>Workload</span></div>
+   <div class="dispatch-bar"><span>Queue 1</span><div><i class="qty1"></i></div><b>+444</b></div>
+   <div class="dispatch-bar"><span>Queue 2</span><div><i class="qty2"></i></div><b>+407</b></div>
+  </div>
+  <div class="dispatch-figure">
+   <div class="dispatch-axis"><strong>Rate increase</strong><span>Alert at +4 pp</span></div>
+   <div class="dispatch-bar rate"><span>Queue 1</span><div><i class="rate1"></i></div><b>+3 pp</b></div>
+   <div class="dispatch-bar rate"><span>Queue 2</span><div><i class="rate2"></i></div><b>+11 pp</b></div>
+  </div>
+  <div class="dispatch-note">The alert tracks a rise in percentage points (pp).</div>
+ </div>
+</section>
 <main class="frame" id="investigation">
 <noscript>This browser investigation needs JavaScript. You can still inspect the <a href="riskrca.network.json">network definition</a>.</noscript>
 <div class="intro">
@@ -64,8 +87,8 @@
 <div id="callout"></div>
 <div id="followup"></div>
 <aside class="fieldwork" aria-label="More public investigations">
-<a href="./exchange/" target="_blank" rel="noopener noreferrer"><span>New publisher</span><strong>Can the right total send us to the wrong team?</strong><i aria-hidden="true">↗</i></a>
-<a href="./bench/" target="_blank" rel="noopener noreferrer"><span>30 new cases</span><strong>When did tools change a model’s mind?</strong><i aria-hidden="true">↗</i></a>
+<a href="./exchange/" target="_blank" rel="noopener noreferrer"><span>Queue review</span><strong>Check the assignment against the original counts</strong><i aria-hidden="true">↗</i></a>
+<a href="./bench/" target="_blank" rel="noopener noreferrer"><span>30 attribution cases</span><strong>When did tools change a model’s mind?</strong><i aria-hidden="true">↗</i></a>
 </aside>
 <section id="evidence" class="block">
 <div class="row"><div><p class="eyebrow">Evidence</p><h2>Check the numbers</h2></div><button class="secondary" id="export"><i data-icon="save"></i>Export report</button></div>
@@ -86,7 +109,7 @@
 <p id="assistant-status" role="status">Loading the assistant… You can still explore the cases above.</p>
 <div id="agent-app" class="panel"><div data-ns-slot="header"></div><div class="assistant-tools"><div data-ns-slot="agents"></div><details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details></div><div data-ns-slot="chat"></div></div>
 </section>
-<footer><a class="brand" href="#investigation"><img width="26" height="26" src="./mark.svg" alt="">RiskRCA</a><span>Human review only.</span><a href="./study/">Try the review study ↗</a><a href="./riskrca.network.json">Network JSON ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open">Source ↗</a></footer>
+<footer><a class="brand" href="#investigation"><img width="26" height="26" src="./mark.svg" alt="">RiskRCA</a><span>Human review only.</span><a href="./adopt/">Build a report ↗</a><a href="./trial/">Review study ↗</a><a href="./riskrca.network.json">Network JSON ↗</a><a href="https://github.com/bobaoxu2001/riskrca-open">Source ↗</a></footer>
 </main>
 <dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button class="plain" aria-label="Close" id="close"><i data-icon="x"></i></button></div><div id="body"></div></dialog>
 <article id="memo"></article>
