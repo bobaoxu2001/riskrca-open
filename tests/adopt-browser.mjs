@@ -21,7 +21,8 @@ try{
   }
   let file=url.pathname.slice(1);
   if(file===''||file.endsWith('/'))file+='index.html';
-  if(local&&!/^(fonts|runtime)\//.test(file))file='reviewer/'+file;
+  // Mirror the shared policy module copied by build-reviewer.mjs.
+  if(local&&file!=='exchange/receipt.mjs'&&!/^(fonts|runtime)\//.test(file))file='reviewer/'+file;
   return route.fulfill({path:join(root,file),contentType:/\.m?js$/.test(file)?'text/javascript':undefined});
  });
  const snap=async name=>{await page.evaluate(()=>document.fonts.ready);
