@@ -3,9 +3,11 @@
 import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {verifyClaim,parseClaim} from '../reviewer/claim.mjs';
+import {makeReport} from '../publisher/site-actions.js';
 import {auditReport,modes} from '../exchange/audit.mjs';
 import {serveOffline,clientOrigin,publisherOrigin as publisher} from './exchange-offline.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),require=createRequire(import.meta.url);
@@ -23,9 +25,16 @@ try {
   p.on('request',req=>requests.push(req.url()));
   const click=sel=>p.locator(sel).click({timeout:6000});
   const overflow=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  const download=async sel=>{
-    const download=p.waitForEvent('download');await click(sel);
-    return parseClaim(await readFile(await (await download).path(),'utf8'),{requireV2:true});
+  // Keep rapid batches under five downloads per second even on fast CI hosts.
+  // Synchronize on the actual download event and validate the saved bytes.
+  let nextDownload=0;
+  const download=async (sel,filename)=>{
+    const remaining=nextDownload-performance.now();
+    if(remaining>0)await delay(remaining);
+    const [file]=await Promise.all([p.waitForEvent('download'),click(sel)]);
+    nextDownload=performance.now()+220;
+    if(filename)assert.equal(file.suggestedFilename(),filename);
+    return parseClaim(await readFile(await file.path(),'utf8'),{requireV2:true});
   };
   await p.goto(main+'/exchange/',{waitUntil:'networkidle'});
   assert(!requests.some(s=>s.startsWith(publisher)));
@@ -82,7 +91,9 @@ try {
     await p.selectOption('#mode',mode);await overflow();
     const href=await p.getAttribute('#send','href');
     assert.equal(href,clientOrigin+'/exchange/?sample=17&mode='+mode);
-    const packet=await download('#download');
+    const packet=await download('#download',`dispatch-17-${mode}.json`);
+    assert.deepEqual(packet,makeReport(17,mode));
+    console.log('PASS publisher export',mode);
     assert.equal(auditReport(packet).ok,!['proposal','rerank','policy','sparse'].includes(mode));
   }
   await p.fill('#sample','0');assert(await p.isDisabled('#download'));assert.equal(await p.getAttribute('#send','href'),null);
