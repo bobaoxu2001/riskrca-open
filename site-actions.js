@@ -1,9 +1,11 @@
+import { registerShift } from "./protocol-shift.mjs";
 import { registerDispatch } from "./protocol-dispatch.mjs";
 import { registerPublicReads, parameters, isPublicQuery } from "./protocol-actions.mjs";
 
 const getSelection = () => globalThis.riskRCA?.getState();
 
 export function registerActions(actions) {
+  registerShift(actions);
   registerDispatch(actions);
   registerPublicReads(actions, getSelection);
   actions.register({

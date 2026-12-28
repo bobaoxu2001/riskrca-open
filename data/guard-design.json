@@ -1,0 +1,30 @@
+{
+  "lockedAt": "2026-12-28T09:48:32.312Z",
+  "design": {
+    "weights": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "phases": [
+      "keyword",
+      "gateVersions",
+      "hybrid",
+      "keywordUnion",
+      "hybridUnion"
+    ],
+    "hashes": {
+      "scripts/guard-study.mjs": "933e4c093ceba75c0861efa50e07009b926ffea219d3ea9e8bb5436c2041426a",
+      "scripts/guard-cases.mjs": "2557aeec336107ae0298c8127dc3d0c31ad40d1b955f03322688b2f74db4a3b9",
+      "scripts/mission-mlx.mjs": "a4690209a53993ff854e8872a4d2fe5dca946add7d6031e0f564dc6659e971d4",
+      "scripts/model-worker.py": "28578db3771ede49094859b6021aae0499f017f4c6c3a66aa67c293421b2a824",
+      "relay/planning.mjs": "51dc4fe12932ea7175cf0572d21c4d8de6ccf3ef14aaf3e8bd418e9d7a82a9d8",
+      "relay/guard.mjs": "ce7ac03949471c0b3e03fcebc67a4b77077da17806fddd9fb96ea6dcb092fbf8",
+      "relay/score.mjs": "e23be58ee3bc6262c017f54370e566749c1ac7d4a9f11c44db329033c83038f2",
+      "inquiry/notes.mjs": "f388664aa66f7ed93c5f5ede883ffa0bdc79daf500171c49c4d9b8524d42fcb4",
+      "inquiry/review.mjs": "a5242f9e54bb1858a60852210176743fd4031442a1e937602ea487f8f6e7daf8",
+      "exchange/validator.mjs": "15a15480c74b7039162a3c3c8508ec0cf571ac9bdccea5aa47cc384442905420",
+      "runtime/runner.js": "bfd63f34f5cdc15072682f7c9e9036b54e3fbbdb5f63e93097851fd3351abfbe"
+    },
+    "population": "All 36 new synthetic handovers. No walkthrough or previous cases. Each note scored once.",
+    "primary": "Full task success under the existing relay scorer. A correct hold alone cannot cover missing requested reads.",
+    "secondary": "Exact action, minimal reads, wrong releases, unnecessary holds, evidence reads, clarifications and model use.",
+    "procedure": "Run keyword and hybrid against the same documents. Reuse those decisions to isolate revision checking. Version gate retains keyword ASK and otherwise reads changed fields. Both union variants keep ASK, and fill stale records only after DONE. No per-case tuning."
+  }
+}

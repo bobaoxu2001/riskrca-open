@@ -5,7 +5,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 if(!process.argv[2])throw Error('Provide a standalone publisher output directory.');
 const out=resolve(process.argv[2]);
 if(out.startsWith(root)||root.startsWith(out+'/'))throw Error('Use a separate build folder.');
-const files=['records','index.html','site-actions.js','page.mjs','dispatch.hocon','agent-manifest.json','dispatch.network.json',
+const files=['field','records','index.html','site-actions.js','page.mjs','dispatch.hocon','agent-manifest.json','dispatch.network.json',
   'agent-mcp.json','links.json','bridge','.well-known','vercel.json','page.css'];
 const shared=['mark.svg','runtime','fonts','LICENSE','NOTICE'];
 const allowed=new Set([...files,...shared,'.vercel','.gitignore']);

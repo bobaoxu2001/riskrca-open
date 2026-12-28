@@ -1,5 +1,6 @@
 // Adapted from Cognizant AI Lab's Apache-2.0 agentify-website mount template.
 // Keep the investigation usable if a module or discovery file is unavailable.
+import { shiftInput } from "./protocol-shift.mjs";
 import { dispatchInput } from "./protocol-dispatch.mjs";
 import { isPublicQuery } from "./protocol-actions.mjs";
 import { observeChat } from "./chat-evidence.mjs";
@@ -8,8 +9,10 @@ import { cases } from "./evidence.mjs";
 
 export async function confirmView(items) {
   const item = items[0];
-  // The Dispatch adapter owns its per-request dialog on both paths. This
-  // admits one valid request to that prompt only, never an approval to read.
+  // Each cross-site adapter owns its first-party permission dialog. Forward
+  // one valid request to the dialog only. The user still decides every read.
+  if (items.length === 1 && item.origin === location.origin && item.action === "investigate_shift"
+      && item.effect === "irreversible") return shiftInput(item.arguments);
   if (items.length === 1 && item.origin === location.origin && item.action === "audit_dispatch"
       && item.effect === "irreversible") return dispatchInput(item.arguments);
   // The only model-initiated change is the local case switch. Never accept a

@@ -77,8 +77,9 @@ try {
       resultOrigins: engine.trace.events.filter(e=>e.kind==="agent_result").map(e=>e.origin),
     };
   }, base.origin);
-  assert.equal(bridged.reads.length,5);
+  assert.equal(bridged.reads.length,6);
   assert.equal(bridged.reads.filter(([,effect])=>effect==="read").length,4);
+  assert.deepEqual(bridged.reads.find(([name])=>name==="investigate_shift"),["investigate_shift","irreversible"]);
   assert.deepEqual(bridged.reads.find(([name])=>name==="audit_dispatch"),["audit_dispatch","irreversible"]);
   assert.deepEqual(bridged.steps,["website_inspect_case","website_verify_evidence","website_attribute_change","website_review_strategy"]);
   assert.match(bridged.text,/\+8\.00 pp/);
@@ -130,6 +131,18 @@ try {
   assert.deepEqual(local.outcomes,[[4,"MIX_SHIFT"],[4,"RATE_SHIFT"],[3,"INSUFFICIENT"],[4,"MONITOR"],[4,"RATE_SHIFT"]]);
   console.log("PASS · Guided policy ran all five cases without a provider, skipping incomplete attribution");
 
+  const shift=()=>page.evaluate(async()=>{
+    const e=window.__nsweb.engine;
+    const action=e.actions.catalog({base:e.top.base,network:"riskrca"}).find(a=>a.name==="investigate_shift");
+    const plan=e.actions.prepare({kind:"action",action:action.ref,arguments:{id:4}});
+    return (await e.actions.execute(plan,e.onActionConfirm,"shift-test"))?.[0]?.result;
+  });
+  const shiftRequest=shift();
+  await page.click("#shift-decline");
+  assert.equal((await shiftRequest).reason,"declined");
+  assert.equal((await shift()).reason,"duplicate_or_busy");
+  assert.equal(await page.locator("#shift-permission").count(),0);
+  console.log("PASS · Local shift permission declined, repeated invocation stopped");
   const dispatch=()=>page.evaluate(async()=>{
     const e=window.__nsweb.engine;
     const scope={base:e.top.base,network:"riskrca"};

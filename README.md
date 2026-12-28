@@ -2,18 +2,21 @@
 
 **The late reply rate rose 5.1 points. Which team needs help?**
 
-[Check the handover](https://riskrca-open.vercel.app/relay/) · [Start from Second Look](https://riskrca-review.vercel.app/request/) · [Try a blind round](https://riskrca-open.vercel.app/blind/) · [Verify a CSV](https://riskrca-open.vercel.app/integration/)
+[Check the handover](https://riskrca-open.vercel.app/relay/) · [Start from Second Look](https://riskrca-review.vercel.app/request/connect/?case=2) · [Try a blind round](https://riskrca-open.vercel.app/blind/) · [Verify a CSV](https://riskrca-open.vercel.app/integration/)
 
 A support lead sees the right total and the wrong team. Yesterday's report says Queue 1 rose 10 percentage points and Queue 2 rose 3. A reassignment changed the ticket totals underneath those rates. The team that maintains the counts can supply the revision. The team receiving the alert can check which queue crosses its four-point threshold.
 
 1. On **Shift 1**, choose **Approve & run**. The agent asks what to refresh. Declining or stopping at this question makes no cross-site evidence request.
-2. Choose **Refresh ticket totals**. Dispatch returns revision 2. The same 1,920 late replies now represent 16% of 12,000 tickets instead of 24% of 8,000. Queue 1 rose only 2 points. Queue 2 rose 8. The combined rise stays at 5.1. Second Look recomputes the decision from its own copy. Inspect both receipts or export the review.
-3. In [Shift 20](https://riskrca-open.vercel.app/relay/?case=20) the model selects two sources, ticket totals and policy. A separate check follows. [Shift 10](https://riskrca-open.vercel.app/relay/?case=10) leaves the decision on hold.
-4. [Try three reports](https://riskrca-open.vercel.app/blind/) where any subset can pass. The [exhaustive check](docs/blind.md) covers 8,192 synthetic rounds. A fixed choice of A solves 1 in 8.
+2. Choose **Refresh ticket totals**. Dispatch returns revision 2. The same 1,920 late replies now represent 16% of 12,000 tickets instead of 24% of 8,000. Queue 1 rose only 2 points. Queue 2 rose 8. The combined rise stays at 5.1. Second Look [recomputes from its own copy using a separate implementation](docs/independent.md). Inspect both receipts or export the review.
+3. In [Shift 14](https://riskrca-open.vercel.app/relay/?case=14), inspect two revisions the planner missed. Try **Ask before extra reads**. Select only one field to see why the other blocks the decision.
+4. In [Shift 20](https://riskrca-open.vercel.app/relay/?case=20) the model selects two sources, ticket totals and policy. A separate check follows. [Shift 10](https://riskrca-open.vercel.app/relay/?case=10) leaves the decision on hold.
+5. [Try three reports](https://riskrca-open.vercel.app/blind/) where any subset can pass. The [exhaustive check](docs/blind.md) covers 8,192 synthetic rounds. A fixed choice of A solves 1 in 8.
 
-**What runs live?** No key is required. The default uses rules and recorded Qwen3-4B choices. With permission, the browser requests evidence from the other two sites and checks the result afresh. The optional live mode requires a personal Otari key and may incur charges. [Fresh local inference on the deployed sites](docs/shift-browser-live.json) is a separate Chrome test. All three sites are project-owned. Records are synthetic and unsigned. No ticket is changed.
+**What runs live?** No key is required. The default uses rules and recorded Qwen3-4B choices. With permission, the browser requests evidence from the other two sites and checks the result afresh. The optional live mode requires a personal Otari key and may incur charges. [Fresh local inference on the deployed sites](docs/guard-browser-live.json) is a separate Chrome test. All three sites are project-owned. Records are synthetic and unsigned. No ticket is changed.
 
-**When does the model help?** On 30 new handovers, the mixed approach sent 9 to Qwen, solved 25 and made 30 evidence reads. Keywords solved 23, Qwen alone 24. The mixed approach still failed five tasks. [Recompute every strategy](docs/relay-study.md) · [Protocol, consent and limits](PROTOCOL.md) · [Review records](exchange/RECEIPTS.md).
+**Can we catch a missed update?** On 36 synthetic notes, the hybrid planner completed 27 tasks. Looking for missed revisions within the approved scope brought that to 32. Five more reads corrected three decisions and completed two evidence requests. Keywords with the same revision check completed 28 tasks. [Inspect the four remaining failures](docs/guard-study.md) or replay all five strategies with `node scripts/guard-study.mjs`.
+
+**Call the same tool from another website.** [Find the shift tool](https://riskrca-review.vercel.app/request/connect/?case=2), open RiskRCA and approve one read session. Choose separately whether to send the decision back. [Portable caller](docs/shift-tool.md) · [Permissions](PROTOCOL.md) · [Exercise for volunteers](docs/field.md) · [Earlier 30 handovers](docs/relay-study.md).
 
 ## More ways to test
 

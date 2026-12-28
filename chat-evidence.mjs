@@ -1,3 +1,4 @@
+import {takeShift} from './protocol-shift.mjs';
 import {takeDispatch} from './protocol-dispatch.mjs';
 import {detailURL} from './exchange/receipt.mjs';
 import {investigate,decisionNumber} from './evidence.mjs';
@@ -104,7 +105,7 @@ function addRecheck(row,{id,threshold}){
 
 // A trace preview locates a local receipt. Neither model output nor a clipped
 // tool preview can supply any of the counts, assignment or confirmation state.
-function dispatchMarker(event,base){
+function localMarker(event,base,take){
   const action=actionRef(event,base,location.origin);
   const preview=event.resultPreview;
   if(!action||typeof preview!=='string')return;
@@ -114,14 +115,35 @@ function dispatchMarker(event,base){
   if(suffix.startsWith('"status":"cancelled",'))return {state:'declined'};
   const id=/^"requestId":"([a-f0-9-]{36}:\d+)","status":"succeeded","result":/.exec(suffix)?.[1];
   if(!id)return;
-  const receipt=takeDispatch(id);
+  const receipt=take(id);
   if(!receipt)return;
   const {args,result:r}=receipt;
   if(JSON.stringify({action,requestId:id,status:'succeeded',result:r}).slice(0,240)!==preview)return;
   if(!r.ok)return {state:r.reason,...args};
   return {state:'verified',...args,outerId:id,result:r};
 }
+function shiftRow(marker){
+  const row=document.createElement('div');
+  row.className='shift-receipt dispatch-receipt';
+  const r=marker.result;
+  row.dataset.state=r?.outcome.toLowerCase()||marker.state||'unconfirmed';
+  const label=marker.id?'Shift '+marker.id:'Shift';
+  const detail={
+    declined:'Permission declined. No shift read.',
+    withheld:'Sharing declined. The decision was discarded.',
+    stopped:'Request stopped. No decision accepted.',
+    timeout:'Permission expired. No decision accepted.',
+    read_failed:'Check failed. No decision accepted.',
+    ASK:'Hold for clarification. No queue assigned.',
+    HOLD:'Hold for compatible evidence. No queue assigned.'
+  }[r?.outcome||marker.state];
+  const decision=r?.outcome==='CHECKED'?r.action.replaceAll('_',' ')+
+    (r.targets.length?' · '+r.targets.map(i=>'Queue '+i).join(' → '):'')+'.':'No confirmed shift decision.';
+  row.textContent=label+' · '+(r?'Sharing approved · '+r.mode+' · '+r.reads.length+' record reads. ':'')+(detail||decision);
+  return row;
+}
 function dispatchRow(marker){
+  if(marker?.shift)return shiftRow(marker);
   const row=document.createElement('div');
   row.className='dispatch-receipt';
   row.dataset.state=marker?.state||'unconfirmed';
@@ -168,7 +190,9 @@ export function observeChat(engine){
     }
     if(!active)return;
     if(event.kind==='tool'&&event.phase==='end'&&event.tool==='website_audit_dispatch')
-      dispatch.push(dispatchMarker(event,engine.top?.base));
+      dispatch.push(localMarker(event,engine.top?.base,takeDispatch));
+    if(event.kind==='tool'&&event.phase==='end'&&event.tool==='website_investigate_shift')
+      dispatch.push({shift:true,...localMarker(event,engine.top?.base,takeShift)});
     if(event.kind==='tool'&&event.phase==='end'&&tools.has(event.tool)){
       const marker=readMarker(event,engine.top?.base,location.origin);
       if(!marker)unconfirmed=true;
@@ -182,7 +206,7 @@ export function observeChat(engine){
     note.hidden=false;
     const reports=[...reads].map(([key,set])=>describeReads(key,set));
     note.classList.toggle('caution',reports.length+dispatch.length!==1||unconfirmed||event.status!=='ok'||
-      reports.some(r=>r.caution)||dispatch.some(m=>!m?.result?.publisherOK));
+      reports.some(r=>r.caution)||dispatch.some(m=>m?.shift?m.result?.outcome!=='CHECKED':!m?.result?.publisherOK));
     if(dispatch.length&&(!reads.size||event.status!=='ok')){
       note.textContent=event.status==='ok'?'':'This turn did not finish. Only the tool outcomes below are confirmed.';
     }

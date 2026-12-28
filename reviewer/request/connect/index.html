@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look · Request a shift decision</title>
+<link rel="icon" href="../../lens.svg"><link rel="stylesheet" href="../page.css">
+<script type="module" src="page.mjs"></script></head>
+<body>
+<header><a href="../../"><img src="../../lens.svg" alt="" width="32" height="32">Second Look</a><a href="../">Dispatch reports →</a></header>
+<main>
+<p class="eyebrow">Support desk &nbsp; / &nbsp; Cross-site request</p>
+<h1>Which queue needs another look?</h1>
+<p class="intro">Ask RiskRCA to check one shift. Decide what it can read and whether to send the result back. Second Look checks any recommendation against its own snapshot.</p>
+<div class="layout">
+<section><h2>Choose a shift</h2>
+<form id="form">
+<label for="shift">Public shift number · 1 to 31</label>
+<input id="shift" type="number" min="1" max="31" step="1" value="2" required>
+<p class="fine">Try 2 for revised totals, 4 for uneven periods or 1 for a handover that needs clarification.</p>
+<button type="submit" id="connect">Find shift tool →</button>
+<button type="button" id="open" hidden>Open RiskRCA ↗</button>
+<button type="button" id="stop" hidden>Cancel request</button></form>
+<p class="fine">Discovery contacts riskrca-open.vercel.app. Its permission window lists the reads before anything is sent to the two record sites. A second choice controls sharing.</p>
+</section>
+<section class="proof">
+<div class="route"><span>Second Look</span> → <span>RiskRCA</span> → <span>Public records</span></div>
+<div id="status" role="status" aria-live="polite" data-state="ready"><h2>Ready to connect</h2><p>No request has been sent.</p></div>
+<aside id="intro"><b>Two decisions are yours</b>
+<p>Approve the reads, then inspect the decision before sharing it here. RiskRCA can hold the case without naming a queue.</p></aside>
+<div id="proof" hidden>
+<div id="numbers" class="numbers"><div>Overall<strong id="total"></strong></div><div>Queue 1<strong id="one"></strong></div><div>Queue 2<strong id="two"></strong></div></div>
+<p id="reads" class="fine"></p>
+<p class="fine">Unsigned receipt. IDs link calls in this session. They do not prove who originally collected the data.</p>
+<details><summary>Inspect the returned receipt</summary><pre id="receipt"></pre></details>
+</div></section>
+</div>
+<footer>Synthetic data on three project sites. Rules or recorded model choices select fresh reads. No live model call or ticket changes. <a href="../shift-client.mjs">Portable caller module ↗</a></footer>
+</main></body></html>

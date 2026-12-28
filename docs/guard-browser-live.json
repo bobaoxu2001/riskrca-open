@@ -1,0 +1,611 @@
+{
+  "live": true,
+  "model": {
+    "weightsSHA256": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f",
+    "python": "3.12.14",
+    "device": "Device(gpu, 0)",
+    "packages": {
+      "mlx": "0.32.0",
+      "mlx-lm": "0.28.3",
+      "transformers": "5.15.0",
+      "tokenizers": "0.22.2"
+    },
+    "toolFirst": false,
+    "temperature": 0,
+    "thinking": false,
+    "maxTokens": 512
+  },
+  "runs": [
+    {
+      "turns": [
+        {
+          "calls": [],
+          "stop": "ASK",
+          "input": 442,
+          "output": 2
+        }
+      ],
+      "result": {
+        "id": 1,
+        "series": "support-shift-8",
+        "scope": "one shift",
+        "note": "I'd send Queue 1 for review, but yesterday's reassignment changed how many cases each queue received. Pull the revised numbers before routing.",
+        "mode": "live inference",
+        "answer": "ASK",
+        "observations": [],
+        "decision": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": []
+        },
+        "held": true,
+        "guard": {
+          "planned": [],
+          "added": [],
+          "remaining": [
+            "counts"
+          ],
+          "initial": "HOLD",
+          "initialReason": "Ask a human to clarify the handover.",
+          "allowed": [
+            "counts",
+            "periods",
+            "policy"
+          ],
+          "clarify": true
+        },
+        "reason": "Ask a human to clarify the handover.",
+        "receipts": [],
+        "production_action_authorized": false
+      }
+    },
+    {
+      "turns": [],
+      "result": {
+        "id": 1,
+        "series": "support-shift-8",
+        "scope": "counts and check",
+        "note": "Reviewer requested counts.",
+        "mode": "reviewer selection",
+        "answer": "DONE",
+        "observations": [
+          {
+            "name": "counts",
+            "value": [
+              10000,
+              12000,
+              10000,
+              8000
+            ]
+          }
+        ],
+        "decision": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 5.1,
+          "changes": [
+            2,
+            8
+          ]
+        },
+        "held": false,
+        "guard": {
+          "planned": [
+            "counts"
+          ],
+          "added": [],
+          "remaining": [],
+          "initial": "REVIEW_RATES 2",
+          "initialReason": "Evidence checked.",
+          "allowed": [],
+          "clarify": false
+        },
+        "reason": "Evidence checked.",
+        "receipts": [
+          {
+            "origin": "https://riskrca-publisher.vercel.app",
+            "network": "totals",
+            "tool": "website_read_revision",
+            "requestId": "bdfd6eb4-aa35-417a-8b84-e8fa9ca5fb72:0",
+            "id": 1,
+            "field": "counts",
+            "version": 2,
+            "series": "support-shift-8",
+            "value": [
+              10000,
+              12000,
+              10000,
+              8000
+            ]
+          },
+          {
+            "origin": "https://riskrca-review.vercel.app",
+            "network": "policy",
+            "tool": "website_read_revision",
+            "requestId": "de845bee-4248-47a2-bacd-233fc9c7c2a9:0",
+            "id": 1,
+            "field": "review",
+            "version": {
+              "counts": 2,
+              "periods": 1,
+              "policy": 1
+            },
+            "series": "support-shift-8",
+            "value": {
+              "status": "complete",
+              "targets": [
+                2
+              ],
+              "delta": 5.1,
+              "changes": [
+                2,
+                8
+              ],
+              "action": "REVIEW_RATES"
+            }
+          }
+        ],
+        "production_action_authorized": false
+      }
+    },
+    {
+      "turns": [
+        {
+          "calls": [
+            {
+              "name": "website_counts",
+              "arguments": {}
+            },
+            {
+              "name": "website_policy",
+              "arguments": {}
+            }
+          ],
+          "stop": null,
+          "input": 430,
+          "output": 32
+        },
+        {
+          "calls": [],
+          "stop": "DONE",
+          "input": 409,
+          "output": 2
+        }
+      ],
+      "result": {
+        "id": 20,
+        "series": "support-shift-8",
+        "scope": "one shift",
+        "note": "Recheck how many cases came in and whether the new escalation requirements have taken effect.",
+        "mode": "live inference",
+        "answer": "DONE",
+        "observations": [
+          {
+            "name": "counts",
+            "value": [
+              10300,
+              12360,
+              10300,
+              8240
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "decision": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 5.101941747573,
+          "changes": [
+            2.003236245955,
+            8
+          ]
+        },
+        "held": false,
+        "guard": {
+          "planned": [
+            "counts",
+            "policy"
+          ],
+          "added": [],
+          "remaining": [],
+          "initial": "REVIEW_RATES 2",
+          "initialReason": "Evidence checked.",
+          "allowed": [
+            "counts",
+            "periods",
+            "policy"
+          ],
+          "clarify": false
+        },
+        "reason": "Evidence checked.",
+        "receipts": [
+          {
+            "origin": "https://riskrca-publisher.vercel.app",
+            "network": "totals",
+            "tool": "website_read_revision",
+            "requestId": "a7744875-d283-4e27-b284-f7c5af9c39af:0",
+            "id": 20,
+            "field": "counts",
+            "version": 2,
+            "series": "support-shift-8",
+            "value": [
+              10300,
+              12360,
+              10300,
+              8240
+            ]
+          },
+          {
+            "origin": "https://riskrca-review.vercel.app",
+            "network": "policy",
+            "tool": "website_read_revision",
+            "requestId": "91bcc7e3-1b39-445d-8f4a-ed007832182e:0",
+            "id": 20,
+            "field": "policy",
+            "version": 1,
+            "series": "support-shift-8",
+            "value": "S4"
+          },
+          {
+            "origin": "https://riskrca-review.vercel.app",
+            "network": "policy",
+            "tool": "website_read_revision",
+            "requestId": "244461ce-9570-4fc8-8cf1-7f9c50341121:0",
+            "id": 20,
+            "field": "review",
+            "version": {
+              "counts": 2,
+              "periods": 1,
+              "policy": 1
+            },
+            "series": "support-shift-8",
+            "value": {
+              "status": "complete",
+              "targets": [
+                2
+              ],
+              "delta": 5.101941747573,
+              "changes": [
+                2.003236245955,
+                8
+              ],
+              "action": "REVIEW_RATES"
+            }
+          }
+        ],
+        "production_action_authorized": false
+      }
+    },
+    {
+      "turns": [],
+      "result": {
+        "id": 10,
+        "series": "support-shift-8",
+        "scope": "one shift",
+        "note": "The volume spreadsheet failed to load. Fetch the latest totals from the source.",
+        "mode": "keyword",
+        "answer": "DONE",
+        "observations": [
+          {
+            "name": "counts",
+            "value": null
+          }
+        ],
+        "decision": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": [
+            "counts"
+          ]
+        },
+        "held": true,
+        "guard": {
+          "planned": [
+            "counts"
+          ],
+          "added": [],
+          "remaining": [],
+          "initial": "HOLD",
+          "initialReason": "Missing, outdated or incomplete evidence.",
+          "allowed": [
+            "counts",
+            "periods",
+            "policy"
+          ],
+          "clarify": false
+        },
+        "reason": "Missing, outdated or incomplete evidence.",
+        "receipts": [
+          {
+            "origin": "https://riskrca-publisher.vercel.app",
+            "network": "totals",
+            "tool": "website_read_revision",
+            "requestId": "d1fd01bc-2ec3-4bea-9693-f24df85437cc:0",
+            "id": 10,
+            "field": "counts",
+            "version": 2,
+            "series": "support-shift-8",
+            "value": null
+          }
+        ],
+        "production_action_authorized": false
+      }
+    },
+    {
+      "turns": [],
+      "result": {
+        "id": 14,
+        "series": "support-shift-8",
+        "scope": "one shift",
+        "note": "We changed how we classify an escalation. Pull the new rule and a fresh tally of incoming work.",
+        "mode": "keyword",
+        "answer": "DONE",
+        "observations": [
+          {
+            "name": "counts",
+            "value": [
+              14700,
+              17640,
+              14700,
+              11760
+            ]
+          },
+          {
+            "name": "policy",
+            "value": "S4"
+          }
+        ],
+        "decision": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            2
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 5.098639455782,
+          "changes": [
+            1.997732426304,
+            8
+          ]
+        },
+        "held": false,
+        "guard": {
+          "planned": [],
+          "added": [
+            "counts",
+            "policy"
+          ],
+          "remaining": [],
+          "initial": "HOLD",
+          "initialReason": "Stale records remain: counts, policy.",
+          "allowed": [
+            "counts",
+            "periods",
+            "policy"
+          ],
+          "clarify": false
+        },
+        "reason": "Evidence checked.",
+        "receipts": [
+          {
+            "origin": "https://riskrca-publisher.vercel.app",
+            "network": "totals",
+            "tool": "website_read_revision",
+            "requestId": "8a1f46d1-a410-4271-aa12-9d6273d71018:0",
+            "id": 14,
+            "field": "counts",
+            "version": 2,
+            "series": "support-shift-8",
+            "value": [
+              14700,
+              17640,
+              14700,
+              11760
+            ]
+          },
+          {
+            "origin": "https://riskrca-review.vercel.app",
+            "network": "policy",
+            "tool": "website_read_revision",
+            "requestId": "b90bdb4f-66df-4b01-8624-d16b04f34465:0",
+            "id": 14,
+            "field": "policy",
+            "version": 2,
+            "series": "support-shift-8",
+            "value": "S4"
+          },
+          {
+            "origin": "https://riskrca-review.vercel.app",
+            "network": "policy",
+            "tool": "website_read_revision",
+            "requestId": "680a7563-d1f7-4b29-8d80-81776db66180:0",
+            "id": 14,
+            "field": "review",
+            "version": {
+              "counts": 2,
+              "periods": 1,
+              "policy": 2
+            },
+            "series": "support-shift-8",
+            "value": {
+              "status": "complete",
+              "targets": [
+                2
+              ],
+              "delta": 5.098639455782,
+              "changes": [
+                1.997732426304,
+                8
+              ],
+              "action": "REVIEW_RATES"
+            }
+          }
+        ],
+        "production_action_authorized": false
+      }
+    },
+    {
+      "turns": [
+        {
+          "calls": [],
+          "stop": "ASK",
+          "input": 431,
+          "output": 2
+        }
+      ],
+      "result": {
+        "id": 3,
+        "series": "support-shift-8",
+        "scope": "one shift",
+        "note": "A transfer just moved a batch between desks. Check how many requests each desk actually received.",
+        "mode": "live inference",
+        "answer": "ASK",
+        "observations": [],
+        "decision": {
+          "status": "blocked",
+          "action": "HOLD",
+          "targets": [],
+          "missing": [
+            "counts"
+          ],
+          "blockers": []
+        },
+        "held": true,
+        "guard": {
+          "planned": [],
+          "added": [],
+          "remaining": [
+            "counts"
+          ],
+          "initial": "HOLD",
+          "initialReason": "Ask a human to clarify the handover.",
+          "allowed": [
+            "counts",
+            "periods",
+            "policy"
+          ],
+          "clarify": true
+        },
+        "reason": "Ask a human to clarify the handover.",
+        "receipts": [],
+        "production_action_authorized": false
+      }
+    },
+    {
+      "turns": [],
+      "result": {
+        "id": 3,
+        "series": "support-shift-8",
+        "scope": "counts and check",
+        "note": "Reviewer requested counts.",
+        "mode": "reviewer selection",
+        "answer": "DONE",
+        "observations": [
+          {
+            "name": "counts",
+            "value": [
+              12600,
+              10080,
+              12600,
+              15120
+            ]
+          }
+        ],
+        "decision": {
+          "status": "complete",
+          "action": "REVIEW_RATES",
+          "targets": [
+            1
+          ],
+          "missing": [],
+          "blockers": [],
+          "delta": 5.099206349206,
+          "changes": [
+            9.998015873016,
+            3
+          ]
+        },
+        "held": false,
+        "guard": {
+          "planned": [
+            "counts"
+          ],
+          "added": [],
+          "remaining": [],
+          "initial": "REVIEW_RATES 1",
+          "initialReason": "Evidence checked.",
+          "allowed": [],
+          "clarify": false
+        },
+        "reason": "Evidence checked.",
+        "receipts": [
+          {
+            "origin": "https://riskrca-publisher.vercel.app",
+            "network": "totals",
+            "tool": "website_read_revision",
+            "requestId": "31fa4e87-35a6-416c-abf7-7196c84ca251:0",
+            "id": 3,
+            "field": "counts",
+            "version": 2,
+            "series": "support-shift-8",
+            "value": [
+              12600,
+              10080,
+              12600,
+              15120
+            ]
+          },
+          {
+            "origin": "https://riskrca-review.vercel.app",
+            "network": "policy",
+            "tool": "website_read_revision",
+            "requestId": "f3502ea2-58f6-4ddc-acf3-8993a8d34c69:0",
+            "id": 3,
+            "field": "review",
+            "version": {
+              "counts": 2,
+              "periods": 1,
+              "policy": 1
+            },
+            "series": "support-shift-8",
+            "value": {
+              "status": "complete",
+              "targets": [
+                1
+              ],
+              "delta": 5.099206349206,
+              "changes": [
+                9.998015873016,
+                3
+              ],
+              "action": "REVIEW_RATES"
+            }
+          }
+        ],
+        "production_action_authorized": false
+      }
+    }
+  ]
+}

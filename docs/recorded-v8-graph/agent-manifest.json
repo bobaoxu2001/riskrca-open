@@ -1,0 +1,99 @@
+{
+  "brand": "RiskRCA Assistant",
+  "networks": [
+    {
+      "name": "riskrca",
+      "front_man": "risk_lead",
+      "hocon": "./riskrca.network.json",
+      "description": "Check explanations of changing rates against counts, coverage and group trends in ad reviews and NYC 311. With permission, audit a synthetic Dispatch queue assignment.",
+      "tags": [
+        "agentified-website",
+        "risk",
+        "evidence",
+        "data-quality"
+      ],
+      "sample_queries": [
+        "Why did the overall rejection share rise in the mix example?",
+        "Which checks fail for the partial sample?",
+        "What should a reviewer do about drift at a 5 pp threshold?",
+        "Open the drift example at 2 pp.",
+        "Why did the NYC 311 rate move in the public case?",
+        "In the offset case, did a flat total hide a group change?",
+        "Check Dispatch report 731 in proposal mode against the 4 pp rule.",
+        "Can you block the advertisers responsible?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No graph links or outbound model delegation. One website action can request an explicitly approved public read from the fixed Dispatch origin."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "riskrca",
+    "front_man": "risk_lead",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#164b3c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "riskrca",
+        "front_man": "risk_lead",
+        "aliases": [
+          "riskrca",
+          "risk_lead"
+        ],
+        "url": "riskrca"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "inspect_case",
+      "verify_evidence",
+      "attribute_change",
+      "review_strategy",
+      "open_case",
+      "audit_dispatch"
+    ],
+    "effects": {
+      "read": [
+        "inspect_case",
+        "verify_evidence",
+        "attribute_change",
+        "review_strategy"
+      ],
+      "irreversible": [
+        "open_case",
+        "audit_dispatch"
+      ]
+    }
+  }
+}

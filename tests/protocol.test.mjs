@@ -15,7 +15,7 @@ const config = await json(entry.hocon);
 const scope = {base: "https://example.invalid", network: entry.name};
 const base = scope.base;
 const toolsByAgent = {
-  risk_lead: ["website_inspect_case", "verifier", "attribution", "strategist", "website_open_case", "website_audit_dispatch"],
+  risk_lead: ["website_inspect_case", "verifier", "attribution", "strategist", "website_open_case", "website_audit_dispatch", "website_investigate_shift"],
   verifier: ["website_verify_evidence"],
   attribution: ["website_attribute_change"],
   strategist: ["website_review_strategy"],
@@ -109,9 +109,9 @@ test("a custom workspace cannot leak into model reads or bridge defaults", async
       await assert.rejects(invoke(peer, agent, tool, bad), /Invalid|Unexpected/);
     }
   }
-  assert.equal(peer.actions.catalog(scope).length,5);
+  assert.equal(peer.actions.catalog(scope).length,6);
   for (const item of peer.actions.entries.values()) {
-    assert.equal(item.effect,item.name==="audit_dispatch"?"irreversible":"read");
+    assert.equal(item.effect,["audit_dispatch","investigate_shift"].includes(item.name)?"irreversible":"read");
     assert.equal(item.availability,"bridge");
     assert.deepEqual(item.callerOrigins,["*"]);
     assert.deepEqual(item.slyData,{reads:[],writes:[]});

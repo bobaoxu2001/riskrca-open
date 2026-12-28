@@ -8,7 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,6 +28,7 @@ jobs:
           node scripts/relay-audit.mjs
           node scripts/shift-snapshots.mjs
           node scripts/shift-audit.mjs
+          node scripts/guard-study.mjs
           node reviewer/cli.mjs --require-v2 reviewer/example.json
       - name: Fetch the unmodified reference checker
         uses: actions/checkout@v4
@@ -53,7 +54,7 @@ jobs:
           google-chrome --version
           node upstream/conformance/check_site.mjs https://riskrca-open.vercel.app/ --chrome "$(command -v google-chrome)"
       - name: Verify consent, remote receipts and challenged results on all three sites
-        timeout-minutes: 8
+        timeout-minutes: 11
         run: |
           runner_dir="$(mktemp -d "$RUNNER_TEMP/second-look.XXXXXX")"
           cd "$runner_dir"
@@ -79,3 +80,9 @@ jobs:
           node "$GITHUB_WORKSPACE/tests/shift-read.mjs" --live
           node "$GITHUB_WORKSPACE/tests/shift-return.mjs"
           node "$GITHUB_WORKSPACE/tests/shift-return.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/field-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/field-live.mjs"
+          node "$GITHUB_WORKSPACE/tests/guard-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/guard-browser.mjs" --live
+          node "$GITHUB_WORKSPACE/tests/protocol-shift-browser.mjs"
+          node "$GITHUB_WORKSPACE/tests/protocol-shift-browser.mjs" --live

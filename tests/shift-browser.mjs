@@ -41,7 +41,15 @@ try{
  console.log('PASS shift 20, two sources and independent confirmation',await p.innerText('#verdict'));
  if(!live){
    await p.selectOption('#case','10');await p.click('#start');await state('hold');assert(await p.isHidden('#save'));
-   await p.selectOption('#case','20');await p.click('#start');await p.click('#stop');await state('stopped');
+   // Hold the response until Stop has been clicked, even on a very fast fixture.
+   let release;
+   const held=new Promise(resolve=>{release=resolve});
+   const stall=async route=>{await held;await route.fallback().catch(()=>{});};
+   const match='**/records/files/20-counts.json';
+   await p.route(match,stall);await p.selectOption('#case','20');
+   const requested=p.waitForRequest(match);
+   await p.click('#start');await requested;
+   await p.click('#stop');release();await p.unroute(match,stall);await state('stopped');
    assert(await p.isHidden('#save'));await p.click('#reset');
    await p.route('**/records/files/20-counts.json',async route=>{
     await route.fulfill({status:200,contentType:'application/json',json:{series:'support-shift-8',id:20,field:'counts',value:[10300,12360,10300,8240],version:1}});

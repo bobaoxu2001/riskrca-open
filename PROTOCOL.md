@@ -2,6 +2,10 @@
 
 The main site publishes a portable agent network. A visiting site can load the graph, run it in its own browser and read the same example calculations a human sees here. It gets no access to custom rows, recorded decisions, private chat or credentials.
 
+## Call a shift investigation
+
+Open [Second Look’s shift caller](https://riskrca-review.vercel.app/request/connect/?case=4) or use the [portable browser kit](docs/shift-tool.md). The published lead exposes `website_investigate_shift` for any one public shift from 1 to 31. Approve record reads and sharing separately in the RiskRCA window. Shift 4 returns HOLD for unequal windows, shift 2 recommends Queue 2 and shift 1 asks for clarification. The caller runs the official graph with a fixed invocation policy. Inside that action the planner uses rules or recorded choices with fresh reads. No provider is required.
+
 ## Shift review across three sites
 
 [RiskRCA](https://riskrca-open.vercel.app/relay/) owns the review session. The caller approves one shift in the support-shift-8 collection. [Planning](relay/planning.mjs) handles a note using rules or allowed tool choices. A clarification starts a new run with narrower permission. A declined request, an ASK before any read or a malformed choice gives the agent no further authority. Stop discards the decision and leaves completed reads visible.
@@ -11,7 +15,7 @@ The main site publishes a portable agent network. A visiting site can load the g
 | [Dispatch](https://riskrca-publisher.vercel.app/records/agent-manifest.json) | [totals](publisher/records/totals.hocon) | Ticket totals and period lengths |
 | [Second Look](https://riskrca-review.vercel.app/records/agent-manifest.json) | [policy](reviewer/records/policy.hocon) | Receiving rule and a fresh calculation on the receiver's own snapshot |
 
-The [transport](relay/transport.mjs) discovers each allowed graph and uses its action bridge through the reference runtime. The planner selects fields. The application supplies the origin, shift number and expected revision and checks each receipt. A second calculation runs only for a complete recommendation. The receiver must agree on the change, action and ordered queues. The two calculations use the same underlying synthetic data. They test implementation agreement and cannot detect a false source. The saved JSON contains no key. A request ID traces the review and does not authenticate an issuer.
+The [transport](relay/transport.mjs) discovers each allowed graph and uses its action bridge through the reference runtime. The planner selects fields. After DONE, the [revision check](relay/guard.mjs) can fill missing stale fields within the original approval. A question, failure, manual scope or opt-out prevents automatic additions. The application supplies the origin, shift number and expected revision and checks each receipt. [A separately implemented calculation](docs/independent.md) runs only for a complete recommendation. The receiver must agree on the change, action and ordered queues. The two calculations use the same underlying synthetic data. They test implementation agreement and cannot detect a false source. The saved JSON contains no key. A request ID traces the review and does not authenticate an issuer.
 
 Build the two hosts with `node scripts/build-publisher.mjs ../publisher-site` and `node scripts/build-reviewer.mjs ../review-site`. These commands include the records bridges and runtime. Use empty dedicated output directories. Serve the main project separately. See [the study](docs/relay-study.md) for offline and browser checks.
 
@@ -56,6 +60,7 @@ Public examples and your messages are sent directly to your chosen provider when
 | `strategist` | `website_review_strategy` | Gated review recommendation and rationale |
 | `risk_lead`, local page only | `website_open_case` | Confirmed view change with readback, or refusal |
 | `risk_lead`, confirmed window | `website_audit_dispatch` | One approved Dispatch report, receiver checks and recommended review order, or refusal |
+| `risk_lead`, confirmed window | `website_investigate_shift` | One separately approved shift decision with read IDs and revisions, or refusal |
 
 The first four actions accept optional `id` (one of `mix`, `drift`, `partial`, `offset`, `public`) and `threshold` (0–10 percentage points). A read with no arguments on the page uses the selected public case. In a private view it instead requests an explicit public case. The bridge has no page accessor. It defaults to `mix` and 2 pp regardless of the site owner's selection. Every public calculation uses [the shared evidence engine](./evidence.mjs). [Method and data](./EVIDENCE.md) covers the underlying counts and limits.
 
@@ -67,10 +72,10 @@ Use the site's base URL followed by `/riskrca` as the network identifier. For in
 
 1. Add the actual RiskRCA origin to the caller's allowed peers. Add the full network identifier to the calling agent's tools and give the link a readable label.
 2. Ask the visitor before contacting RiskRCA. Send a short public question such as “Compare the mix example at 2 pp.” The caller supplies the model and budgets.
-3. The caller runs the graph and uses [the action bridge](./bridge/bridge-actions.js) to request the four public reads. These four reads support any calling origin. The separately gated Dispatch capability requires its own approval window. Neither path exposes the workspace or a production write. A peer using an older runtime without toolbox support may need to update.
+3. The caller runs the graph and uses [the action bridge](./bridge/bridge-actions.js) to request the four public reads. These four reads support any calling origin. Dispatch and shift investigation each require a separate approval window. No path exposes the workspace or a production write. A peer using an older runtime without toolbox support may need to update.
 4. Check the answer against a known result. For `mix`, the overall increase is 7 pp, from +8 pp of mix and −1 pp within segments. For `partial`, both contributions are unavailable.
 
-The graph has no outbound agent links or MCP calls. Its separately confirmed Dispatch action can read the one enrolled publisher. Its MCP discovery document marks a server façade as unavailable. The integration uses the browser protocol. Private context has no cross-site grants.
+The graph has no outbound agent links or MCP calls. The separately confirmed actions can read only the preselected Dispatch and Second Look endpoints. Its MCP discovery document marks a server façade as unavailable. The integration uses the browser protocol. Private context has no cross-site grants.
 
 ## Experimental WebMCP
 

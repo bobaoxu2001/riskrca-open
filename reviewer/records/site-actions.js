@@ -1,11 +1,5 @@
-import {rebuild} from '../claim.mjs';
-export function independent({late,counts,periods,policy}){
-  if(!counts||!periods||policy!=='S4'||periods.some(d=>d!==28))return {status:'hold'};
-  const window=i=>({n:counts[i],rejected:late[i]});
-  const result=rebuild([0,2].map(i=>({name:'Queue '+(i/2+1),baseline:window(i),current:window(i+1)})),4);
-  if(!result.sufficient)return {status:'hold'};
-  return {status:'complete',targets:result.targets,delta:result.delta,changes:result.screen.map(g=>g.delta),action:result.action};
-}
+import {independent} from './independent.mjs';
+export {independent};
 const fields=['policy','review'];
 export function registerActions(actions){
  actions.register({name:'read_revision',effect:'read',availability:'bridge',callerOrigins:['*'],

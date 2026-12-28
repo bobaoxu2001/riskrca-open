@@ -79,6 +79,19 @@
           "value": "default-src 'self'; frame-ancestors https://riskrca-open.vercel.app; base-uri 'none'; object-src 'none'; form-action 'none'"
         }
       ]
+    },
+    {
+      "source": "/field/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ]
 }

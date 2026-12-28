@@ -21,14 +21,39 @@ async function doc(url,signal){
 }
 // One case, a fixed read-only allowlist and at most one request per record.
 // No model-supplied arguments reach either site.
-export function session(card,{approved=false,signal,onReceipt=()=>{}}={}){
+export function session(card,{approved=false,signal,onReceipt=()=>{},reuse=false,warmReceiver=false}={}){
   const {id,versions,cache}=card;
   requireThat(approved===true&&Number.isInteger(id)&&id>=1&&id<=31&&versions,'Select and approve one handover.');
-  const used=new Set(),receipts=[];
+  const used=new Set(),receipts=[],channels=new Map();
+  const controller=new AbortController();
+  const lifetime=signal?AbortSignal.any([signal,controller.signal]):controller.signal;
+  function channel(origin){
+    if(channels.has(origin))return channels.get(origin);
+    const peer={};
+    peer.ready=prepare(peer,origin,lifetime);
+    // A speculative handshake must never cause an unhandled rejection.
+    peer.ready.catch(()=>{});
+    channels.set(origin,peer);
+    return peer;
+  }
+  function close(){
+    controller.abort();
+    for(const peer of channels.values())peer.client?.dispose();
+    channels.clear();
+  }
   async function fetchRecord(field){
     requireThat(fields.includes(field)&&!used.has(field),'Unexpected or repeated record.');
     signal?.throwIfAborted();used.add(field);
-    const r=await requestRecord({field,id,signal});
+    lifetime.throwIfAborted();
+    // No connections before an approved read. For explicit two-site checks
+    // open the second channel in parallel, but send no review until eligible.
+    if(reuse&&warmReceiver&&destinations[field]===dispatch)channel(second);
+    const peer=channel(destinations[field]);
+    let r;
+    try{r=await requestRecord({field,id,signal:lifetime,peer});}
+    finally{
+      if(!reuse){peer.client?.dispose();channels.delete(destinations[field]);}
+    }
     signal?.throwIfAborted();
     const expected=field==='review'?versions:versions[field];
     requireThat(JSON.stringify(r.version)===JSON.stringify(expected)&&!receipts.some(x=>x.requestId===r.requestId),
@@ -37,15 +62,21 @@ export function session(card,{approved=false,signal,onReceipt=()=>{}}={}){
     receipts.push(r);onReceipt(r);
     return r.value;
   }
-  return {read:fetchRecord,receipts};
+  return {read:fetchRecord,receipts,close};
 }
-async function requestRecord({field,id,signal}){
-  const origin=destinations[field],name=origin===dispatch?'totals':'policy';
+async function prepare(peer,origin,signal){
+  const name=origin===dispatch?'totals':'policy';
   const deadline=AbortSignal.timeout(25000);
   const active=signal?AbortSignal.any([signal,deadline]):deadline;
   active.throwIfAborted();
   const {folder,key}=RemoteRegistry.peerOf(origin+'/records/'+name,location.origin);
-  const manifest=await doc(folder+'/agent-manifest.json',active);
+  // Only these pinned public endpoints can be opened. Validate every
+  // declaration and schema before sending any ID, field or command.
+  const client=peer.client=new ActionBridgeClient(folder+'/bridge/action-bridge.html','Support publisher');
+  const [manifest,graph,links]=await Promise.all([
+    doc(folder+'/agent-manifest.json',active),doc(folder+'/'+name+'.network.json',active),
+    doc(folder+'/links.json',active),client.connect(false,active)
+  ]);
   const entry=manifest.networks?.[0];
   requireThat(manifest.networks?.length===1&&entry.name===name&&entry.front_man===lead&&
     !manifest.coded_tools&&!manifest.allowed_peers?.length&&manifest.peer_policy?.mode==='closed'&&
@@ -53,21 +84,27 @@ async function requestRecord({field,id,signal}){
     'Unexpected publisher capabilities.');
   const networkURL=sameOriginAsset(folder,entry.hocon),bridge=sameOriginAsset(folder,manifest.actions.bridge);
   requireThat(networkURL===folder+'/'+name+'.network.json'&&bridge===folder+'/bridge/action-bridge.html','Unexpected publisher files.');
-  const [graph,links]=await Promise.all([doc(networkURL,active),doc(folder+'/links.json',active)]);
+
   const network=new AgentNetwork(graph,name),validation=validateNetwork(network);
   const spec=network.classifyTool(tool);
   requireThat(!validation.errors.length&&!validation.externals.length&&!validation.mcps.length&&network.findFrontMan()===lead&&
     !Object.keys(links.networks?.[name]??{}).length&&!network.linkSlots.size&&!Object.keys(network.links).length&&
     network.config.tools.length===2&&only(network.getAgentSpec(lead).tools,tool)&&spec.kind==='toolbox'&&
     spec.spec.toolbox===tool&&!spec.spec.args&&!spec.spec.class,'Only a single public report read is permitted.');
-  const client=new ActionBridgeClient(bridge,'Support publisher');
-  let receipt,issued=false;
-  async function run(){
-    await client.connect(false,active);
-    const items=await client.request('catalog'),item=items?.[0];
+  active.throwIfAborted();
+  const items=await client.request('catalog'),item=items?.[0];
     requireThat(items?.length===1&&item.name===read&&item.effect==='read'&&item.availability==='bridge'&&
       !item.slyData?.reads?.length&&!item.slyData?.writes?.length&&item.inputSchema?.additionalProperties===false&&
       Object.keys(item.inputSchema.properties).sort().join(',')==='field,id','Unexpected report permissions.');
+  return {name,origin,key,folder,manifest,network,item,client};
+}
+async function requestRecord({field,id,signal,peer}){
+  const active=AbortSignal.any([signal,AbortSignal.timeout(25000)]);
+  active.throwIfAborted();
+  let receipt,issued=false;
+  async function run(){
+    const {name,origin,key,folder,manifest,network,item,client}=await peer.ready;
+    active.throwIfAborted();
     requireThat(item.inputSchema.properties.field?.enum?.includes(field),'Record unavailable from this host.');
     const actions=new ActionRegistry();
     actions.register({base:folder,network:name},item,(args,{requestId})=>{
@@ -98,6 +135,9 @@ async function requestRecord({field,id,signal}){
       r.production_action_authorized===false,'No valid receipt for the selected report.');
     return {origin,network:name,tool,requestId:receipt.requestId,id,field,version:r.version,series:r.series,value:r.value};
   }
-  try{return await Promise.race([run(),new Promise((_,reject)=>active.addEventListener('abort',()=>reject(active.reason),{once:true}))]);}
-  finally{client.dispose();}
+  let abort;
+  try{return await Promise.race([run(),new Promise((_,reject)=>{
+    abort=()=>reject(active.reason);active.addEventListener('abort',abort,{once:true});
+  })]);}
+  finally{active.removeEventListener('abort',abort);}
 }

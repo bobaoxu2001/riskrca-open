@@ -19,6 +19,7 @@ const READS = Object.freeze({
 const TOOLS = Object.values(READS);
 const AGENTS = Object.keys(READS);
 const DISPATCH = "website_audit_dispatch";
+const SHIFT = "website_investigate_shift";
 const LOCAL_CHANGE = "website_open_case";
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
 const sameNames = (actual, allowed) => Array.isArray(actual) && actual.length === allowed.length
@@ -48,9 +49,10 @@ async function discover(origin, signal) {
   const manifest = await readJSON(folder + "/agent-manifest.json", signal);
   const matches = manifest.networks?.filter(n => n.name === name);
   const entry = matches?.[0];
-  // A V7 graph adds a separately authorized popup action. This caller never
-  // registers it, invokes it or changes its original four-read policy.
+  // V7 and V9 add separately authorized popup actions. This caller never
+  // registers or invokes either action, or changes its original four-read policy.
   const extra = manifest.actions?.agentTools?.includes("audit_dispatch") ? [DISPATCH] : [];
+  if (manifest.actions?.agentTools?.includes("investigate_shift") && extra.length) extra.push(SHIFT);
   if (matches?.length !== 1 || entry.front_man !== LEAD || manifest.actions?.version !== 1
       || manifest.coded_tools || manifest.allowed_peers?.length
       || manifest.peer_policy?.mode !== "closed"
@@ -97,6 +99,15 @@ async function bridgeActions(client, origin, signal, extra) {
   }
   const registry = new ActionRegistry();
   for (const item of catalog) {
+    if (item.name === "investigate_shift") {
+      const schema = item.inputSchema, id = schema?.properties?.id;
+      if (item.effect !== "irreversible" || item.availability !== "bridge" ||
+          item.slyData?.reads?.length || item.slyData?.writes?.length ||
+          !sameNames(Object.keys(schema?.properties ?? {}), ["id"]) || !sameNames(schema.required, ["id"]) ||
+          id?.type !== "integer" || id.minimum !== 1 || id.maximum !== 31 ||
+          schema.additionalProperties !== false) fail("Unexpected shift permissions.");
+      continue;
+    }
     if (item.name === "audit_dispatch") {
       if (item.effect !== "irreversible" || item.availability !== "bridge" ||
           item.slyData?.reads?.length || item.slyData?.writes?.length ||

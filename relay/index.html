@@ -3,7 +3,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Same total. Different team. · RiskRCA</title>
 <meta name="description" content="Check a support handover against fresh cross-site evidence. See what changes when the queue totals are corrected.">
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="desk.css"><script type="module" src="page.mjs"></script></head>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="desk.css"><link rel="preload" href="briefs.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="../data/relay-results.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="../fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="investigate.mjs">
+<link rel="modulepreload" href="guard.mjs">
+<link rel="modulepreload" href="flow.mjs">
+<link rel="modulepreload" href="planning.mjs">
+<link rel="modulepreload" href="score.mjs">
+<link rel="modulepreload" href="transport.mjs">
+<link rel="modulepreload" href="return.mjs">
+<link rel="modulepreload" href="provider.mjs">
+<link rel="modulepreload" href="../inquiry/notes.mjs">
+<link rel="modulepreload" href="../inquiry/review.mjs">
+<link rel="modulepreload" href="../exchange/validator.mjs">
+<link rel="modulepreload" href="../runtime/index.js">
+<link rel="modulepreload" href="../runtime/runner.js">
+<link rel="modulepreload" href="../runtime/kernel.js">
+<link rel="modulepreload" href="../runtime/action-transport.js">
+<link rel="modulepreload" href="../runtime/remote.js">
+<link rel="modulepreload" href="../runtime/actions.js">
+<link rel="modulepreload" href="../runtime/trace.js">
+<script type="module" src="page.mjs"></script></head>
 <body>
 <header><nav><a class="brand" href="../"><img width="32" height="32" src="../mark.svg" alt=""> RiskRCA</a><span>Shift review</span><a href="../blind/">Try a challenge</a><a href="#results">Experiment</a><a href="../compare/">Three reports ↗</a></nav></header>
 <main>
@@ -21,7 +43,12 @@
 <aside id="decision" data-state="loading" tabindex="-1">
 <small id="step">AWAITING REVIEW</small><h2 id="verdict" aria-live="polite">Loading…</h2>
 <p id="why"></p>
+<fieldset id="options" hidden><legend>New request scope</legend>
+<label><input type="checkbox" value="counts"> Ticket totals</label>
+<label><input type="checkbox" value="periods"> Reporting windows</label>
+<label><input type="checkbox" value="policy"> Review policy</label></fieldset>
 <div id="activity" aria-live="polite"></div>
+<p hidden id="pending" role="status"></p>
 <div id="actions">
 <button id="start" disabled>Approve &amp; run →</button><button id="clarify" hidden>Refresh ticket totals →</button>
 <button id="stop" class="light" hidden>Stop</button><button id="decline" class="light" disabled>Decline</button>
@@ -32,21 +59,25 @@
 </div>
 <details id="proof" hidden><summary id="proofTitle">Inspect the tool receipts</summary><div id="receipts"></div></details>
 <div class="controls"><div><label for="method">How to choose evidence</label>
-<select id="method"><option value="hybrid">Rules + recorded Qwen</option><option value="model">Recorded Qwen only</option><option value="keyword">Keywords only</option><option value="live">Live model · own Otari key</option></select></div>
+<select id="method"><option value="hybrid">Rules + recorded Qwen</option><option value="model">Recorded Qwen only</option><option value="keyword">Keywords only</option><option value="live">Live model · own Otari key</option></select>
+<label id="gate"><input id="manual" type="checkbox"> Ask before extra reads</label></div>
 <div id="byok" hidden><label for="key">Otari key for this run</label><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Not saved"></div>
 <div class="mode"><b id="modeTitle"></b><p id="modeInfo"></p></div></div>
 <section class="guide"><a id="example20" href="?case=20"><strong>Two sources, one call each ↗</strong><span>Try shift 20. The agent chooses which documents to request.</span></a>
 <a href="?case=10"><strong>When data is missing ↗</strong><span>Try shift 10. No evidence means no assignment.</span></a>
-<a href="../blind/"><strong>Make the call yourself ↗</strong><span>Check three new reports without a fixed answer pattern.</span></a></section>
-<section id="results"><small>FROZEN TEST &nbsp; / &nbsp; 30 NEW SYNTHETIC HANDOVERS</small><h2>When did the model help?</h2>
-<p>The hybrid asked Qwen3-4B to interpret 9 notes that the keyword rule could not resolve. It completed two more tasks than keywords alone. Five tasks still failed.</p>
-<div class="overflow"><table><thead><tr><th>Method</th><th>Solved</th><th>Wrong releases</th><th>Reads</th><th>Model cases</th></tr></thead>
-<tbody><tr><th>Read all</th><td>24/30</td><td>5</td><td>90</td><td>0</td></tr>
-<tr><th>Version changes</th><td>22/30</td><td>5</td><td>34</td><td>0</td></tr>
-<tr><th>Keywords</th><td>23/30</td><td>0</td><td>28</td><td>0</td></tr>
-<tr><th>Qwen3-4B</th><td>24/30</td><td>0</td><td>27</td><td>30</td></tr>
-<tr><th>Hybrid</th><td>25/30</td><td>0</td><td>30</td><td>9</td></tr></tbody></table></div>
-<p>Each method used the same receiver. We scored the requested reads, the decision and when to ask. A wrong release means an incorrect non-hold decision in simulation. Reads exclude the separate browser confirmation. One run per method, no human productivity claims. Shift 1 and its clarification are outside the 30.</p>
-<a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/relay-study.md">Inspect the experiment ↗</a> &nbsp; <a href="../data/relay-results.json">View all choices ↗</a></section>
-<footer>All three sites are maintained by this project. Every record is synthetic. No tickets move. Receipts establish what was returned, not whether the source is truthful.</footer>
+<a href="?case=14"><strong>Catch a missed update ↗</strong><span>Shift 14. Compare automatic checks with “Ask before extra reads”.</span></a></section>
+<section id="results"><small>FROZEN TEST &nbsp; / &nbsp; 36 NEW SYNTHETIC HANDOVERS</small>
+<h2>What did the version check catch?</h2>
+<p>A planner can finish too soon. On 36 new notes the hybrid planner completed 27 tasks. Checking for missed revisions after it finished brought that to 32. Five more reads changed three final decisions and completed two evidence requests.</p>
+<div class="overflow"><table><thead><tr><th>Method</th><th>Solved</th><th>Correct decision</th><th>Reads</th><th>Model cases</th></tr></thead>
+<tbody>
+<tr><th>Keywords</th><td>23/36</td><td>26/36</td><td>28</td><td>0</td></tr>
+<tr><th>Ask or check versions</th><td>25/36</td><td>29/36</td><td>28</td><td>0</td></tr>
+<tr><th>Keywords + version check</th><td>28/36</td><td>29/36</td><td>33</td><td>0</td></tr>
+<tr><th>Hybrid</th><td>27/36</td><td>30/36</td><td>31</td><td>12</td></tr>
+<tr><th>Hybrid + version check</th><td>32/36</td><td>33/36</td><td>36</td><td>12</td></tr>
+</tbody></table></div>
+<p>Four tasks still failed. Three unnecessary questions stopped a review. A contradictory note triggered a read before clarification. None of the five methods issued an incorrect non-hold recommendation in this small offline test. Reads exclude the separate confirmation. The interactive shifts come from the earlier set.</p>
+<a href="https://github.com/bobaoxu2001/riskrca-open/blob/main/docs/guard-study.md">Inspect the failures ↗</a> &nbsp; <a href="../data/guard-trials.json">All model choices ↗</a> &nbsp; <a href="https://riskrca-review.vercel.app/request/connect/">Call from Second Look ↗</a></section>
+<footer>All three sites are maintained by this project. Every record is synthetic. No tickets move. Receipts trace the exchange. The source data is unverified.</footer>
 </main></body></html>
